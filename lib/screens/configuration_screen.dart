@@ -522,8 +522,9 @@ class _ConfigurationScreenState extends State<ConfigurationScreen> {
                       Builder(
                         builder: (context) {
                           final activePropId = _selectedPropertyId ?? appProvider.selectedPropertyId;
-                          final targetProp = properties.where((p) => p.id == activePropId && p.electricityCalculatorEnabled).firstOrNull
-                              ?? properties.where((p) => p.electricityCalculatorEnabled).firstOrNull;
+                          final targetProp = activePropId != null
+                              ? properties.where((p) => p.id == activePropId && p.electricityCalculatorEnabled).firstOrNull
+                              : null;
                           if (targetProp == null) return const SizedBox.shrink();
                           _syncElectricityRateField(targetProp);
                           return Column(
