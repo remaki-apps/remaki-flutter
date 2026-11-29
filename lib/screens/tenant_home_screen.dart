@@ -28,6 +28,7 @@ import '../providers/network_provider.dart';
 import '../utils/web_update_util.dart';
 import '../services/shared_media_service.dart';
 import '../services/fcm_service.dart';
+import '../utils/string_utils.dart';
 
 class TenantHomeScreen extends StatefulWidget {
   final int initialTab;
@@ -3220,7 +3221,7 @@ class _TenantHomeScreenState extends State<TenantHomeScreen> with WidgetsBinding
                               padding: const EdgeInsets.only(bottom: 8.0),
                               child: _buildPaymentBreakdownRow(
                                 billLabel,
-                                '₹${billAmount.toStringAsFixed(0)}',
+                                '₹${formatCurrency(billAmount)}',
                                 icon: _getBillIcon(billLabel),
                               ),
                             );
@@ -3254,7 +3255,7 @@ class _TenantHomeScreenState extends State<TenantHomeScreen> with WidgetsBinding
                               ),
                             ),
                             Text(
-                              '₹${_totalDue.toStringAsFixed(0)}',
+                              '₹${formatCurrency(_totalDue)}',
                               style: GoogleFonts.lato(
                                 fontSize: 19,
                                 fontWeight: FontWeight.w800,
@@ -3446,12 +3447,12 @@ class _TenantHomeScreenState extends State<TenantHomeScreen> with WidgetsBinding
                                   },
                                 ),
                                 ActionChip(
-                                  label: Text('Bills Only: ₹${_pendingBills.toStringAsFixed(0)}', style: GoogleFonts.lato(fontSize: 11, fontWeight: FontWeight.w700)),
+                                  label: Text('Bills Only: ₹${formatCurrency(_pendingBills)}', style: GoogleFonts.lato(fontSize: 11, fontWeight: FontWeight.w700)),
                                   backgroundColor: Colors.white,
                                   side: const BorderSide(color: Color(0xFFCBD5E1)),
                                   onPressed: () {
                                     setState(() {
-                                      _customPaymentAmountController.text = _pendingBills.toStringAsFixed(0);
+                                      _customPaymentAmountController.text = formatCurrency(_pendingBills);
                                     });
                                   },
                                 ),
@@ -3748,7 +3749,7 @@ class _TenantHomeScreenState extends State<TenantHomeScreen> with WidgetsBinding
                                   final customAmt = double.tryParse(_customPaymentAmountController.text.trim()) ?? 0.0;
                                   final feeToAdd = (_isPartialPayment && customAmt > 0 && _effectivePlatformFee > 0) ? _effectivePlatformFee : 0.0;
                                   final payAmt = (_isPartialPayment && customAmt > 0) ? (customAmt + feeToAdd) : _totalDue;
-                                  return 'Submit Payment • ₹${payAmt.toStringAsFixed(0)}';
+                                  return 'Submit Payment • ₹${formatCurrency(payAmt)}';
                                 }(),
                                 style: GoogleFonts.lato(
                                   fontSize: 14,

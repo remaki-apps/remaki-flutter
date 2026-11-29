@@ -24,9 +24,13 @@ class PendingApprovalsScreen extends StatefulWidget {
 }
 
 class _PendingApprovalsScreenState extends State<PendingApprovalsScreen> {
+  static const int _historyPageSize = 25;
   List<dynamic> _requests = [];
   List<dynamic> _historyRequests = [];
   bool _isLoading = true;
+  bool _hasMoreHistory = false;
+  bool _isLoadingMoreHistory = false;
+  int _historyOffset = 0;
   int _selectedTab = 0; // 0: Pending, 1: History
   String _historyFilter = 'ALL'; // ALL, APPROVED, REJECTED
 
@@ -41,7 +45,10 @@ class _PendingApprovalsScreenState extends State<PendingApprovalsScreen> {
     try {
       final appProvider = Provider.of<AppProvider>(context, listen: false);
       final reqs = await ApiService.fetchPendingPaymentRequests();
-      final historyReqs = await ApiService.fetchApprovalHistory();
+      final historyReqs = await ApiService.fetchApprovalHistory(
+        limit: _historyPageSize,
+        offset: 0,
+      );
       if (!mounted) return;
 
       // Filter to only show requests belonging to the currently selected property.
@@ -70,11 +77,53 @@ class _PendingApprovalsScreenState extends State<PendingApprovalsScreen> {
       setState(() {
         _requests = filtered;
         _historyRequests = filteredHistory;
+        _historyOffset = historyReqs.length;
+        _hasMoreHistory = historyReqs.length >= _historyPageSize;
       });
     } catch (e) {
       if (mounted) FancyToast.showError(context, 'Failed to Load Requests', message: ApiService.cleanErrorMessage(e));
     } finally {
       if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  Future<void> _loadMoreHistory() async {
+    if (_isLoadingMoreHistory || !_hasMoreHistory) return;
+    setState(() => _isLoadingMoreHistory = true);
+    try {
+      final appProvider = Provider.of<AppProvider>(context, listen: false);
+      final more = await ApiService.fetchApprovalHistory(
+        limit: _historyPageSize,
+        offset: _historyOffset,
+      );
+      if (!mounted) return;
+      final currentTenantIds = appProvider.currentTenants.map((t) => t.id).toSet();
+      final filteredMore = more.where((r) {
+        final tid = r['tenantProfileId']?.toString() ?? '';
+        if (appProvider.properties.length <= 1 ||
+            appProvider.selectedPropertyId == null ||
+            appProvider.selectedPropertyId == 'ALL') {
+          return true;
+        }
+        return currentTenantIds.contains(tid);
+      }).toList();
+
+      final existingIds = _historyRequests.map((e) => e['id']?.toString()).toSet();
+      for (final item in filteredMore) {
+        final id = item['id']?.toString();
+        if (id != null && !existingIds.contains(id)) {
+          _historyRequests.add(item);
+          existingIds.add(id);
+        }
+      }
+      setState(() {
+        _historyOffset += more.length;
+        _hasMoreHistory = more.length >= _historyPageSize;
+      });
+    } catch (_) {
+      // Non-critical pagination failure
+    } finally {
+      if (mounted) setState(() => _isLoadingMoreHistory = false);
     }
   }
 
@@ -822,8 +871,35 @@ class _PendingApprovalsScreenState extends State<PendingApprovalsScreen> {
               : ListView.builder(
                   physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
                   padding: EdgeInsets.fromLTRB(16, 4, 16, 24 + MediaQuery.paddingOf(context).bottom),
-                  itemCount: filtered.length,
-                  itemBuilder: (context, index) => _buildHistoryCard(filtered[index] as Map<String, dynamic>),
+                  itemCount: filtered.length + (_hasMoreHistory ? 1 : 0),
+                  itemBuilder: (context, index) {
+                    if (index >= filtered.length) {
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        child: Center(
+                          child: OutlinedButton.icon(
+                            onPressed: _isLoadingMoreHistory ? null : _loadMoreHistory,
+                            icon: _isLoadingMoreHistory
+                                ? const SizedBox(
+                                    width: 16,
+                                    height: 16,
+                                    child: CircularProgressIndicator(strokeWidth: 2),
+                                  )
+                                : const Icon(Icons.expand_more_rounded, size: 18),
+                            label: Text(
+                              _isLoadingMoreHistory ? 'Loading...' : 'Load More History',
+                              style: GoogleFonts.lato(fontWeight: FontWeight.w700),
+                            ),
+                            style: OutlinedButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+                    return _buildHistoryCard(filtered[index] as Map<String, dynamic>);
+                  },
                 ),
         ),
       ],
@@ -1277,56 +1353,78 @@ class _PendingApprovalsScreenState extends State<PendingApprovalsScreen> {
                                       ),
                                     ),
                                   ),
-                                ] else if (proofBytes != null) ...[
+                                ] else if (proofBytes != null || req['hasProofImage'] == true) ...[
                                   const SizedBox(height: 14),
-                                  GestureDetector(
-                                    onTap: () => _showImagePreviewDialog(context, proofBytes!),
-                                    child: Container(
-                                      height: 160,
-                                      width: double.infinity,
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(14),
-                                        border: Border.all(color: const Color(0xFFE2E8F0)),
-                                      ),
-                                      child: ClipRRect(
-                                        borderRadius: BorderRadius.circular(14),
-                                        child: Stack(
-                                          fit: StackFit.expand,
-                                          children: [
-                                            Image.memory(
-                                              proofBytes,
-                                              fit: BoxFit.cover,
-                                              errorBuilder: (_, __, ___) => const Center(
-                                                child: Text('Invalid Screenshot', style: TextStyle(color: Color(0xFF94A3B8))),
-                                              ),
-                                            ),
-                                            Positioned(
-                                              bottom: 8,
-                                              right: 8,
-                                              child: Container(
-                                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                                                decoration: BoxDecoration(
-                                                  color: Colors.black.withValues(alpha: 0.65),
-                                                  borderRadius: BorderRadius.circular(8),
-                                                ),
-                                                child: const Row(
-                                                  mainAxisSize: MainAxisSize.min,
-                                                  children: [
-                                                    Icon(Icons.zoom_in_rounded, color: Colors.white, size: 14),
-                                                    SizedBox(width: 4),
-                                                    Text(
-                                                      'Tap to View',
-                                                      style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
-                                                    ),
-                                                  ],
+                                  if (proofBytes != null)
+                                    GestureDetector(
+                                      onTap: () => _showImagePreviewDialog(context, proofBytes),
+                                      child: Container(
+                                        height: 160,
+                                        width: double.infinity,
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(14),
+                                          border: Border.all(color: const Color(0xFFE2E8F0)),
+                                        ),
+                                        child: ClipRRect(
+                                          borderRadius: BorderRadius.circular(14),
+                                          child: Stack(
+                                            fit: StackFit.expand,
+                                            children: [
+                                              Image.memory(
+                                                proofBytes,
+                                                fit: BoxFit.cover,
+                                                errorBuilder: (_, __, ___) => const Center(
+                                                  child: Text('Invalid Screenshot', style: TextStyle(color: Color(0xFF94A3B8))),
                                                 ),
                                               ),
-                                            ),
-                                          ],
+                                              Positioned(
+                                                bottom: 8,
+                                                right: 8,
+                                                child: Container(
+                                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                                  decoration: BoxDecoration(
+                                                    color: Colors.black.withValues(alpha: 0.65),
+                                                    borderRadius: BorderRadius.circular(8),
+                                                  ),
+                                                  child: const Row(
+                                                    mainAxisSize: MainAxisSize.min,
+                                                    children: [
+                                                      Icon(Icons.zoom_in_rounded, color: Colors.white, size: 14),
+                                                      SizedBox(width: 4),
+                                                      Text(
+                                                        'Tap to View',
+                                                        style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
                                         ),
                                       ),
+                                    )
+                                  else
+                                    OutlinedButton.icon(
+                                      onPressed: () async {
+                                        final raw = await ApiService.fetchPaymentRequestProof(req['id'].toString());
+                                        if (!context.mounted) return;
+                                        if (raw.startsWith('http://') || raw.startsWith('https://')) {
+                                          _showImagePreviewDialog(context, null, imageUrl: raw);
+                                        } else {
+                                          final decoded = _decodeValidImageBytes(raw);
+                                          if (decoded != null) {
+                                            _showImagePreviewDialog(context, decoded);
+                                          }
+                                        }
+                                      },
+                                      icon: const Icon(Icons.image_search_rounded, size: 18),
+                                      label: const Text('Tap to View Payment Proof'),
+                                      style: OutlinedButton.styleFrom(
+                                        minimumSize: const Size(double.infinity, 46),
+                                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                                      ),
                                     ),
-                                  ),
                                 ],
 
                                 const SizedBox(height: 16),

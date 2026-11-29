@@ -11,6 +11,7 @@ import '../widgets/fancy_toast.dart';
 import '../widgets/tenant_avatar.dart';
 import '../widgets/custom_date_picker.dart';
 import '../widgets/keyboard_responsive_layout.dart';
+import '../utils/string_utils.dart';
 
 class RecordPaymentScreen extends StatefulWidget {
   final String tenantId;
@@ -47,13 +48,13 @@ class _RecordPaymentScreenState extends State<RecordPaymentScreen> {
         setState(() {
           if (hasRent && hasBills) {
             _paymentType = 'BOTH';
-            _amountController.text = (rentAmt + billsAmt).toStringAsFixed(0);
+            _amountController.text = formatCurrency(rentAmt + billsAmt);
           } else if (hasBills) {
             _paymentType = 'BILLS';
-            _amountController.text = billsAmt.toStringAsFixed(0);
+            _amountController.text = formatCurrency(billsAmt);
           } else {
             _paymentType = 'RENT';
-            _amountController.text = rentAmt.toStringAsFixed(0);
+            _amountController.text = formatCurrency(rentAmt);
           }
         });
       }
@@ -83,7 +84,7 @@ class _RecordPaymentScreenState extends State<RecordPaymentScreen> {
   void _setAmountAndType(double amount, String type) {
     setState(() {
       _paymentType = type;
-      _amountController.text = amount.toStringAsFixed(0);
+      _amountController.text = formatCurrency(amount);
     });
   }
 
@@ -378,20 +379,20 @@ class _RecordPaymentScreenState extends State<RecordPaymentScreen> {
                                   ),
                                   if (hasRent && hasBills)
                                     _buildPresetChip(
-                                      'Full Dues (₹${(rentAmt + billsAmt + pFee).toStringAsFixed(0)})',
-                                      _paymentType == 'BOTH' && enteredAmount == (rentAmt + billsAmt + pFee),
+                                      'Full Dues (₹${formatCurrency(rentAmt + billsAmt + pFee)})',
+                                      _paymentType == 'BOTH' && (enteredAmount - (rentAmt + billsAmt + pFee)).abs() < 0.01,
                                       () => _setAmountAndType(rentAmt + billsAmt + pFee, 'BOTH'),
                                     ),
                                   if (hasRent)
                                     _buildPresetChip(
-                                      'Rent Only (₹${(rentAmt + pFee).toStringAsFixed(0)})',
-                                      _paymentType == 'RENT' && enteredAmount == (rentAmt + pFee),
+                                      'Rent Only (₹${formatCurrency(rentAmt + pFee)})',
+                                      _paymentType == 'RENT' && (enteredAmount - (rentAmt + pFee)).abs() < 0.01,
                                       () => _setAmountAndType(rentAmt + pFee, 'RENT'),
                                     ),
                                   if (hasBills)
                                     _buildPresetChip(
-                                      'Bill Only (₹${billsAmt.toStringAsFixed(0)})',
-                                      _paymentType == 'BILLS' && enteredAmount == billsAmt,
+                                      'Bill Only (₹${formatCurrency(billsAmt)})',
+                                      _paymentType == 'BILLS' && (enteredAmount - billsAmt).abs() < 0.01,
                                       () => _setAmountAndType(billsAmt, 'BILLS'),
                                     ),
                                 ],

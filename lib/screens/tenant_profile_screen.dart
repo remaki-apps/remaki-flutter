@@ -17,6 +17,7 @@ import '../widgets/app_shimmer.dart';
 import '../widgets/payment_splitup_card.dart';
 import '../widgets/custom_expandable_dropdown.dart';
 import '../utils/phone_utils.dart';
+import '../utils/string_utils.dart';
 
 class TenantProfileScreen extends StatefulWidget {
   final String tenantId;
@@ -848,7 +849,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                                   ),
                                   const SizedBox(height: 2),
                                   Text(
-                                    'Tenant has paid monthly rent, but split utility bill of ₹${tenant.totalPendingBills.toStringAsFixed(0)} is not paid yet.',
+                                    'Tenant has paid monthly rent, but split utility bill of ₹${formatCurrency(tenant.totalPendingBills)} is not paid yet.',
                                     style: const TextStyle(
                                       fontSize: 11.5,
                                       fontWeight: FontWeight.w500,
@@ -1031,7 +1032,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                               return _buildModernDetailItem(
                                 Icons.receipt_long_outlined,
                                 '${c.description}$dueDateStr',
-                                '+ ₹${c.amount.toStringAsFixed(0)}',
+                                '+ ₹${formatCurrency(c.amount)}',
                               );
                             },
                           ),
@@ -1814,38 +1815,38 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                     ),
                     if (hasRent && hasBills)
                       ChoiceChip(
-                        label: Text('Full Dues (₹${(rentAmt + billsAmt + pFee).toStringAsFixed(0)})'),
-                        selected: selectedType == 'BOTH' && enteredAmt == (rentAmt + billsAmt + pFee),
+                        label: Text('Full Dues (₹${formatCurrency(rentAmt + billsAmt + pFee)})'),
+                        selected: selectedType == 'BOTH' && (enteredAmt - (rentAmt + billsAmt + pFee)).abs() < 0.01,
                         onSelected: (val) {
                           if (val) {
                             setSheetState(() {
                               selectedType = 'BOTH';
-                              amountController.text = (rentAmt + billsAmt + pFee).toStringAsFixed(0);
+                              amountController.text = formatCurrency(rentAmt + billsAmt + pFee);
                             });
                           }
                         },
                       ),
                     ChoiceChip(
-                      label: Text('Rent Only (₹${(rentAmt + pFee).toStringAsFixed(0)})'),
-                      selected: selectedType == 'RENT' && enteredAmt == (rentAmt + pFee),
+                      label: Text('Rent Only (₹${formatCurrency(rentAmt + pFee)})'),
+                      selected: selectedType == 'RENT' && (enteredAmt - (rentAmt + pFee)).abs() < 0.01,
                       onSelected: (val) {
                         if (val) {
                           setSheetState(() {
                             selectedType = 'RENT';
-                            amountController.text = (rentAmt + pFee).toStringAsFixed(0);
+                            amountController.text = formatCurrency(rentAmt + pFee);
                           });
                         }
                       },
                     ),
                     if (hasBills)
                       ChoiceChip(
-                        label: Text('Bill Only (₹${billsAmt.toStringAsFixed(0)})'),
-                        selected: selectedType == 'BILLS' && enteredAmt == billsAmt,
+                        label: Text('Bill Only (₹${formatCurrency(billsAmt)})'),
+                        selected: selectedType == 'BILLS' && (enteredAmt - billsAmt).abs() < 0.01,
                         onSelected: (val) {
                           if (val) {
                             setSheetState(() {
                               selectedType = 'BILLS';
-                              amountController.text = billsAmt.toStringAsFixed(0);
+                              amountController.text = formatCurrency(billsAmt);
                             });
                           }
                         },

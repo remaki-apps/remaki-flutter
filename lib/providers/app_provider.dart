@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
@@ -22,6 +23,12 @@ class AppProvider with ChangeNotifier {
   bool isLoading = true;
   String? lastSyncError;
   bool isNavBarHidden = false;
+
+  static const int paymentsPageSize = 50;
+  bool hasMorePayments = false;
+  bool isLoadingMorePayments = false;
+  int _paymentsOffset = 0;
+  Timer? _saveDebounceTimer;
 
   void setNavBarHidden(bool hidden) {
     if (isNavBarHidden != hidden) {
@@ -68,6 +75,7 @@ class AppProvider with ChangeNotifier {
   }
 
   void selectProperty(String? propertyId) {
+    final previousPropertyId = selectedPropertyId;
     if (properties.isNotEmpty) {
       if (propertyId == null || propertyId == 'ALL' || !properties.any((p) => p.id == propertyId)) {
         selectedPropertyId = properties.first.id;
@@ -89,6 +97,13 @@ class AppProvider with ChangeNotifier {
     }
     saveToStorage();
     notifyListeners();
+    if (selectedPropertyId != previousPropertyId &&
+        ApiService.isLoggedIn &&
+        ApiService.role == 'ADMIN') {
+      _paymentsOffset = 0;
+      hasMorePayments = false;
+      loadFromAPI(showLoading: false);
+    }
   }
 
   Future<void>? _activeLoadFuture;
@@ -130,13 +145,36 @@ class AppProvider with ChangeNotifier {
     }
     lastSyncError = null;
     try {
-      // Fetch admin profile, tenants, rooms, and payments concurrently in parallel
-      final adminProfileFuture = ApiService.role == 'ADMIN'
-          ? ApiService.fetchAdminProfile()
-          : Future<Map<String, dynamic>?>.value(null);
-      final tenantsFuture = ApiService.fetchTenants();
-      final roomsFuture = ApiService.fetchRooms();
-      final paymentsFuture = ApiService.fetchPayments();
+      Map<String, dynamic>? adminData;
+      String? scopedPropertyId = effectivePropertyId;
+
+      if (scopedPropertyId == null) {
+        adminData = await ApiService.fetchAdminProfile();
+        if (adminData != null) {
+          final rawProps = (adminData['properties'] as List<dynamic>?) ?? [];
+          final parsedProps = rawProps
+              .whereType<Map<String, dynamic>>()
+              .map((p) => PropertyItem.fromJson(p))
+              .toList();
+          if (parsedProps.isNotEmpty) {
+            properties = parsedProps;
+            selectedPropertyId = properties.first.id;
+            scopedPropertyId = selectedPropertyId;
+          }
+        }
+      }
+
+      // Fetch admin profile (if not already fetched), tenants, rooms, and payments concurrently
+      final adminProfileFuture = adminData != null
+          ? Future<Map<String, dynamic>?>.value(adminData)
+          : ApiService.fetchAdminProfile();
+      final tenantsFuture = ApiService.fetchTenants(propertyId: scopedPropertyId);
+      final roomsFuture = ApiService.fetchRooms(propertyId: scopedPropertyId);
+      final paymentsFuture = ApiService.fetchPayments(
+        propertyId: scopedPropertyId,
+        limit: paymentsPageSize,
+        offset: 0,
+      );
 
       final results = await Future.wait([
         adminProfileFuture,
@@ -145,7 +183,7 @@ class AppProvider with ChangeNotifier {
         paymentsFuture,
       ]);
 
-      final adminData = results[0] as Map<String, dynamic>?;
+      adminData = results[0] as Map<String, dynamic>?;
       final tenantsData = results[1] as List<dynamic>;
       final roomsData = results[2] as List<dynamic>;
       final paymentsData = results[3] as List<dynamic>;
@@ -257,53 +295,9 @@ class AppProvider with ChangeNotifier {
         );
       }).toList();
 
-      payments = paymentsData.whereType<Map<String, dynamic>>().map((e) {
-        final tId = e['tenantId']?.toString() ?? '';
-        Tenant? matchedTenant;
-        try {
-          matchedTenant = tenants.firstWhere((t) => t.id == tId);
-        } catch (_) {}
-
-        String? roomInfo = e['roomNumber']?.toString();
-        if (roomInfo == null && matchedTenant != null && matchedTenant.roomId.isNotEmpty) {
-          try {
-            final r = rooms.firstWhere((room) => room.id == matchedTenant!.roomId);
-            String label = formatRoomName(r.number);
-            if (matchedTenant.bedId.isNotEmpty) {
-              try {
-                final b = r.beds.firstWhere((bed) => bed.id == matchedTenant!.bedId);
-                label = '${formatRoomName(r.number)} (${formatBedName(b.name)})';
-              } catch (_) {}
-            }
-            roomInfo = label;
-          } catch (_) {}
-        }
-
-        final explicitPropId = e['propertyId']?.toString();
-        final propId = (explicitPropId != null && explicitPropId.isNotEmpty)
-            ? explicitPropId
-            : (matchedTenant != null && matchedTenant.propertyId.isNotEmpty)
-                ? matchedTenant.propertyId
-                : (matchedTenant != null && matchedTenant.roomId.isNotEmpty)
-                    ? rooms.firstWhere((r) => r.id == matchedTenant!.roomId, orElse: () => Room(id: '', number: '', floor: '', capacity: 0, beds: [])).propertyId
-                    : null;
-
-        return Payment(
-          id: e['id']?.toString() ?? '',
-          tenantId: tId,
-          propertyId: propId,
-          amount: (e['amount'] as num?)?.toDouble() ?? 0.0,
-          method: e['method']?.toString() ?? 'UPI',
-          date: e['date'] != null ? DateTime.tryParse(e['date'].toString()) ?? DateTime.now() : DateTime.now(),
-          tenantName: e['tenantName']?.toString() ?? matchedTenant?.name ?? 'Tenant',
-          roomNumber: roomInfo,
-          notes: e['notes']?.toString(),
-          billingMonth: e['billingMonth']?.toString(),
-          platformFee: (e['platformFee'] as num?)?.toDouble() ?? 0.0,
-          rentAmount: (e['rentAmount'] as num?)?.toDouble() ?? 0.0,
-          billAmount: (e['billAmount'] as num?)?.toDouble() ?? 0.0,
-        );
-      }).toList();
+      payments = _parsePaymentMaps(paymentsData);
+      _paymentsOffset = paymentsData.length;
+      hasMorePayments = paymentsData.length >= paymentsPageSize;
 
       for (var tenant in tenants) {
         if (tenant.roomId.isNotEmpty && tenant.bedId.isNotEmpty) {
@@ -352,6 +346,131 @@ class AppProvider with ChangeNotifier {
     } finally {
       isLoading = false;
       notifyListeners();
+    }
+  }
+
+  List<Payment> _parsePaymentMaps(List<dynamic> paymentsData) {
+    return paymentsData.whereType<Map<String, dynamic>>().map((e) {
+      final tId = e['tenantId']?.toString() ?? '';
+      Tenant? matchedTenant;
+      try {
+        matchedTenant = tenants.firstWhere((t) => t.id == tId);
+      } catch (_) {}
+
+      String? roomInfo = e['roomNumber']?.toString();
+      if (roomInfo == null && matchedTenant != null && matchedTenant.roomId.isNotEmpty) {
+        try {
+          final r = rooms.firstWhere((room) => room.id == matchedTenant!.roomId);
+          String label = formatRoomName(r.number);
+          if (matchedTenant.bedId.isNotEmpty) {
+            try {
+              final b = r.beds.firstWhere((bed) => bed.id == matchedTenant!.bedId);
+              label = '${formatRoomName(r.number)} (${formatBedName(b.name)})';
+            } catch (_) {}
+          }
+          roomInfo = label;
+        } catch (_) {}
+      }
+
+      final explicitPropId = e['propertyId']?.toString();
+      final propId = (explicitPropId != null && explicitPropId.isNotEmpty)
+          ? explicitPropId
+          : (matchedTenant != null && matchedTenant.propertyId.isNotEmpty)
+              ? matchedTenant.propertyId
+              : (matchedTenant != null && matchedTenant.roomId.isNotEmpty)
+                  ? rooms.firstWhere((r) => r.id == matchedTenant!.roomId, orElse: () => Room(id: '', number: '', floor: '', capacity: 0, beds: [])).propertyId
+                  : null;
+
+      return Payment(
+        id: e['id']?.toString() ?? '',
+        tenantId: tId,
+        propertyId: propId,
+        amount: (e['amount'] as num?)?.toDouble() ?? 0.0,
+        method: e['method']?.toString() ?? 'UPI',
+        date: e['date'] != null ? DateTime.tryParse(e['date'].toString()) ?? DateTime.now() : DateTime.now(),
+        tenantName: e['tenantName']?.toString() ?? matchedTenant?.name ?? 'Tenant',
+        roomNumber: roomInfo,
+        notes: e['notes']?.toString(),
+        billingMonth: e['billingMonth']?.toString(),
+        platformFee: (e['platformFee'] as num?)?.toDouble() ?? 0.0,
+        rentAmount: (e['rentAmount'] as num?)?.toDouble() ?? 0.0,
+        billAmount: (e['billAmount'] as num?)?.toDouble() ?? 0.0,
+      );
+    }).toList();
+  }
+
+  Future<void> loadMorePayments() async {
+    if (isLoadingMorePayments || !hasMorePayments || !ApiService.isLoggedIn || ApiService.role != 'ADMIN') {
+      return;
+    }
+    isLoadingMorePayments = true;
+    notifyListeners();
+    try {
+      final pageData = await ApiService.fetchPayments(
+        propertyId: effectivePropertyId,
+        limit: paymentsPageSize,
+        offset: _paymentsOffset,
+      );
+      final parsed = _parsePaymentMaps(pageData);
+      final existingIds = payments.map((p) => p.id).toSet();
+      for (final p in parsed) {
+        if (!existingIds.contains(p.id)) {
+          payments.add(p);
+          existingIds.add(p.id);
+        }
+      }
+      _paymentsOffset += pageData.length;
+      hasMorePayments = pageData.length >= paymentsPageSize;
+    } catch (e) {
+      debugPrint('loadMorePayments error: $e');
+    } finally {
+      isLoadingMorePayments = false;
+      notifyListeners();
+    }
+  }
+
+  /// Ensures all historical payments are loaded in bounded chunks (e.g., before CSV/Excel export).
+  Future<void> ensureAllPaymentsLoaded() async {
+    if (!hasMorePayments || !ApiService.isLoggedIn || ApiService.role != 'ADMIN') {
+      return;
+    }
+    const int chunkSize = 200;
+    final existingIds = payments.map((p) => p.id).toSet();
+    while (hasMorePayments) {
+      final chunk = await ApiService.fetchPayments(
+        propertyId: effectivePropertyId,
+        limit: chunkSize,
+        offset: _paymentsOffset,
+      );
+      final parsed = _parsePaymentMaps(chunk);
+      for (final p in parsed) {
+        if (!existingIds.contains(p.id)) {
+          payments.add(p);
+          existingIds.add(p.id);
+        }
+      }
+      _paymentsOffset += chunk.length;
+      hasMorePayments = chunk.length >= chunkSize;
+      if (chunk.isEmpty) break;
+    }
+    notifyListeners();
+  }
+
+  Future<void> refreshPayments() async {
+    if (!ApiService.isLoggedIn || ApiService.role != 'ADMIN') return;
+    try {
+      final paymentsData = await ApiService.fetchPayments(
+        propertyId: effectivePropertyId,
+        limit: paymentsPageSize,
+        offset: 0,
+      );
+      payments = _parsePaymentMaps(paymentsData);
+      _paymentsOffset = paymentsData.length;
+      hasMorePayments = paymentsData.length >= paymentsPageSize;
+      saveToStorage();
+      notifyListeners();
+    } catch (e) {
+      debugPrint('refreshPayments error: $e');
     }
   }
 
@@ -411,6 +530,25 @@ class AppProvider with ChangeNotifier {
   }
 
   Future<void> saveToStorage() async {
+    _saveDebounceTimer?.cancel();
+    _saveDebounceTimer = Timer(const Duration(milliseconds: 500), () {
+      unawaited(_writeToStorageNow());
+    });
+  }
+
+  Future<void> flushStorage() async {
+    _saveDebounceTimer?.cancel();
+    _saveDebounceTimer = null;
+    await _writeToStorageNow();
+  }
+
+  @override
+  void dispose() {
+    _saveDebounceTimer?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _writeToStorageNow() async {
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(_roomsKey, jsonEncode(rooms.map((r) => r.toJson()).toList()));
@@ -516,7 +654,9 @@ class AppProvider with ChangeNotifier {
   List<Tenant> get newTenantsThisMonth => currentTenants.where((t) => t.moveInDate.month == DateTime.now().month).toList();
 
   bool _hasRentDueNow(Tenant t) {
-    final bool hasPendingRent = (t.pendingRentAmount > 0 || !t.isPaid) && t.paymentStatus != 'PAID';
+    final bool hasPendingRent =
+        (t.pendingRentAmount > 0 || (t.rentAmount > 0 && !t.isPaid)) &&
+            t.paymentStatus != 'PAID';
     if (!hasPendingRent) return false;
     return _isDueDateReached(
       t.rentDueDate,

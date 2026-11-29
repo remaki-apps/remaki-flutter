@@ -593,6 +593,31 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
                     );
                   },
                 ),
+              if (appProvider.hasMorePayments) ...[
+                const SizedBox(height: 14),
+                Center(
+                  child: OutlinedButton.icon(
+                    onPressed: appProvider.isLoadingMorePayments
+                        ? null
+                        : () => appProvider.loadMorePayments(),
+                    icon: appProvider.isLoadingMorePayments
+                        ? const SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.expand_more_rounded, size: 18),
+                    label: Text(
+                      appProvider.isLoadingMorePayments ? 'Loading...' : 'Load More Payments',
+                      style: GoogleFonts.lato(fontWeight: FontWeight.w700),
+                    ),
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    ),
+                  ),
+                ),
+              ],
             ],
           ),
         ),

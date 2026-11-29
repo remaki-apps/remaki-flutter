@@ -11,6 +11,7 @@ import '../widgets/tenant_avatar.dart';
 import '../widgets/fancy_toast.dart';
 import '../widgets/app_shimmer.dart';
 import '../utils/phone_utils.dart';
+import '../utils/string_utils.dart';
 
 class UnpaidTenantsScreen extends StatefulWidget {
   final String? filter;
@@ -331,7 +332,7 @@ class _UnpaidTenantsScreenState extends State<UnpaidTenantsScreen> {
                                                 ),
                                               ),
                                               TextSpan(
-                                                text: '₹${totalPending.toStringAsFixed(0)}',
+                                                text: '₹${formatCurrency(totalPending)}',
                                                 style: TextStyle(
                                                   fontSize: 13.5,
                                                   fontWeight: FontWeight.bold,
@@ -438,7 +439,7 @@ class _UnpaidTenantsScreenState extends State<UnpaidTenantsScreen> {
                                     if (tenant.totalPendingBills > 0 && tenant.pendingRentAmount > 0) ...[
                                       const SizedBox(height: 2),
                                       Text(
-                                        'Rent: ₹${tenant.pendingRentAmount.toStringAsFixed(0)} • Bills: ₹${tenant.totalPendingBills.toStringAsFixed(0)}',
+                                        'Rent: ₹${formatCurrency(tenant.pendingRentAmount)} • Bills: ₹${formatCurrency(tenant.totalPendingBills)}',
                                         style: const TextStyle(
                                           fontSize: 11,
                                           color: Color(0xFF64748B),

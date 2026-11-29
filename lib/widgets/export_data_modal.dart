@@ -34,8 +34,8 @@ class _ExportDataModalState extends State<ExportDataModal> {
       _result = null;
     });
 
-    // Small delay to ensure smooth UI transition
-    await Future.delayed(const Duration(milliseconds: 400));
+    // Ensure all paginated payments are loaded in bounded chunks before exporting
+    await provider.ensureAllPaymentsLoaded();
     final result = await ExportService.exportToExcelFile(provider);
 
     if (mounted) {
@@ -61,14 +61,22 @@ class _ExportDataModalState extends State<ExportDataModal> {
   }
 
   Future<void> _copyCsvContent(AppProvider provider) async {
-    final csv = ExportService.generateMasterCsv(provider);
-    await Clipboard.setData(ClipboardData(text: csv));
-    if (mounted) {
-      FancyToast.showSuccess(
-        context,
-        'Spreadsheet Copied',
-        message: 'Paste directly into Excel or Google Sheets',
-      );
+    setState(() => _isExporting = true);
+    try {
+      await provider.ensureAllPaymentsLoaded();
+      final csv = ExportService.generateMasterCsv(provider);
+      await Clipboard.setData(ClipboardData(text: csv));
+      if (mounted) {
+        FancyToast.showSuccess(
+          context,
+          'Spreadsheet Copied',
+          message: 'Paste directly into Excel or Google Sheets',
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _isExporting = false);
+      }
     }
   }
 

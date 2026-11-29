@@ -6,15 +6,18 @@
 //   - Never cache API calls
 // ─────────────────────────────────────────────────────────────────────────────
 
-const CACHE_NAME = 'remaki-cache-v3';
+const CACHE_NAME = 'remaki-cache-v4';
 
 // Essential entry files that must always be fresh from server when online
 const NETWORK_FIRST_URLS = [
   '/',
   '/index.html',
   '/flutter_bootstrap.js',
-  '/main.dart.js',
   '/version.json',
+];
+
+const SWR_URLS = [
+  '/main.dart.js',
 ];
 
 // App shell files to precache for offline availability
@@ -80,13 +83,34 @@ self.addEventListener('fetch', (event) => {
   }
 
   // 1. API calls & Service Worker scripts: always network directly, never cached
+  const isCacheableCdn =
+    url.hostname.includes('gstatic.com') ||
+    url.hostname.includes('googleapis.com');
   const isBypass =
     url.pathname.includes('/api/') ||
     url.pathname.includes('firebase-messaging-sw.js') ||
-    url.hostname !== self.location.hostname;
+    (url.hostname !== self.location.hostname && !isCacheableCdn);
 
   if (isBypass || request.method !== 'GET') {
     event.respondWith(fetch(request));
+    return;
+  }
+
+  // 2. Stale-While-Revalidate for main.dart.js (instant cached boot + background update)
+  const isSwr = SWR_URLS.some((p) => url.pathname === p || url.pathname.endsWith(p));
+  if (isSwr) {
+    event.respondWith(
+      caches.match(request).then((cached) => {
+        const networkFetch = fetch(request).then((response) => {
+          if (response && response.status === 200) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          }
+          return response;
+        });
+        return cached || networkFetch;
+      })
+    );
     return;
   }
 

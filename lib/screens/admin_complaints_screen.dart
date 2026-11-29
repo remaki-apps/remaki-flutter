@@ -46,7 +46,8 @@ class _AdminComplaintsScreenState extends State<AdminComplaintsScreen> {
     });
 
     try {
-      final data = await ApiService.fetchAdminComplaints();
+      final propId = context.read<AppProvider>().effectivePropertyId;
+      final data = await ApiService.fetchAdminComplaints(propertyId: propId);
       if (!mounted) return;
       setState(() {
         final fiveDaysAgo = DateTime.now().subtract(const Duration(days: 5));

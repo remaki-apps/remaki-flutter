@@ -406,9 +406,29 @@ class _TenantComplaintsScreenState extends State<TenantComplaintsScreen> {
                             });
 
                             try {
+                              String? r2PublicUrl;
                               String? base64Str;
                               if (selectedImageBytes != null) {
-                                base64Str = 'data:image/webp;base64,${base64Encode(selectedImageBytes!)}';
+                                try {
+                                  final presigned = await ApiService.getPresignedUploadUrl(
+                                    folder: 'complaints',
+                                    fileName: 'complaint_${DateTime.now().millisecondsSinceEpoch}.webp',
+                                    contentType: 'image/webp',
+                                  );
+                                  final uploadUrl = presigned['uploadUrl']?.toString();
+                                  final publicUrl = presigned['publicUrl']?.toString();
+                                  if (uploadUrl != null && publicUrl != null && !uploadUrl.contains('mock-presigned=true')) {
+                                    final ok = await ApiService.uploadBytesToR2(uploadUrl, selectedImageBytes!, 'image/webp');
+                                    if (ok) {
+                                      r2PublicUrl = publicUrl;
+                                    }
+                                  }
+                                } catch (err) {
+                                  debugPrint('[TenantComplaints] R2 direct upload bypassed: $err');
+                                }
+                                if (r2PublicUrl == null) {
+                                  base64Str = 'data:image/webp;base64,${base64Encode(selectedImageBytes!)}';
+                                }
                               }
 
                               final nav = Navigator.of(ctx);
@@ -416,6 +436,7 @@ class _TenantComplaintsScreenState extends State<TenantComplaintsScreen> {
                                 category: selectedCategory,
                                 title: title,
                                 description: desc,
+                                mediaUrl: r2PublicUrl,
                                 mediaBase64: base64Str,
                               );
                               nav.pop();

@@ -80,7 +80,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   Future<void> _loadPendingComplaints() async {
     try {
-      final count = await ApiService.fetchPendingComplaintsCount();
+      final propId = context.read<AppProvider>().effectivePropertyId;
+      final count = await ApiService.fetchPendingComplaintsCount(propertyId: propId);
       if (mounted) {
         setState(() {
           _pendingComplaintsCount = count;

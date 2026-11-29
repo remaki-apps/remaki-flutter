@@ -17,6 +17,7 @@ class ApiException implements Exception {
 }
 
 class ApiService {
+  static final http.Client _httpClient = http.Client();
   static String get _baseUrl => EnvConfig.apiUrl;
   static String get baseUrl => EnvConfig.apiUrl;
   // Note: Appending /graphql as this is a GraphQL backend
@@ -237,7 +238,7 @@ class ApiService {
           headers['Authorization'] = 'Bearer $_token';
         }
 
-        final response = await http.post(
+        final response = await _httpClient.post(
           Uri.parse(_baseUrl),
           headers: headers,
           body: jsonEncode({
@@ -383,10 +384,10 @@ class ApiService {
 
   // --- Queries ---
 
-  static Future<List<dynamic>> fetchTenants() async {
+  static Future<List<dynamic>> fetchTenants({String? propertyId}) async {
     const String query = '''
-      query {
-        tenants {
+      query Tenants(\$propertyId: ID) {
+        tenants(propertyId: \$propertyId) {
           id
           name
           phone
@@ -443,7 +444,9 @@ class ApiService {
         }
       }
     ''';
-    final data = await performQuery(query);
+    final data = await performQuery(query, variables: {
+      if (propertyId != null && propertyId.isNotEmpty) 'propertyId': propertyId,
+    });
     return data['tenants'] ?? [];
   }
 
@@ -669,6 +672,7 @@ class ApiService {
             electricityCalculatorEnabled
             electricityCostPerUnit
             genderPolicy
+            isPrimaryOwner
           }
         }
       }
@@ -832,58 +836,49 @@ class ApiService {
     return result['transferTenant'] != null;
   }
 
-  static Future<List<dynamic>> fetchPayments({String? tenantId}) async {
+  static Future<List<dynamic>> fetchPayments({
+    String? tenantId,
+    String? propertyId,
+    String? month,
+    int? limit,
+    int? offset,
+  }) async {
     try {
-      String query;
-      if (tenantId != null) {
-        query = '''
-          query {
-            payments(tenantId: "$tenantId") {
-              id
-              tenantId
-              amount
-              method
-              date
-              notes
-              propertyId
-              billingMonth
-              platformFee
-              rentAmount
-              billAmount
-            }
+      const String query = '''
+        query Payments(\$tenantId: ID, \$month: String, \$propertyId: ID, \$limit: Int, \$offset: Int) {
+          payments(tenantId: \$tenantId, month: \$month, propertyId: \$propertyId, limit: \$limit, offset: \$offset) {
+            id
+            tenantId
+            amount
+            method
+            date
+            notes
+            propertyId
+            billingMonth
+            platformFee
+            rentAmount
+            billAmount
           }
-        ''';
-      } else {
-        query = '''
-          query {
-            payments {
-              id
-              tenantId
-              amount
-              method
-              date
-              notes
-              propertyId
-              billingMonth
-              platformFee
-              rentAmount
-              billAmount
-            }
-          }
-        ''';
-      }
-      final response = await performQuery(query);
+        }
+      ''';
+      final response = await performQuery(query, variables: {
+        if (tenantId != null) 'tenantId': tenantId,
+        if (month != null && month.isNotEmpty) 'month': month,
+        if (propertyId != null && propertyId.isNotEmpty) 'propertyId': propertyId,
+        if (limit != null) 'limit': limit,
+        if (offset != null) 'offset': offset,
+      });
       return response['payments'] ?? [];
     } catch (e) {
-      debugPrint('fetchPayments error: $e');
+      debugPrint('fetchPayments error: \$e');
       return [];
     }
   }
 
-  static Future<List<dynamic>> fetchRooms() async {
+  static Future<List<dynamic>> fetchRooms({String? propertyId}) async {
     const String query = '''
-      query {
-        rooms {
+      query Rooms(\$propertyId: ID) {
+        rooms(propertyId: \$propertyId) {
           id
           propertyId
           roomNumber
@@ -906,7 +901,9 @@ class ApiService {
         }
       }
     ''';
-    final data = await performQuery(query);
+    final data = await performQuery(query, variables: {
+      if (propertyId != null && propertyId.isNotEmpty) 'propertyId': propertyId,
+    });
     return data['rooms'] ?? [];
   }
 
@@ -1195,14 +1192,16 @@ class ApiService {
     }
   }
 
-  static Future<int> fetchPendingComplaintsCount() async {
+  static Future<int> fetchPendingComplaintsCount({String? propertyId}) async {
     const String query = '''
-      query {
-        pendingComplaintsCount
+      query PendingComplaintsCount(\$propertyId: ID) {
+        pendingComplaintsCount(propertyId: \$propertyId)
       }
     ''';
     try {
-      final data = await performQuery(query);
+      final data = await performQuery(query, variables: {
+        if (propertyId != null && propertyId.isNotEmpty) 'propertyId': propertyId,
+      });
       return (data['pendingComplaintsCount'] as num?)?.toInt() ?? 0;
     } catch (e) {
       debugPrint('Error fetching pending complaints count: \$e');
@@ -1259,7 +1258,6 @@ class ApiService {
           paymentType
           method
           imageUrl
-          proofImageBase64
           hasProofImage
           description
           status
@@ -1499,10 +1497,10 @@ class ApiService {
     return data['myComplaints'] ?? [];
   }
 
-  static Future<List<dynamic>> fetchAdminComplaints({String? status}) async {
+  static Future<List<dynamic>> fetchAdminComplaints({String? status, String? propertyId}) async {
     const String query = '''
-      query AdminComplaints(\$status: ComplaintStatus) {
-        adminComplaints(status: \$status) {
+      query AdminComplaints(\$status: ComplaintStatus, \$propertyId: ID) {
+        adminComplaints(status: \$status, propertyId: \$propertyId) {
           id
           tenantProfileId
           adminId
@@ -1525,7 +1523,10 @@ class ApiService {
         }
       }
     ''';
-    final data = await performQuery(query, variables: status != null ? {'status': status} : {});
+    final data = await performQuery(query, variables: {
+      if (status != null) 'status': status,
+      if (propertyId != null && propertyId.isNotEmpty) 'propertyId': propertyId,
+    });
     return data['adminComplaints'] ?? [];
   }
 
@@ -1533,6 +1534,7 @@ class ApiService {
     String? category,
     required String title,
     String? description,
+    String? mediaUrl,
     String? mediaBase64,
   }) async {
     const String mutation = '''
@@ -1561,6 +1563,7 @@ class ApiService {
         'category': (category != null && category.trim().isNotEmpty) ? category.trim() : 'OTHER',
         'title': title.trim(),
         'description': (description != null) ? description.trim() : '',
+        if (mediaUrl != null && mediaUrl.isNotEmpty) 'mediaUrl': mediaUrl,
         if (mediaBase64 != null && mediaBase64.isNotEmpty) 'mediaBase64': mediaBase64,
       }
     });
