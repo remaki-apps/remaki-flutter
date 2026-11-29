@@ -218,99 +218,12 @@ class AppProvider with ChangeNotifier {
         }
       }
       
-      rooms = roomsData.whereType<Map<String, dynamic>>().map((e) {
-        final rawBeds = (e['beds'] as List<dynamic>?) ?? [];
-        final rawRoomType = (e['roomType']?.toString() ?? 'NON_AC').toUpperCase();
-        final bedList = rawBeds.whereType<Map<String, dynamic>>().map((b) => Bed(
-          id: b['id']?.toString() ?? '',
-          name: b['bedLabel']?.toString() ?? 'Bed',
-          isAvailable: b['status'] == 'AVAILABLE' || b['status'] == 'VACANT',
-        )).toList();
-        final cap = e['beds'] != null ? bedList.length : ((e['capacity'] as num?)?.toInt() ?? rawBeds.length);
-        return Room(
-          id: e['id']?.toString() ?? '',
-          propertyId: e['propertyId']?.toString() ?? '',
-          number: e['roomNumber']?.toString() ?? '',
-          floor: e['floorNumber']?.toString() ?? 'Ground Floor',
-          capacity: cap,
-          roomType: rawRoomType == 'AC' ? 'AC' : 'NON_AC',
-          foodOption: e['foodOption']?.toString() ?? 'WITH_FOOD',
-          monthlyRentWithFood: (e['monthlyRentWithFood'] as num?)?.toDouble(),
-          monthlyRentWithoutFood: (e['monthlyRentWithoutFood'] as num?)?.toDouble(),
-          beds: bedList,
-        );
-      }).toList();
-      rooms.sort((a, b) => naturalCompare(a.number, b.number));
-
-      tenants = tenantsData.whereType<Map<String, dynamic>>().where((e) => e['status'] != 'MOVED_OUT').map((e) {
-        final roomMap = e['room'] as Map<String, dynamic>?;
-        final bedMap = e['bed'] as Map<String, dynamic>?;
-        final billsList = (e['bills'] as List<dynamic>?) ?? [];
-        final monthlyRent = (e['monthlyRent'] as num?)?.toDouble() ?? 0.0;
-        final pendingRent = (e['pendingRentAmount'] as num?)?.toDouble() ?? monthlyRent;
-
-        return Tenant(
-          id: e['id']?.toString() ?? '',
-          name: e['name']?.toString() ?? 'Tenant',
-          phone: e['phone']?.toString() ?? '',
-          email: e['email']?.toString() ?? '',
-          emergencyContact: e['emergencyContact']?.toString(),
-          imageUrl: e['imageUrl']?.toString(),
-          roomId: roomMap?['id']?.toString() ?? '',
-          bedId: bedMap?['id']?.toString() ?? '',
-          moveInDate: e['moveInDate'] != null ? DateTime.tryParse(e['moveInDate'].toString()) ?? DateTime.now() : DateTime.now(),
-          rentAmount: monthlyRent,
-          securityDeposit: (e['securityDeposit'] as num?)?.toDouble() ?? 0.0,
-          isPaid: e['paymentStatus'] == 'PAID',
-          paymentStatus: (e['hasPendingRequest'] == true || e['paymentStatus'] == 'PENDING') ? 'PENDING' : (e['paymentStatus']?.toString() ?? 'UNPAID'),
-          platformFee: (e['platformFee'] as num?)?.toDouble() ?? 9.0,
-          propertyId: e['propertyId']?.toString() ?? (roomMap?['propertyId']?.toString() ?? ''),
-          rentDueDate: e['rentDueDate'] != null ? DateTime.tryParse(e['rentDueDate'].toString()) ?? DateTime.now() : DateTime.now(),
-          pendingRentAmount: pendingRent,
-          password: e['tempPassword'] as String? ?? '',
-          defaultPaymentMode: e['defaultPaymentMode']?.toString(),
-          occupation: e['occupation']?.toString(),
-          dateOfBirth: e['dateOfBirth']?.toString(),
-          maritalStatus: e['maritalStatus']?.toString(),
-          fatherName: e['fatherName']?.toString(),
-          permanentAddress: e['permanentAddress']?.toString(),
-          villageOrTown: e['villageOrTown']?.toString(),
-          houseNo: e['houseNo']?.toString(),
-          wardNo: e['wardNo']?.toString(),
-          district: e['district']?.toString(),
-          state: e['state']?.toString(),
-          nationality: e['nationality']?.toString(),
-          pinCode: e['pinCode']?.toString(),
-          pendingConvenienceFee: (e['pendingConvenienceFee'] as num?)?.toDouble() ?? 0.0,
-          foodIncluded: e['foodIncluded'] as bool? ?? true,
-          additionalCharges: billsList.whereType<Map<String, dynamic>>().map((b) => AdditionalCharge(
-            id: b['id']?.toString() ?? '',
-            description: b['description']?.toString() ?? 'Bill',
-            amount: (b['amount'] as num?)?.toDouble() ?? 0.0,
-            date: b['createdAt'] != null ? DateTime.tryParse(b['createdAt'].toString()) ?? DateTime.now() : DateTime.now(),
-            billType: b['type']?.toString() ?? 'OTHER',
-            status: b['status']?.toString() ?? 'PENDING',
-            billDueDate: b['dueDate'] != null ? DateTime.tryParse(b['dueDate'].toString()) : null,
-          )).toList(),
-        );
-      }).toList();
-
+      rooms = _parseRoomMaps(roomsData);
+      tenants = _parseTenantMaps(tenantsData);
       payments = _parsePaymentMaps(paymentsData);
       _paymentsOffset = paymentsData.length;
       hasMorePayments = paymentsData.length >= paymentsPageSize;
-
-      for (var tenant in tenants) {
-        if (tenant.roomId.isNotEmpty && tenant.bedId.isNotEmpty) {
-          final roomIndex = rooms.indexWhere((r) => r.id == tenant.roomId);
-          if (roomIndex != -1) {
-            final bedIndex = rooms[roomIndex].beds.indexWhere((b) => b.id == tenant.bedId);
-            if (bedIndex != -1) {
-              rooms[roomIndex].beds[bedIndex].tenantId = tenant.id;
-              rooms[roomIndex].beds[bedIndex].isAvailable = false;
-            }
-          }
-        }
-      }
+      _syncBedOccupancy();
 
       await saveToStorage();
       lastSyncError = null;
@@ -346,6 +259,135 @@ class AppProvider with ChangeNotifier {
     } finally {
       isLoading = false;
       notifyListeners();
+    }
+  }
+
+  List<Room> _parseRoomMaps(List<dynamic> roomsData) {
+    final parsed = roomsData.whereType<Map<String, dynamic>>().map((e) {
+      final rawBeds = (e['beds'] as List<dynamic>?) ?? [];
+      final rawRoomType = (e['roomType']?.toString() ?? 'NON_AC').toUpperCase();
+      final bedList = rawBeds.whereType<Map<String, dynamic>>().map((b) => Bed(
+        id: b['id']?.toString() ?? '',
+        name: b['bedLabel']?.toString() ?? 'Bed',
+        isAvailable: b['status'] == 'AVAILABLE' || b['status'] == 'VACANT',
+      )).toList();
+      final cap = e['beds'] != null ? bedList.length : ((e['capacity'] as num?)?.toInt() ?? rawBeds.length);
+      return Room(
+        id: e['id']?.toString() ?? '',
+        propertyId: e['propertyId']?.toString() ?? '',
+        number: e['roomNumber']?.toString() ?? '',
+        floor: e['floorNumber']?.toString() ?? 'Ground Floor',
+        capacity: cap,
+        roomType: rawRoomType == 'AC' ? 'AC' : 'NON_AC',
+        foodOption: e['foodOption']?.toString() ?? 'WITH_FOOD',
+        monthlyRentWithFood: (e['monthlyRentWithFood'] as num?)?.toDouble(),
+        monthlyRentWithoutFood: (e['monthlyRentWithoutFood'] as num?)?.toDouble(),
+        beds: bedList,
+      );
+    }).toList();
+    parsed.sort((a, b) => naturalCompare(a.number, b.number));
+    return parsed;
+  }
+
+  List<Tenant> _parseTenantMaps(List<dynamic> tenantsData) {
+    return tenantsData.whereType<Map<String, dynamic>>().where((e) => e['status'] != 'MOVED_OUT').map((e) {
+      final roomMap = e['room'] as Map<String, dynamic>?;
+      final bedMap = e['bed'] as Map<String, dynamic>?;
+      final billsList = (e['bills'] as List<dynamic>?) ?? [];
+      final monthlyRent = (e['monthlyRent'] as num?)?.toDouble() ?? 0.0;
+      final pendingRent = (e['pendingRentAmount'] as num?)?.toDouble() ?? monthlyRent;
+
+      return Tenant(
+        id: e['id']?.toString() ?? '',
+        name: e['name']?.toString() ?? 'Tenant',
+        phone: e['phone']?.toString() ?? '',
+        email: e['email']?.toString() ?? '',
+        emergencyContact: e['emergencyContact']?.toString(),
+        imageUrl: e['imageUrl']?.toString(),
+        roomId: roomMap?['id']?.toString() ?? '',
+        bedId: bedMap?['id']?.toString() ?? '',
+        moveInDate: e['moveInDate'] != null ? DateTime.tryParse(e['moveInDate'].toString()) ?? DateTime.now() : DateTime.now(),
+        rentAmount: monthlyRent,
+        securityDeposit: (e['securityDeposit'] as num?)?.toDouble() ?? 0.0,
+        isPaid: e['paymentStatus'] == 'PAID',
+        paymentStatus: (e['hasPendingRequest'] == true || e['paymentStatus'] == 'PENDING') ? 'PENDING' : (e['paymentStatus']?.toString() ?? 'UNPAID'),
+        platformFee: (e['platformFee'] as num?)?.toDouble() ?? 9.0,
+        propertyId: e['propertyId']?.toString() ?? (roomMap?['propertyId']?.toString() ?? ''),
+        rentDueDate: e['rentDueDate'] != null ? DateTime.tryParse(e['rentDueDate'].toString()) ?? DateTime.now() : DateTime.now(),
+        pendingRentAmount: pendingRent,
+        password: e['tempPassword'] as String? ?? '',
+        defaultPaymentMode: e['defaultPaymentMode']?.toString(),
+        occupation: e['occupation']?.toString(),
+        dateOfBirth: e['dateOfBirth']?.toString(),
+        maritalStatus: e['maritalStatus']?.toString(),
+        fatherName: e['fatherName']?.toString(),
+        permanentAddress: e['permanentAddress']?.toString(),
+        villageOrTown: e['villageOrTown']?.toString(),
+        houseNo: e['houseNo']?.toString(),
+        wardNo: e['wardNo']?.toString(),
+        district: e['district']?.toString(),
+        state: e['state']?.toString(),
+        nationality: e['nationality']?.toString(),
+        pinCode: e['pinCode']?.toString(),
+        pendingConvenienceFee: (e['pendingConvenienceFee'] as num?)?.toDouble() ?? 0.0,
+        foodIncluded: e['foodIncluded'] as bool? ?? true,
+        additionalCharges: billsList.whereType<Map<String, dynamic>>().map((b) => AdditionalCharge(
+          id: b['id']?.toString() ?? '',
+          description: b['description']?.toString() ?? 'Bill',
+          amount: (b['amount'] as num?)?.toDouble() ?? 0.0,
+          date: b['createdAt'] != null ? DateTime.tryParse(b['createdAt'].toString()) ?? DateTime.now() : DateTime.now(),
+          billType: b['type']?.toString() ?? 'OTHER',
+          status: b['status']?.toString() ?? 'PENDING',
+          billDueDate: b['dueDate'] != null ? DateTime.tryParse(b['dueDate'].toString()) : null,
+        )).toList(),
+      );
+    }).toList();
+  }
+
+  void _syncBedOccupancy() {
+    for (var room in rooms) {
+      for (var bed in room.beds) {
+        bed.tenantId = null;
+        bed.isAvailable = true;
+      }
+    }
+    for (var tenant in tenants) {
+      if (tenant.roomId.isNotEmpty && tenant.bedId.isNotEmpty) {
+        final roomIndex = rooms.indexWhere((r) => r.id == tenant.roomId);
+        if (roomIndex != -1) {
+          final bedIndex = rooms[roomIndex].beds.indexWhere((b) => b.id == tenant.bedId);
+          if (bedIndex != -1) {
+            rooms[roomIndex].beds[bedIndex].tenantId = tenant.id;
+            rooms[roomIndex].beds[bedIndex].isAvailable = false;
+          }
+        }
+      }
+    }
+  }
+
+  Future<void> refreshTenants() async {
+    if (!ApiService.isLoggedIn || ApiService.role != 'ADMIN') return;
+    try {
+      final tenantsData = await ApiService.fetchTenants(propertyId: effectivePropertyId);
+      tenants = _parseTenantMaps(tenantsData);
+      _syncBedOccupancy();
+      saveToStorage();
+      notifyListeners();
+    } catch (e) {
+      debugPrint('refreshTenants error: $e');
+    }
+  }
+
+  Future<void> refreshRooms() async {
+    if (!ApiService.isLoggedIn || ApiService.role != 'ADMIN') return;
+    try {
+      final roomsData = await ApiService.fetchRooms(propertyId: effectivePropertyId);
+      rooms = _parseRoomMaps(roomsData);
+      _syncBedOccupancy();
+      saveToStorage();
+      notifyListeners();
+    } catch (e) {
+      debugPrint('refreshRooms error: $e');
     }
   }
 
@@ -731,8 +773,8 @@ class AppProvider with ChangeNotifier {
         'paymentType': paymentType,
         if (notes != null && notes.trim().isNotEmpty) 'notes': notes.trim(),
       });
-      // Reload from API to get the real paymentStatus and pendingRentAmount
-      await loadFromAPI();
+      // Targeted refresh of only tenants & payments (skipping adminProfile & rooms)
+      await Future.wait([refreshTenants(), refreshPayments()]);
     } catch (e) {
       debugPrint('Error recording payment: $e');
       rethrow;
@@ -1039,10 +1081,10 @@ class AppProvider with ChangeNotifier {
         securityDeposit: securityDeposit,
         moveInDate: moveInDate?.toIso8601String(),
       );
-      await loadFromAPI();
+      await Future.wait([refreshTenants(), refreshRooms()]);
     } catch (e) {
       debugPrint('Error allocating tenant: $e');
-      await loadFromAPI();
+      await Future.wait([refreshTenants(), refreshRooms()]);
       rethrow;
     }
 

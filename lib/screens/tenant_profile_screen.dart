@@ -1009,7 +1009,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                                   return _buildModernDetailItem(
                                     Icons.history_toggle_off_rounded,
                                     'Accumulated Rent Due ($monthText)',
-                                    '₹${tenant.pendingRentAmount.toStringAsFixed(0)}',
+                                    '₹${formatCurrency(tenant.pendingRentAmount)}',
                                     isHighlight: true,
                                   );
                                 },
@@ -1018,7 +1018,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                               _buildModernDetailItem(
                                 Icons.account_balance_wallet_outlined,
                                 'Rent Balance Due',
-                                '₹${tenant.pendingRentAmount.toStringAsFixed(0)}',
+                                '₹${formatCurrency(tenant.pendingRentAmount)}',
                                 isHighlight: true,
                               ),
                           ],
@@ -1047,7 +1047,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                               return _buildModernDetailItem(
                                 Icons.layers_outlined,
                                 'Platform Fee ($monthText)',
-                                '₹${(tenant.pendingConvenienceFee > 0 ? tenant.pendingConvenienceFee : tenant.platformFee).toStringAsFixed(0)}',
+                                '₹${formatCurrency(tenant.pendingConvenienceFee > 0 ? tenant.pendingConvenienceFee : tenant.platformFee)}',
                               );
                             },
                           ),
@@ -1110,7 +1110,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                                       ],
                                     ),
                                     Text(
-                                      '₹${tenant.totalPayableWithPlatformFee.toStringAsFixed(0)}',
+                                      '₹${formatCurrency(tenant.totalPayableWithPlatformFee)}',
                                       style: TextStyle(
                                         fontSize: 18,
                                         fontWeight: FontWeight.bold,
@@ -1905,7 +1905,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                                 FancyToast.showSuccess(
                                   context,
                                   'Payment Recorded',
-                                  message: 'Successfully marked ₹${enteredAmt.toStringAsFixed(0)} as paid.',
+                                  message: 'Successfully marked ₹${formatCurrency(enteredAmt)} as paid.',
                                 );
                               }
                             } catch (e) {
@@ -2358,7 +2358,10 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                                         toBedId: selectedBedId!,
                                         reason: 'Admin transfer via Tenant Profile',
                                       );
-                                      await appProvider.loadFromAPI();
+                                      await Future.wait([
+                                        appProvider.refreshTenants(),
+                                        appProvider.refreshRooms(),
+                                      ]);
                                       if (ctx.mounted) Navigator.of(ctx).pop();
                                       if (context.mounted) {
                                         final targetRoom = appProvider.rooms.where((r) => r.id == selectedRoomId).firstOrNull;

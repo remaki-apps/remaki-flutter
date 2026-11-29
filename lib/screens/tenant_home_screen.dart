@@ -3208,7 +3208,7 @@ class _TenantHomeScreenState extends State<TenantHomeScreen> with WidgetsBinding
                                 ? (_pendingRent / monthlyRent).round()
                                 : 1;
                             final rentLabel = rentMonths > 1 ? 'Pending Rent ($rentMonths months)' : 'Pending Rent';
-                            return _buildPaymentBreakdownRow(rentLabel, '₹${_pendingRent.toStringAsFixed(0)}', icon: Icons.door_sliding_outlined);
+                            return _buildPaymentBreakdownRow(rentLabel, '₹${formatCurrency(_pendingRent)}', icon: Icons.door_sliding_outlined);
                           }),
                           const SizedBox(height: 8),
                         ],
@@ -3234,7 +3234,7 @@ class _TenantHomeScreenState extends State<TenantHomeScreen> with WidgetsBinding
                                 ? (_effectivePlatformFee / platformFee).round()
                                 : 1;
                             final feeLabel = feeMonths > 1 ? 'Platform Convenience Fee ($feeMonths months)' : 'Platform Convenience Fee';
-                            return _buildPaymentBreakdownRow(feeLabel, '₹${_effectivePlatformFee.toStringAsFixed(0)}', icon: Icons.verified_user_outlined);
+                            return _buildPaymentBreakdownRow(feeLabel, '₹${formatCurrency(_effectivePlatformFee)}', icon: Icons.verified_user_outlined);
                           }),
                         ] else if (_pendingBills > 0 && _pendingRent == 0) ...[
                           _buildPaymentBreakdownRow('Platform Fee (Waived for bills)', '₹0', icon: Icons.check_circle_outline_rounded),
