@@ -1260,6 +1260,10 @@ class ApiService {
           imageUrl
           hasProofImage
           description
+          pendingRentAmount
+          pendingBillsAmount
+          pendingConvenienceFee
+          platformFee
           status
           createdAt
         }
@@ -1295,7 +1299,13 @@ class ApiService {
     return data['approvalHistory'] ?? [];
   }
 
-  static Future<void> resolvePaymentRequest(String requestId, String action, {String? rejectionReason}) async {
+  static Future<void> resolvePaymentRequest(
+    String requestId,
+    String action, {
+    String? rejectionReason,
+    String? paymentType,
+    double? approvedAmount,
+  }) async {
     const String mutation = '''
       mutation ResolvePaymentRequest(\$input: ResolvePaymentRequestInput!) {
         resolvePaymentRequest(input: \$input) {
@@ -1308,6 +1318,8 @@ class ApiService {
         'requestId': requestId,
         'action': action,
         'rejectionReason': rejectionReason,
+        if (paymentType != null) 'paymentType': paymentType,
+        if (approvedAmount != null) 'approvedAmount': approvedAmount,
       }
     });
   }

@@ -127,14 +127,237 @@ class _PendingApprovalsScreenState extends State<PendingApprovalsScreen> {
     }
   }
 
-  Future<void> _handleAccept(String requestId) async {
+  Future<void> _handleAccept(Map<String, dynamic> req) async {
+    final String requestId = req['id']?.toString() ?? '';
+    final String tenantName = req['tenantName']?.toString() ?? 'Tenant';
+    final double reqAmount = (req['amount'] as num?)?.toDouble() ?? 0.0;
+    final String reqType = (req['paymentType']?.toString() ?? 'BOTH').toUpperCase();
+    final double pendingRent = (req['pendingRentAmount'] as num?)?.toDouble() ?? 0.0;
+    final double pendingBills = (req['pendingBillsAmount'] as num?)?.toDouble() ?? 0.0;
+    final double pendingFee = (req['pendingConvenienceFee'] as num?)?.toDouble() ?? 0.0;
+
+    final double allDuesTotal = pendingRent + pendingBills + (pendingRent > 0 ? pendingFee : 0.0);
+    final double rentOnlyTotal = pendingRent + (pendingRent > 0 ? pendingFee : 0.0);
+    final double billsOnlyTotal = pendingBills;
+
+    String selectedMode;
+    if (reqType == 'BILLS' || (pendingBills > 0 && (reqAmount - billsOnlyTotal).abs() < 1)) {
+      selectedMode = 'BILLS';
+    } else if (reqType == 'RENT' || (pendingRent > 0 && pendingBills > 0 && (reqAmount - rentOnlyTotal).abs() < 1)) {
+      selectedMode = 'RENT';
+    } else if (allDuesTotal > 0 && reqAmount < allDuesTotal - 1) {
+      selectedMode = 'PARTIAL';
+    } else if (pendingRent > 0 && pendingBills > 0) {
+      selectedMode = 'BOTH';
+    } else if (pendingRent > 0) {
+      selectedMode = 'RENT';
+    } else if (pendingBills > 0) {
+      selectedMode = 'BILLS';
+    } else {
+      selectedMode = reqType;
+    }
+
+    final amountController = TextEditingController(
+      text: (selectedMode == 'BILLS' && billsOnlyTotal > 0
+              ? billsOnlyTotal
+              : selectedMode == 'RENT' && rentOnlyTotal > 0
+                  ? rentOnlyTotal
+                  : selectedMode == 'BOTH' && allDuesTotal > 0
+                      ? allDuesTotal
+                      : reqAmount)
+          .toStringAsFixed(0),
+    );
+
+    Map<String, dynamic>? result;
+    try {
+      result = await showDialog<Map<String, dynamic>>(
+        context: context,
+        builder: (c) => StatefulBuilder(
+          builder: (context, setDialogState) {
+            void selectMode(String mode) {
+              setDialogState(() {
+                selectedMode = mode;
+                if (mode == 'BOTH') {
+                  amountController.text = (allDuesTotal > 0 ? allDuesTotal : reqAmount).toStringAsFixed(0);
+                } else if (mode == 'RENT') {
+                  amountController.text = (rentOnlyTotal > 0 ? rentOnlyTotal : reqAmount).toStringAsFixed(0);
+                } else if (mode == 'BILLS') {
+                  amountController.text = (billsOnlyTotal > 0 ? billsOnlyTotal : reqAmount).toStringAsFixed(0);
+                } else {
+                  amountController.text = reqAmount.toStringAsFixed(0);
+                }
+              });
+            }
+
+            Widget buildOptionChip(String mode, String label, String subtitle) {
+              final bool isSel = selectedMode == mode;
+              return InkWell(
+                onTap: () => selectMode(mode),
+                borderRadius: BorderRadius.circular(12),
+                child: Container(
+                  width: double.infinity,
+                  margin: const EdgeInsets.only(bottom: 8),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                  decoration: BoxDecoration(
+                    color: isSel ? const Color(0xFFECFDF5) : const Color(0xFFF8FAFC),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: isSel ? const Color(0xFF10B981) : const Color(0xFFE2E8F0),
+                      width: isSel ? 1.5 : 1.0,
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        isSel ? Icons.radio_button_checked : Icons.radio_button_off,
+                        size: 18,
+                        color: isSel ? const Color(0xFF10B981) : const Color(0xFF94A3B8),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          label,
+                          style: GoogleFonts.lato(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                            color: const Color(0xFF0F172A),
+                          ),
+                        ),
+                      ),
+                      Text(
+                        subtitle,
+                        style: GoogleFonts.lato(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w800,
+                          color: isSel ? const Color(0xFF059669) : const Color(0xFF475569),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }
+
+            return KeyboardAwareDialog(
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFD1FAE5),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: const Icon(Icons.check_circle_outline_rounded, color: Color(0xFF10B981), size: 20),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            'Approve $tenantName',
+                            style: GoogleFonts.lato(fontSize: 17, fontWeight: FontWeight.w800, color: const Color(0xFF0F172A)),
+                          ),
+                        ),
+                        GestureDetector(
+                          onTap: () => Navigator.pop(c),
+                          child: const Icon(Icons.close_rounded, size: 20, color: Color(0xFF64748B)),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Submitted proof: ₹${reqAmount.toStringAsFixed(0)} (${reqType.toUpperCase()}). Choose what to mark as paid:',
+                      style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                    ),
+                    const SizedBox(height: 12),
+                    if (allDuesTotal > 0)
+                      buildOptionChip('BOTH', 'All Dues (Rent + Bills)', '₹${allDuesTotal.toStringAsFixed(0)}'),
+                    if (pendingRent > 0)
+                      buildOptionChip('RENT', 'Rent Only', '₹${rentOnlyTotal.toStringAsFixed(0)}'),
+                    if (pendingBills > 0)
+                      buildOptionChip('BILLS', 'Bills Only', '₹${billsOnlyTotal.toStringAsFixed(0)}'),
+                    buildOptionChip('PARTIAL', 'Partial / Custom Amount', '₹${reqAmount.toStringAsFixed(0)}'),
+                    const SizedBox(height: 6),
+                    TextField(
+                      controller: amountController,
+                      readOnly: selectedMode != 'PARTIAL',
+                      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                      decoration: InputDecoration(
+                        labelText: 'Amount to Mark Paid (₹)',
+                        prefixText: '₹ ',
+                        filled: selectedMode != 'PARTIAL',
+                        fillColor: const Color(0xFFF8FAFC),
+                        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: OutlinedButton(
+                            onPressed: () => Navigator.pop(c),
+                            style: OutlinedButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(vertical: 12),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                            ),
+                            child: const Text('Cancel'),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: const Color(0xFF10B981),
+                              padding: const EdgeInsets.symmetric(vertical: 12),
+                              elevation: 0,
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                            ),
+                            onPressed: () {
+                              final parsed = double.tryParse(amountController.text.trim()) ?? 0.0;
+                              if (parsed <= 0) return;
+                              final String apiType = selectedMode == 'PARTIAL'
+                                  ? (pendingBills > 0 && pendingRent > 0
+                                      ? 'BOTH'
+                                      : (pendingRent > 0 ? 'RENT' : 'BILLS'))
+                                  : selectedMode;
+                              Navigator.pop(c, {'paymentType': apiType, 'approvedAmount': parsed});
+                            },
+                            child: const Text('Confirm', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      );
+    } finally {
+      amountController.dispose();
+    }
+
+    if (result == null || !mounted) return;
+
     final appProvider = Provider.of<AppProvider>(context, listen: false);
     // Optimistically remove request from UI immediately
     setState(() {
       _requests.removeWhere((r) => r['id']?.toString() == requestId);
     });
     try {
-      await ApiService.resolvePaymentRequest(requestId, 'APPROVE');
+      await ApiService.resolvePaymentRequest(
+        requestId,
+        'APPROVE',
+        paymentType: result['paymentType'] as String?,
+        approvedAmount: result['approvedAmount'] as double?,
+      );
       await appProvider.loadFromAPI();
       if (!mounted) return;
       FancyToast.showSuccess(context, 'Payment Accepted');
@@ -1461,7 +1684,7 @@ class _PendingApprovalsScreenState extends State<PendingApprovalsScreen> {
                                           elevation: 0,
                                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                                         ),
-                                        onPressed: () => _handleAccept(req['id']),
+                                        onPressed: () => _handleAccept(Map<String, dynamic>.from(req)),
                                         icon: const Icon(Icons.check_rounded, color: Colors.white, size: 18),
                                         label: const Text(
                                           'Approve',
