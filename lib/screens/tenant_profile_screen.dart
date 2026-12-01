@@ -1305,8 +1305,11 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                       builder: (context) {
                         final targetMonthKey = DateFormat('yyyy-MM').format(_selectedMonth);
                         final monthPayments = tenantPayments.where((p) {
-                          if (p.billingMonth != null && p.billingMonth == targetMonthKey) return true;
-                          return p.date.year == _selectedMonth.year && p.date.month == _selectedMonth.month;
+                          if (p.billingMonth != null && p.billingMonth!.isNotEmpty) {
+                            return p.billingMonth == targetMonthKey;
+                          }
+                          final local = p.date.toLocal();
+                          return local.year == _selectedMonth.year && local.month == _selectedMonth.month;
                         }).toList();
                         final double monthTotalPaid = monthPayments.fold(0.0, (sum, p) => sum + p.amount);
                         final selectedMonthStr = DateFormat('MMMM yyyy').format(_selectedMonth);

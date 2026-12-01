@@ -86,7 +86,7 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
     final sortedPayments = allSortedPayments.where((p) {
       final targetMonthStr = DateFormat('yyyy-MM').format(_selectedMonth);
       if (p.billingMonth != null && p.billingMonth!.isNotEmpty) {
-        if (p.billingMonth == targetMonthStr) return true;
+        return p.billingMonth == targetMonthStr;
       }
       final local = p.date.toLocal();
       return local.year == _selectedMonth.year && local.month == _selectedMonth.month;
