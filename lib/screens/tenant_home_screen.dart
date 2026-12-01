@@ -499,16 +499,12 @@ class _TenantHomeScreenState extends State<TenantHomeScreen> with WidgetsBinding
 
   void _showProofConfirmationDialog(Uint8List imageBytes) {
     final customAmt = double.tryParse(_customPaymentAmountController.text.trim()) ?? 0.0;
-    final feeToAdd = (_isPartialPayment && customAmt > 0 && _effectivePlatformFee > 0 && _paymentType != 'BILLS')
-        ? _effectivePlatformFee
-        : 0.0;
+    final feeToAdd = (_isPartialPayment && customAmt > 0 && _effectivePlatformFee > 0) ? _effectivePlatformFee : 0.0;
     final effectiveDue = (_isPartialPayment && customAmt > 0)
         ? (customAmt + feeToAdd)
         : (_totalDue > 0 ? _totalDue : _pendingBills);
     final paymentLabel = _isPartialPayment
-        ? (_paymentType == 'BILLS'
-            ? 'Utility Bill Split'
-            : (_paymentType == 'RENT' ? 'Rent Payment' : 'Partial Payment'))
+        ? 'Partial Payment'
         : (_pendingRent > 0 ? 'Rent & Dues' : 'Utility Bill Split');
     final txnRef = _currentTransactionRef ?? 'RMK${DateTime.now().millisecondsSinceEpoch}';
 
@@ -863,9 +859,7 @@ class _TenantHomeScreenState extends State<TenantHomeScreen> with WidgetsBinding
 
   Future<bool> _submitRequest() async {
     final double customAmt = double.tryParse(_customPaymentAmountController.text.trim()) ?? 0.0;
-    final feeToAdd = (_isPartialPayment && customAmt > 0 && _effectivePlatformFee > 0 && _paymentType != 'BILLS')
-        ? _effectivePlatformFee
-        : 0.0;
+    final feeToAdd = (_isPartialPayment && customAmt > 0 && _effectivePlatformFee > 0) ? _effectivePlatformFee : 0.0;
     final effectiveDue = (_isPartialPayment && customAmt > 0)
         ? (customAmt + feeToAdd)
         : (_totalDue > 0 ? _totalDue : _pendingBills);
@@ -3284,9 +3278,6 @@ class _TenantHomeScreenState extends State<TenantHomeScreen> with WidgetsBinding
                             setState(() {
                               _isPartialPayment = false;
                               _customPaymentAmountController.clear();
-                              _paymentType = (_pendingRent > 0 && _pendingBills > 0)
-                                  ? 'BOTH'
-                                  : (_pendingRent > 0 ? 'RENT' : 'BILLS');
                             });
                           },
                           child: AnimatedContainer(
@@ -3447,22 +3438,20 @@ class _TenantHomeScreenState extends State<TenantHomeScreen> with WidgetsBinding
                               children: [
                                 ActionChip(
                                   label: Text('Rent Only: ₹${_pendingRent.toStringAsFixed(0)}', style: GoogleFonts.lato(fontSize: 11, fontWeight: FontWeight.w700)),
-                                  backgroundColor: _paymentType == 'RENT' ? TenantTheme.primary.withValues(alpha: 0.12) : Colors.white,
-                                  side: BorderSide(color: _paymentType == 'RENT' ? TenantTheme.primary : const Color(0xFFCBD5E1)),
+                                  backgroundColor: Colors.white,
+                                  side: const BorderSide(color: Color(0xFFCBD5E1)),
                                   onPressed: () {
                                     setState(() {
-                                      _paymentType = 'RENT';
                                       _customPaymentAmountController.text = _pendingRent.toStringAsFixed(0);
                                     });
                                   },
                                 ),
                                 ActionChip(
                                   label: Text('Bills Only: ₹${formatCurrency(_pendingBills)}', style: GoogleFonts.lato(fontSize: 11, fontWeight: FontWeight.w700)),
-                                  backgroundColor: _paymentType == 'BILLS' ? TenantTheme.primary.withValues(alpha: 0.12) : Colors.white,
-                                  side: BorderSide(color: _paymentType == 'BILLS' ? TenantTheme.primary : const Color(0xFFCBD5E1)),
+                                  backgroundColor: Colors.white,
+                                  side: const BorderSide(color: Color(0xFFCBD5E1)),
                                   onPressed: () {
                                     setState(() {
-                                      _paymentType = 'BILLS';
                                       _customPaymentAmountController.text = formatCurrency(_pendingBills);
                                     });
                                   },
@@ -3473,9 +3462,7 @@ class _TenantHomeScreenState extends State<TenantHomeScreen> with WidgetsBinding
                           const SizedBox(height: 10),
                           Builder(builder: (context) {
                             final customAmt = double.tryParse(_customPaymentAmountController.text.trim()) ?? 0.0;
-                            final feeToAdd = (_effectivePlatformFee > 0 && customAmt > 0 && _paymentType != 'BILLS')
-                                ? _effectivePlatformFee
-                                : 0.0;
+                            final feeToAdd = (_effectivePlatformFee > 0 && customAmt > 0) ? _effectivePlatformFee : 0.0;
                             final totalPayForPartial = customAmt + feeToAdd;
                             final balanceRemaining = ((_pendingRent + _pendingBills) - customAmt).clamp(0.0, double.infinity);
                             final isOverpaying = customAmt > (_pendingRent + _pendingBills);
@@ -3760,9 +3747,7 @@ class _TenantHomeScreenState extends State<TenantHomeScreen> with WidgetsBinding
                               child: Text(
                                 () {
                                   final customAmt = double.tryParse(_customPaymentAmountController.text.trim()) ?? 0.0;
-                                  final feeToAdd = (_isPartialPayment && customAmt > 0 && _effectivePlatformFee > 0 && _paymentType != 'BILLS')
-                                      ? _effectivePlatformFee
-                                      : 0.0;
+                                  final feeToAdd = (_isPartialPayment && customAmt > 0 && _effectivePlatformFee > 0) ? _effectivePlatformFee : 0.0;
                                   final payAmt = (_isPartialPayment && customAmt > 0) ? (customAmt + feeToAdd) : _totalDue;
                                   return 'Submit Payment • ₹${formatCurrency(payAmt)}';
                                 }(),
