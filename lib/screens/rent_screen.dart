@@ -19,9 +19,14 @@ class RentScreen extends StatefulWidget {
 
 class _RentScreenState extends State<RentScreen> {
   bool _showBills = false;
-  DateTime _selectedMonth = DateTime(DateTime.now().year, DateTime.now().month, 1);
+  DateTime _selectedMonth = DateTime(
+    DateTime.now().year,
+    DateTime.now().month,
+    1,
+  );
 
-  DateTime get _currentMonth => DateTime(DateTime.now().year, DateTime.now().month, 1);
+  DateTime get _currentMonth =>
+      DateTime(DateTime.now().year, DateTime.now().month, 1);
 
   DateTime _getEarliestPaymentMonth(List<Payment> payments) {
     if (payments.isEmpty) return _currentMonth;
@@ -64,7 +69,9 @@ class _RentScreenState extends State<RentScreen> {
     final earliestMonth = _getEarliestPaymentMonth(appProvider.currentPayments);
     final bool canGoPrev = _selectedMonth.isAfter(earliestMonth);
     final bool canGoNext = _selectedMonth.isBefore(_currentMonth);
-    final bool isCurrentMonth = _selectedMonth.year == _currentMonth.year && _selectedMonth.month == _currentMonth.month;
+    final bool isCurrentMonth =
+        _selectedMonth.year == _currentMonth.year &&
+        _selectedMonth.month == _currentMonth.month;
     final selectedMonthStr = DateFormat('MMMM yyyy').format(_selectedMonth);
     final targetMonthKey = DateFormat('yyyy-MM').format(_selectedMonth);
     final tenantMap = {for (final t in appProvider.currentTenants) t.id: t};
@@ -74,7 +81,8 @@ class _RentScreenState extends State<RentScreen> {
       if (p.billingMonth != null && p.billingMonth!.isNotEmpty) {
         return p.billingMonth == targetMonthKey;
       }
-      return p.date.year == _selectedMonth.year && p.date.month == _selectedMonth.month;
+      return p.date.year == _selectedMonth.year &&
+          p.date.month == _selectedMonth.month;
     }).toList();
 
     bool isBillPayment(Payment p) {
@@ -83,11 +91,14 @@ class _RentScreenState extends State<RentScreen> {
       final tenantRent = t?.rentAmount ?? 0.0;
       final effectiveRent = (p.rentAmount > 0 && p.rentAmount < p.amount)
           ? p.rentAmount
-          : (tenantRent > 0 && tenantRent < (p.amount - p.platformFee) ? tenantRent : (p.rentAmount > 0 ? p.rentAmount : p.amount));
+          : (tenantRent > 0 && tenantRent < (p.amount - p.platformFee)
+                ? tenantRent
+                : (p.rentAmount > 0 ? p.rentAmount : p.amount));
       final billPortion = p.amount - effectiveRent - p.platformFee;
       if (billPortion > 0.01) return true;
       final notesLower = (p.notes ?? '').toLowerCase();
-      final hasExplicitBillKeyword = notesLower.contains('bill') ||
+      final hasExplicitBillKeyword =
+          notesLower.contains('bill') ||
           notesLower.contains('utility') ||
           notesLower.contains('electric') ||
           notesLower.contains('current') ||
@@ -120,11 +131,9 @@ class _RentScreenState extends State<RentScreen> {
       for (final charge in tenant.additionalCharges) {
         if (charge.billType == 'RENT') continue;
         final chargeDate = charge.billDueDate ?? charge.date;
-        if (chargeDate.year == _selectedMonth.year && chargeDate.month == _selectedMonth.month) {
-          allMonthCharges.add({
-            'charge': charge,
-            'tenant': tenant,
-          });
+        if (chargeDate.year == _selectedMonth.year &&
+            chargeDate.month == _selectedMonth.month) {
+          allMonthCharges.add({'charge': charge, 'tenant': tenant});
         }
       }
     }
@@ -136,18 +145,47 @@ class _RentScreenState extends State<RentScreen> {
     final int paidCount;
     final int unpaidCount;
 
+    double fullPaidAmount = 0.0;
+    double partialPaidAmount = 0.0;
+    double partialRemainingAmount = 0.0;
+    int partialCount = 0;
+    List<Tenant> fullyPaidTenants = [];
+    List<Tenant> partiallyPaidTenants = [];
+
     int upcomingCount = 0;
     if (!_showBills) {
       if (isCurrentMonth) {
         expectedAmount = appProvider.expectedRentOnly;
         collectedAmount = appProvider.collectedRentOnly;
         pendingAmount = appProvider.pendingRentOnly;
-        paidCount = appProvider.currentTenants.where((t) => (t.isPaid || t.paymentStatus == 'PAID') && t.rentAmount > 0).length;
+        fullyPaidTenants = appProvider.currentTenants
+            .where((t) => (t.isPaid || t.paymentStatus == 'PAID') && t.rentAmount > 0)
+            .toList();
+        partiallyPaidTenants = appProvider.currentTenants
+            .where((t) => !t.isPaid && t.paymentStatus != 'PAID' && t.isPartiallyPaid && t.rentAmount > 0)
+            .toList();
+        fullPaidAmount = fullyPaidTenants.fold(
+          0.0,
+          (sum, t) => sum + math.max(0.0, math.max(t.rentAmount, t.pendingRentAmount) - t.pendingRentAmount),
+        );
+        partialPaidAmount = partiallyPaidTenants.fold(
+          0.0,
+          (sum, t) => sum + math.max(0.0, t.rentAmount - t.pendingRentAmount),
+        );
+        partialRemainingAmount = partiallyPaidTenants.fold(
+          0.0,
+          (sum, t) => sum + t.pendingRentAmount,
+        );
+        paidCount = fullyPaidTenants.length;
+        partialCount = partiallyPaidTenants.length;
         unpaidCount = appProvider.currentTenants.where((t) => !t.isPaid && t.paymentStatus != 'PAID' && t.rentAmount > 0).length;
         upcomingCount = appProvider.currentTenants.where((t) => (!t.isPaid && t.paymentStatus != 'PAID' && t.rentAmount > 0) && t.isUpcoming).length;
       } else {
         final rentExpectedRaw = appProvider.currentTenants.fold(0.0, (sum, t) {
-          if (t.moveInDate.isAfter(DateTime(_selectedMonth.year, _selectedMonth.month + 1, 1))) return sum;
+          if (t.moveInDate.isAfter(
+            DateTime(_selectedMonth.year, _selectedMonth.month + 1, 1),
+          ))
+            return sum;
           return sum + t.rentAmount;
         });
         collectedAmount = monthRentPayments.fold(0.0, (sum, p) {
@@ -158,10 +196,21 @@ class _RentScreenState extends State<RentScreen> {
           if (nLower.contains('&') && bAmt <= 0) {
             final charges = t?.additionalCharges ?? [];
             final matched = charges.firstWhere(
-              (c) => c.description.trim().isNotEmpty && c.description.toLowerCase().trim() != 'bill' && nLower.contains(c.description.toLowerCase().trim()),
-              orElse: () => AdditionalCharge(id: '', description: '', amount: 0, date: DateTime.now(), billType: '', status: ''),
+              (c) =>
+                  c.description.trim().isNotEmpty &&
+                  c.description.toLowerCase().trim() != 'bill' &&
+                  nLower.contains(c.description.toLowerCase().trim()),
+              orElse: () => AdditionalCharge(
+                id: '',
+                description: '',
+                amount: 0,
+                date: DateTime.now(),
+                billType: '',
+                status: '',
+              ),
             );
-            if (matched.amount > 0 && matched.amount < (p.amount - p.platformFee)) {
+            if (matched.amount > 0 &&
+                matched.amount < (p.amount - p.platformFee)) {
               bAmt = matched.amount;
               rAmt = math.max(0.0, p.amount - p.platformFee - bAmt);
             }
@@ -174,38 +223,88 @@ class _RentScreenState extends State<RentScreen> {
         expectedAmount = math.max(rentExpectedRaw, collectedAmount);
         pendingAmount = math.max(0.0, expectedAmount - collectedAmount);
         paidCount = monthRentPayments.map((p) => p.tenantId).toSet().length;
-        unpaidCount = math.max(0, appProvider.currentTenants.length - paidCount);
+        fullPaidAmount = collectedAmount;
+        fullyPaidTenants = appProvider.currentTenants
+            .where((t) => monthRentPayments.any((p) => p.tenantId == t.id))
+            .toList();
+        unpaidCount = math.max(
+          0,
+          appProvider.currentTenants.length - paidCount,
+        );
       }
     } else {
       if (isCurrentMonth) {
         expectedAmount = appProvider.expectedBillsOnly;
         collectedAmount = appProvider.collectedBillsOnly;
         pendingAmount = appProvider.pendingBillsOnly;
-        paidCount = appProvider.currentTenants.where((t) => t.totalPendingBills == 0 && t.additionalCharges.any((c) => c.billType != 'RENT')).length;
+        fullyPaidTenants = appProvider.currentTenants
+            .where((t) => t.totalPendingBills == 0 && t.additionalCharges.any((c) => c.billType != 'RENT'))
+            .toList();
+        partiallyPaidTenants = appProvider.currentTenants
+            .where((t) => t.totalPendingBills > 0 && t.totalPaidBills > 0)
+            .toList();
+        fullPaidAmount = fullyPaidTenants.fold(0.0, (sum, t) => sum + t.totalPaidBills);
+        partialPaidAmount = partiallyPaidTenants.fold(0.0, (sum, t) => sum + t.totalPaidBills);
+        partialRemainingAmount = partiallyPaidTenants.fold(0.0, (sum, t) => sum + t.totalPendingBills);
+        paidCount = fullyPaidTenants.length;
+        partialCount = partiallyPaidTenants.length;
         unpaidCount = appProvider.currentTenants.where((t) => t.totalPendingBills > 0).length;
       } else {
-        final billsExpectedFromCharges = allMonthCharges.fold(0.0, (sum, item) => sum + (item['charge'] as AdditionalCharge).amount);
-        final billsCollectedFromPayments = monthBillPayments.fold(0.0, (sum, p) {
+        final billsExpectedFromCharges = allMonthCharges.fold(
+          0.0,
+          (sum, item) => sum + (item['charge'] as AdditionalCharge).amount,
+        );
+        final billsCollectedFromPayments = monthBillPayments.fold(0.0, (
+          sum,
+          p,
+        ) {
           final t = tenantMap[p.tenantId];
           double bAmt = p.billAmount;
           final nLower = (p.notes ?? '').toLowerCase();
           if (nLower.contains('&') && bAmt <= 0) {
             final charges = t?.additionalCharges ?? [];
             final matched = charges.firstWhere(
-              (c) => c.description.trim().isNotEmpty && c.description.toLowerCase().trim() != 'bill' && nLower.contains(c.description.toLowerCase().trim()),
-              orElse: () => AdditionalCharge(id: '', description: '', amount: 0, date: DateTime.now(), billType: '', status: ''),
+              (c) =>
+                  c.description.trim().isNotEmpty &&
+                  c.description.toLowerCase().trim() != 'bill' &&
+                  nLower.contains(c.description.toLowerCase().trim()),
+              orElse: () => AdditionalCharge(
+                id: '',
+                description: '',
+                amount: 0,
+                date: DateTime.now(),
+                billType: '',
+                status: '',
+              ),
             );
-            if (matched.amount > 0 && matched.amount < (p.amount - p.platformFee)) {
+            if (matched.amount > 0 &&
+                matched.amount < (p.amount - p.platformFee)) {
               bAmt = matched.amount;
             }
           }
           return sum + bAmt;
         });
-        final billsCollectedFromCharges = allMonthCharges.where((item) => (item['charge'] as AdditionalCharge).status == 'PAID').fold(0.0, (sum, item) => sum + (item['charge'] as AdditionalCharge).amount);
-        collectedAmount = math.max(billsCollectedFromPayments, billsCollectedFromCharges);
+        final billsCollectedFromCharges = allMonthCharges
+            .where(
+              (item) => (item['charge'] as AdditionalCharge).status == 'PAID',
+            )
+            .fold(
+              0.0,
+              (sum, item) => sum + (item['charge'] as AdditionalCharge).amount,
+            );
+        collectedAmount = math.max(
+          billsCollectedFromPayments,
+          billsCollectedFromCharges,
+        );
         expectedAmount = math.max(billsExpectedFromCharges, collectedAmount);
         pendingAmount = math.max(0.0, expectedAmount - collectedAmount);
         paidCount = allMonthCharges.where((item) => (item['charge'] as AdditionalCharge).status == 'PAID').map((item) => (item['tenant'] as Tenant).id).toSet().length;
+        fullPaidAmount = collectedAmount;
+        fullyPaidTenants = allMonthCharges
+            .where((item) => (item['charge'] as AdditionalCharge).status == 'PAID')
+            .map((item) => item['tenant'] as Tenant)
+            .toSet()
+            .toList();
         unpaidCount = allMonthCharges.where((item) {
           final s = (item['charge'] as AdditionalCharge).status;
           return s == 'PENDING' || s == 'UNPAID';
@@ -230,7 +329,8 @@ class _RentScreenState extends State<RentScreen> {
       collectionRateText = '99.9% Collected';
     } else {
       final formatted = collectionRate.toStringAsFixed(1);
-      collectionRateText = '${formatted.endsWith('.0') ? collectionRate.toInt() : formatted}% Collected';
+      collectionRateText =
+          '${formatted.endsWith('.0') ? collectionRate.toInt() : formatted}% Collected';
     }
 
     return Scaffold(
@@ -274,291 +374,556 @@ class _RentScreenState extends State<RentScreen> {
             : Scrollbar(
                 child: SingleChildScrollView(
                   physics: const AlwaysScrollableScrollPhysics(),
-                  padding: EdgeInsets.fromLTRB(16, 14, 16, 120 + MediaQuery.paddingOf(context).bottom),
+                  padding: EdgeInsets.fromLTRB(
+                    16,
+                    14,
+                    16,
+                    120 + MediaQuery.paddingOf(context).bottom,
+                  ),
                   child: Center(
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 960),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-              // 1. Classic Segmented Switcher (Rent vs Bills)
-              Container(
-                padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFE2E8F0),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Row(
-                  children: [
-                    _buildSegmentButton(
-                      title: 'Monthly Rent',
-                      icon: Icons.home_rounded,
-                      isSelected: !_showBills,
-                      onTap: () {
-                        if (_showBills) setState(() => _showBills = false);
-                      },
-                    ),
-                    _buildSegmentButton(
-                      title: 'Utility Bills',
-                      icon: Icons.bolt_rounded,
-                      isSelected: _showBills,
-                      onTap: () {
-                        if (!_showBills) setState(() => _showBills = true);
-                      },
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 12),
-
-              // 1.5. Month-Wise Payment History Navigation Bar
-              _buildMonthNavigationBar(
-                selectedMonthStr: selectedMonthStr,
-                isCurrentMonth: isCurrentMonth,
-                canGoPrev: canGoPrev,
-                canGoNext: canGoNext,
-                onPrev: () => _prevMonth(earliestMonth),
-                onNext: _nextMonth,
-              ),
-              const SizedBox(height: 16),
-
-              AnimatedSwitcher(
-                duration: const Duration(milliseconds: 240),
-                switchInCurve: Curves.easeOutCubic,
-                switchOutCurve: Curves.easeInCubic,
-                transitionBuilder: (Widget child, Animation<double> animation) {
-                  return FadeTransition(opacity: animation, child: child);
-                },
-                child: KeyedSubtree(
-                  key: ValueKey<bool>(_showBills),
-                  child: Column(
-                    children: [
-                      // 2. Three Metric Cards (Expected, Collected, Pending)
-                      Row(
-                        children: [
-                  _buildMetricCard(
-                    title: 'Expected',
-                    amount: expectedAmount,
-                    color: AppTheme.primaryColor,
-                    bgColor: const Color(0xFFEEF2FF),
-                    icon: Icons.account_balance_wallet_outlined,
-                  ),
-                  const SizedBox(width: 8),
-                  _buildMetricCard(
-                    title: 'Collected',
-                    amount: collectedAmount,
-                    color: const Color(0xFF16A34A),
-                    bgColor: const Color(0xFFF0FDF4),
-                    icon: Icons.check_circle_outline_rounded,
-                  ),
-                  const SizedBox(width: 8),
-                  _buildMetricCard(
-                    title: 'Pending',
-                    amount: pendingAmount,
-                    color: AppTheme.danger,
-                    bgColor: const Color(0xFFFEF2F2),
-                    icon: Icons.pending_actions_rounded,
-                  ),
-                ],
-              ),
-              const SizedBox(height: 16),
-
-              // 3. Collection Progress & Donut Chart Card
-              Container(
-                padding: const EdgeInsets.all(18),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
-                  boxShadow: const [
-                    BoxShadow(
-                      color: Color(0x04000000),
-                      blurRadius: 6,
-                      offset: Offset(0, 2),
-                    ),
-                  ],
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'COLLECTION PERFORMANCE',
-                          style: GoogleFonts.lato(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            color: const Color(0xFF64748B),
-                            letterSpacing: 0.5,
-                          ),
-                        ),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                          decoration: BoxDecoration(
-                            color: collectionRate >= 80
-                                ? const Color(0xFFDCFCE7)
-                                : (collectionRate >= 50 ? const Color(0xFFFEF3C7) : const Color(0xFFFEE2E2)),
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: Text(
-                            collectionRateText,
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.bold,
-                              color: collectionRate >= 80
-                                  ? const Color(0xFF15803D)
-                                  : (collectionRate >= 50 ? const Color(0xFFB45309) : const Color(0xFFB91C1C)),
+                          // 1. Classic Segmented Switcher (Rent vs Bills)
+                          Container(
+                            padding: const EdgeInsets.all(4),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFE2E8F0),
+                              borderRadius: BorderRadius.circular(10),
                             ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-
-                    // Linear Progress Bar
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(6),
-                      child: LinearProgressIndicator(
-                        value: expectedAmount > 0
-                            ? (pendingAmount > 0
-                                ? (collectedAmount / expectedAmount).clamp(0.0, 0.96)
-                                : (collectedAmount / expectedAmount).clamp(0.0, 1.0))
-                            : 0.0,
-                        minHeight: 8,
-                        backgroundColor: pendingAmount > 0 ? const Color(0xFFFEE2E2) : const Color(0xFFF1F5F9),
-                        valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF16A34A)),
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-
-                    // Donut Pie Chart
-                    SizedBox(
-                      height: 180,
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          Builder(
-                            builder: (context) {
-                              final hasCollected = collectedAmount > 0;
-                              final hasPending = pendingAmount > 0;
-                              final List<PieChartSectionData> chartSections;
-
-                              if (hasCollected && hasPending) {
-                                final total = collectedAmount + pendingAmount;
-                                // Guarantee a minimum visual ratio of 6% (~21.6 degrees) for any non-zero slice
-                                // so neither sliver collapses or gets erased by section spacing in fl_chart
-                                const minRatio = 0.06;
-                                final minVal = total * minRatio;
-
-                                double visualCollected = collectedAmount;
-                                double visualPending = pendingAmount;
-
-                                if (visualPending < minVal) {
-                                  visualPending = minVal;
-                                  visualCollected = total - minVal;
-                                } else if (visualCollected < minVal) {
-                                  visualCollected = minVal;
-                                  visualPending = total - minVal;
-                                }
-
-                                chartSections = [
-                                  PieChartSectionData(
-                                    color: const Color(0xFF16A34A),
-                                    value: visualCollected,
-                                    title: '',
-                                    radius: 22,
-                                  ),
-                                  PieChartSectionData(
-                                    color: AppTheme.danger,
-                                    value: visualPending,
-                                    title: '',
-                                    radius: 22,
-                                  ),
-                                ];
-                              } else if (hasCollected) {
-                                chartSections = [
-                                  PieChartSectionData(
-                                    color: const Color(0xFF16A34A),
-                                    value: collectedAmount,
-                                    title: '',
-                                    radius: 22,
-                                  ),
-                                ];
-                              } else if (hasPending) {
-                                chartSections = [
-                                  PieChartSectionData(
-                                    color: AppTheme.danger,
-                                    value: pendingAmount,
-                                    title: '',
-                                    radius: 22,
-                                  ),
-                                ];
-                              } else {
-                                chartSections = [
-                                  PieChartSectionData(
-                                    color: const Color(0xFFE2E8F0),
-                                    value: 1,
-                                    title: '',
-                                    radius: 18,
-                                  ),
-                                ];
-                              }
-
-                              return PieChart(
-                                PieChartData(
-                                  sectionsSpace: (hasCollected && hasPending) ? 3 : 0,
-                                  centerSpaceRadius: 55,
-                                  startDegreeOffset: -90,
-                                  sections: chartSections,
+                            child: Row(
+                              children: [
+                                _buildSegmentButton(
+                                  title: 'Monthly Rent',
+                                  icon: Icons.home_rounded,
+                                  isSelected: !_showBills,
+                                  onTap: () {
+                                    if (_showBills)
+                                      setState(() => _showBills = false);
+                                  },
                                 ),
-                              );
-                            },
-                          ),
-                          Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                _showBills ? 'Total Bills' : 'Total Rent',
-                                style: const TextStyle(fontSize: 11, color: Color(0xFF64748B), fontWeight: FontWeight.w500),
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                '₹${expectedAmount.toStringAsFixed(0)}',
-                                style: GoogleFonts.lato(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w800,
-                                color: const Color(0xFF0F172A),
-                              ),
+                                _buildSegmentButton(
+                                  title: 'Utility Bills',
+                                  icon: Icons.bolt_rounded,
+                                  isSelected: _showBills,
+                                  onTap: () {
+                                    if (!_showBills)
+                                      setState(() => _showBills = true);
+                                  },
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 14),
+                          ),
+                          const SizedBox(height: 12),
 
-                  // Chart Legend Strip
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      _buildChartLegend(
-                        color: const Color(0xFF16A34A),
-                        label: 'Collected',
-                        amount: collectedAmount,
-                      ),
-                      const SizedBox(width: 24),
-                      _buildChartLegend(
-                        color: AppTheme.danger,
-                        label: 'Pending',
-                        amount: pendingAmount,
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16),
+                          // 1.5. Month-Wise Payment History Navigation Bar
+                          _buildMonthNavigationBar(
+                            selectedMonthStr: selectedMonthStr,
+                            isCurrentMonth: isCurrentMonth,
+                            canGoPrev: canGoPrev,
+                            canGoNext: canGoNext,
+                            onPrev: () => _prevMonth(earliestMonth),
+                            onNext: _nextMonth,
+                          ),
+                          const SizedBox(height: 16),
+
+                          AnimatedSwitcher(
+                            duration: const Duration(milliseconds: 240),
+                            switchInCurve: Curves.easeOutCubic,
+                            switchOutCurve: Curves.easeInCubic,
+                            transitionBuilder:
+                                (Widget child, Animation<double> animation) {
+                                  return FadeTransition(
+                                    opacity: animation,
+                                    child: child,
+                                  );
+                                },
+                            child: KeyedSubtree(
+                              key: ValueKey<bool>(_showBills),
+                              child: Column(
+                                children: [
+                                  // 2. Three Metric Cards (Expected, Collected, Pending)
+                                  Row(
+                                    children: [
+                                      _buildMetricCard(
+                                        title: 'Expected',
+                                        amount: expectedAmount,
+                                        color: AppTheme.primaryColor,
+                                        bgColor: const Color(0xFFEEF2FF),
+                                        icon: Icons
+                                            .account_balance_wallet_outlined,
+                                      ),
+                                      const SizedBox(width: 8),
+                                      _buildMetricCard(
+                                        title: 'Collected',
+                                        amount: collectedAmount,
+                                        color: const Color(0xFF16A34A),
+                                        bgColor: const Color(0xFFF0FDF4),
+                                        icon:
+                                            Icons.check_circle_outline_rounded,
+                                      ),
+                                      const SizedBox(width: 8),
+                                      _buildMetricCard(
+                                        title: 'Pending',
+                                        amount: pendingAmount,
+                                        color: AppTheme.danger,
+                                        bgColor: const Color(0xFFFEF2F2),
+                                        icon: Icons.pending_actions_rounded,
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 16),
+
+                                  // 3. Collection Progress & Donut Chart Card
+                                  Container(
+                                    padding: const EdgeInsets.all(18),
+                                    decoration: BoxDecoration(
+                                      color: Colors.white,
+                                      borderRadius: BorderRadius.circular(14),
+                                      border: Border.all(
+                                        color: const Color(0xFFE2E8F0),
+                                      ),
+                                      boxShadow: const [
+                                        BoxShadow(
+                                          color: Color(0x04000000),
+                                          blurRadius: 6,
+                                          offset: Offset(0, 2),
+                                        ),
+                                      ],
+                                    ),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Text(
+                                              'COLLECTION PERFORMANCE',
+                                              style: GoogleFonts.lato(
+                                                fontSize: 11,
+                                                fontWeight: FontWeight.w700,
+                                                color: const Color(0xFF64748B),
+                                                letterSpacing: 0.5,
+                                              ),
+                                            ),
+                                            Container(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    horizontal: 8,
+                                                    vertical: 3,
+                                                  ),
+                                              decoration: BoxDecoration(
+                                                color: collectionRate >= 80
+                                                    ? const Color(0xFFDCFCE7)
+                                                    : (collectionRate >= 50
+                                                          ? const Color(
+                                                              0xFFFEF3C7,
+                                                            )
+                                                          : const Color(
+                                                              0xFFFEE2E2,
+                                                            )),
+                                                borderRadius:
+                                                    BorderRadius.circular(6),
+                                              ),
+                                              child: Text(
+                                                collectionRateText,
+                                                style: TextStyle(
+                                                  fontSize: 11,
+                                                  fontWeight: FontWeight.bold,
+                                                  color: collectionRate >= 80
+                                                      ? const Color(0xFF15803D)
+                                                      : (collectionRate >= 50
+                                                            ? const Color(
+                                                                0xFFB45309,
+                                                              )
+                                                            : const Color(
+                                                                0xFFB91C1C,
+                                                              )),
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                        const SizedBox(height: 10),
+
+                                        // Linear Progress Bar
+                                        ClipRRect(
+                                          borderRadius: BorderRadius.circular(
+                                            6,
+                                          ),
+                                          child: LinearProgressIndicator(
+                                            value: expectedAmount > 0
+                                                ? (pendingAmount > 0
+                                                      ? (collectedAmount /
+                                                                expectedAmount)
+                                                            .clamp(0.0, 0.96)
+                                                      : (collectedAmount /
+                                                                expectedAmount)
+                                                            .clamp(0.0, 1.0))
+                                                : 0.0,
+                                            minHeight: 8,
+                                            backgroundColor: pendingAmount > 0
+                                                ? const Color(0xFFFEE2E2)
+                                                : const Color(0xFFF1F5F9),
+                                            valueColor:
+                                                const AlwaysStoppedAnimation<
+                                                  Color
+                                                >(Color(0xFF16A34A)),
+                                          ),
+                                        ),
+                                        const SizedBox(height: 20),
+
+                                        // Donut Pie Chart
+                                        SizedBox(
+                                          height: 180,
+                                          child: Stack(
+                                            alignment: Alignment.center,
+                                            children: [
+                                              Builder(
+                                                builder: (context) {
+                                                  final hasCollected =
+                                                      collectedAmount > 0;
+                                                  final hasPending =
+                                                      pendingAmount > 0;
+                                                  final List<
+                                                    PieChartSectionData
+                                                  >
+                                                  chartSections;
+
+                                                  if (hasCollected &&
+                                                      hasPending) {
+                                                    final total =
+                                                        collectedAmount +
+                                                        pendingAmount;
+                                                    // Guarantee a minimum visual ratio of 6% (~21.6 degrees) for any non-zero slice
+                                                    // so neither sliver collapses or gets erased by section spacing in fl_chart
+                                                    const minRatio = 0.06;
+                                                    final minVal =
+                                                        total * minRatio;
+
+                                                    double visualCollected =
+                                                        collectedAmount;
+                                                    double visualPending =
+                                                        pendingAmount;
+
+                                                    if (visualPending <
+                                                        minVal) {
+                                                      visualPending = minVal;
+                                                      visualCollected =
+                                                          total - minVal;
+                                                    } else if (visualCollected <
+                                                        minVal) {
+                                                      visualCollected = minVal;
+                                                      visualPending =
+                                                          total - minVal;
+                                                    }
+
+                                                    chartSections = [
+                                                      PieChartSectionData(
+                                                        color: const Color(
+                                                          0xFF16A34A,
+                                                        ),
+                                                        value: visualCollected,
+                                                        title: '',
+                                                        radius: 22,
+                                                      ),
+                                                      PieChartSectionData(
+                                                        color: AppTheme.danger,
+                                                        value: visualPending,
+                                                        title: '',
+                                                        radius: 22,
+                                                      ),
+                                                    ];
+                                                  } else if (hasCollected) {
+                                                    chartSections = [
+                                                      PieChartSectionData(
+                                                        color: const Color(
+                                                          0xFF16A34A,
+                                                        ),
+                                                        value: collectedAmount,
+                                                        title: '',
+                                                        radius: 22,
+                                                      ),
+                                                    ];
+                                                  } else if (hasPending) {
+                                                    chartSections = [
+                                                      PieChartSectionData(
+                                                        color: AppTheme.danger,
+                                                        value: pendingAmount,
+                                                        title: '',
+                                                        radius: 22,
+                                                      ),
+                                                    ];
+                                                  } else {
+                                                    chartSections = [
+                                                      PieChartSectionData(
+                                                        color: const Color(
+                                                          0xFFE2E8F0,
+                                                        ),
+                                                        value: 1,
+                                                        title: '',
+                                                        radius: 18,
+                                                      ),
+                                                    ];
+                                                  }
+
+                                                  return PieChart(
+                                                    PieChartData(
+                                                      sectionsSpace:
+                                                          (hasCollected &&
+                                                              hasPending)
+                                                          ? 3
+                                                          : 0,
+                                                      centerSpaceRadius: 55,
+                                                      startDegreeOffset: -90,
+                                                      sections: chartSections,
+                                                    ),
+                                                  );
+                                                },
+                                              ),
+                                              Column(
+                                                mainAxisSize: MainAxisSize.min,
+                                                children: [
+                                                  Text(
+                                                    _showBills
+                                                        ? 'Total Bills'
+                                                        : 'Total Rent',
+                                                    style: const TextStyle(
+                                                      fontSize: 11,
+                                                      color: Color(0xFF64748B),
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                    ),
+                                                  ),
+                                                  const SizedBox(height: 2),
+                                                  Text(
+                                                    '₹${expectedAmount.toStringAsFixed(0)}',
+                                                    style: GoogleFonts.lato(
+                                                      fontSize: 18,
+                                                      fontWeight:
+                                                          FontWeight.w800,
+                                                      color: const Color(
+                                                        0xFF0F172A,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                        const SizedBox(height: 14),
+
+                                        // Chart Legend Strip
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            _buildChartLegend(
+                                              color: const Color(0xFF16A34A),
+                                              label: 'Collected',
+                                              amount: collectedAmount,
+                                            ),
+                                            const SizedBox(width: 24),
+                                            _buildChartLegend(
+                                              color: AppTheme.danger,
+                                              label: 'Pending',
+                                              amount: pendingAmount,
+                                            ),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  const SizedBox(height: 16),
+
+                                  // 4. Breakdown Cards (Paid vs Unpaid Tenants)
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      color: Colors.white,
+                                      borderRadius: BorderRadius.circular(14),
+                                      border: Border.all(
+                                        color: const Color(0xFFE2E8F0),
+                                      ),
+                                      boxShadow: const [
+                                        BoxShadow(
+                                          color: Color(0x04000000),
+                                          blurRadius: 6,
+                                          offset: Offset(0, 2),
+                                        ),
+                                      ],
+                                    ),
+                                    child: Column(
+                                      children: [
+                                        // Fully Paid Tile
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 16,
+                                            vertical: 14,
+                                          ),
+                                          child: Row(
+                                            children: [
+                                              Container(
+                                                width: 36,
+                                                height: 36,
+                                                decoration: BoxDecoration(
+                                                  color: const Color(
+                                                    0xFFF0FDF4,
+                                                  ),
+                                                  borderRadius:
+                                                      BorderRadius.circular(10),
+                                                ),
+                                                child: const Icon(
+                                                  Icons.check_circle_rounded,
+                                                  color: Color(0xFF16A34A),
+                                                  size: 20,
+                                                ),
+                                              ),
+                                              const SizedBox(width: 12),
+                                              Expanded(
+                                                child: Column(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  children: [
+                                                    const Text(
+                                                      'Fully Cleared',
+                                                      style: TextStyle(
+                                                        fontSize: 14,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        color: Color(
+                                                          0xFF0F172A,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    const SizedBox(height: 2),
+                                                    Text(
+                                                      '$paidCount tenant(s) with no pending dues',
+                                                      style: const TextStyle(
+                                                        fontSize: 12,
+                                                        color: Color(
+                                                          0xFF64748B,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                              Text(
+                                                '₹${collectedAmount.toStringAsFixed(0)}',
+                                                style: const TextStyle(
+                                                  fontSize: 15,
+                                                  fontWeight: FontWeight.bold,
+                                                  color: Color(0xFF16A34A),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                        const Divider(
+                                          height: 1,
+                                          color: Color(0xFFF1F5F9),
+                                        ),
+
+                                        // Pending Dues Tile (Clickable to jump to unpaid tenants)
+                                        InkWell(
+                                          borderRadius: const BorderRadius.only(
+                                            bottomLeft: Radius.circular(14),
+                                            bottomRight: Radius.circular(14),
+                                          ),
+                                          onTap: () => context.push(
+                                            '/unpaid_tenants?filter=${_showBills ? 'bills' : 'rent'}',
+                                          ),
+                                          child: Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 16,
+                                              vertical: 14,
+                                            ),
+                                            child: Row(
+                                              children: [
+                                                Container(
+                                                  width: 36,
+                                                  height: 36,
+                                                  decoration: BoxDecoration(
+                                                    color: const Color(
+                                                      0xFFFEF2F2,
+                                                    ),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                          10,
+                                                        ),
+                                                  ),
+                                                  child: const Icon(
+                                                    Icons.error_outline_rounded,
+                                                    color: AppTheme.danger,
+                                                    size: 20,
+                                                  ),
+                                                ),
+                                                const SizedBox(width: 12),
+                                                Expanded(
+                                                  child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: [
+                                                      const Text(
+                                                        'Pending Collection',
+                                                        style: TextStyle(
+                                                          fontSize: 14,
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                          color: Color(
+                                                            0xFF0F172A,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                      const SizedBox(height: 2),
+                                                      Text(
+                                                        upcomingCount > 0
+                                                            ? '$unpaidCount tenant(s) pending ($upcomingCount upcoming)'
+                                                            : '$unpaidCount tenant(s) pending payment',
+                                                        style: const TextStyle(
+                                                          fontSize: 12,
+                                                          color: Color(
+                                                            0xFF64748B,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                                Row(
+                                                  children: [
+                                                    Text(
+                                                      '₹${pendingAmount.toStringAsFixed(0)}',
+                                                      style: const TextStyle(
+                                                        fontSize: 15,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        color: AppTheme.danger,
+                                                      ),
+                                                    ),
+                                                    const SizedBox(width: 4),
+                                                    const Icon(
+                                                      Icons
+                                                          .chevron_right_rounded,
+                                                      size: 18,
+                                                      color: Color(0xFF94A3B8),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  const SizedBox(height: 16),
 
             // 4. Breakdown Cards (Paid vs Unpaid Tenants)
             Container(
@@ -576,50 +941,132 @@ class _RentScreenState extends State<RentScreen> {
               ),
               child: Column(
                 children: [
-                  // Fully Paid Tile
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 36,
-                          height: 36,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFF0FDF4),
-                            borderRadius: BorderRadius.circular(10),
+                  // Fully Paid Tile (Clickable to show fully paid tenants)
+                  InkWell(
+                    borderRadius: const BorderRadius.only(
+                      topLeft: Radius.circular(14),
+                      topRight: Radius.circular(14),
+                    ),
+                    onTap: () => _showTenantBreakdownSheet(
+                      context,
+                      appProvider,
+                      title: 'Fully Cleared',
+                      tenants: fullyPaidTenants,
+                      isPartial: false,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 36,
+                            height: 36,
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFF0FDF4),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: const Icon(Icons.check_circle_rounded, color: Color(0xFF16A34A), size: 20),
                           ),
-                          child: const Icon(Icons.check_circle_rounded, color: Color(0xFF16A34A), size: 20),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Text(
+                                  'Fully Cleared',
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.bold,
+                                    color: Color(0xFF0F172A),
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  '$paidCount tenant(s) with no pending dues',
+                                  style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Row(
                             children: [
-                              const Text(
-                                'Fully Cleared',
-                                style: TextStyle(
-                                  fontSize: 14,
+                              Text(
+                                '₹${fullPaidAmount.toStringAsFixed(0)}',
+                                style: const TextStyle(
+                                  fontSize: 15,
                                   fontWeight: FontWeight.bold,
-                                  color: Color(0xFF0F172A),
+                                  color: Color(0xFF16A34A),
                                 ),
                               ),
-                              const SizedBox(height: 2),
-                              Text(
-                                '$paidCount tenant(s) with no pending dues',
-                                style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
-                              ),
+                              const SizedBox(width: 4),
+                              const Icon(Icons.chevron_right_rounded, color: Color(0xFF94A3B8), size: 20),
                             ],
                           ),
-                        ),
-                        Text(
-                          '₹${collectedAmount.toStringAsFixed(0)}',
-                          style: const TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.bold,
-                            color: Color(0xFF16A34A),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const Divider(height: 1, color: Color(0xFFF1F5F9)),
+
+                  // Partially Paid Tile
+                  InkWell(
+                    onTap: () => _showTenantBreakdownSheet(
+                      context,
+                      appProvider,
+                      title: 'Amount Paid Partially',
+                      tenants: partiallyPaidTenants,
+                      isPartial: true,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 36,
+                            height: 36,
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFFFFBEB),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: const Icon(Icons.pie_chart_outline_rounded, color: Color(0xFFD97706), size: 20),
                           ),
-                        ),
-                      ],
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Text(
+                                  'Amount Paid Partially',
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.bold,
+                                    color: Color(0xFF0F172A),
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  '$partialCount tenant(s) • ₹${partialRemainingAmount.toStringAsFixed(0)} remaining',
+                                  style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Row(
+                            children: [
+                              Text(
+                                '₹${partialPaidAmount.toStringAsFixed(0)}',
+                                style: const TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.bold,
+                                  color: Color(0xFFD97706),
+                                ),
+                              ),
+                              const SizedBox(width: 4),
+                              const Icon(Icons.chevron_right_rounded, color: Color(0xFF94A3B8), size: 20),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                   const Divider(height: 1, color: Color(0xFFF1F5F9)),
@@ -642,72 +1089,13 @@ class _RentScreenState extends State<RentScreen> {
                               color: const Color(0xFFFEF2F2),
                               borderRadius: BorderRadius.circular(10),
                             ),
-                            child: const Icon(Icons.error_outline_rounded, color: AppTheme.danger, size: 20),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Text(
-                                  'Pending Collection',
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.bold,
-                                    color: Color(0xFF0F172A),
-                                  ),
-                                ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  upcomingCount > 0
-                                      ? '$unpaidCount tenant(s) pending ($upcomingCount upcoming)'
-                                      : '$unpaidCount tenant(s) pending payment',
-                                  style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Row(
-                            children: [
-                              Text(
-                                '₹${pendingAmount.toStringAsFixed(0)}',
-                                style: const TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.bold,
-                                  color: AppTheme.danger,
-                                ),
-                              ),
-                              const SizedBox(width: 4),
-                              const Icon(Icons.chevron_right_rounded, size: 18, color: Color(0xFF94A3B8)),
-                            ],
                           ),
                         ],
                       ),
                     ),
                   ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16),
-
-            // 5. Month Payment Records / Payment History Section
-            _buildMonthPaymentHistorySection(
-              selectedMonthStr: selectedMonthStr,
-              payments: _showBills ? monthBillPayments : monthRentPayments,
-              charges: allMonthCharges,
-              isBillsTab: _showBills,
-              appProvider: appProvider,
-            ),
-          ],
-        ),
-      ),
-    ),
-                  ],
                 ),
               ),
-            ),
-          ),
-        ),
       ),
     );
   }
@@ -741,7 +1129,9 @@ class _RentScreenState extends State<RentScreen> {
             icon: Icon(
               Icons.chevron_left_rounded,
               size: 22,
-              color: canGoPrev ? const Color(0xFF1E293B) : const Color(0xFFCBD5E1),
+              color: canGoPrev
+                  ? const Color(0xFF1E293B)
+                  : const Color(0xFFCBD5E1),
             ),
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
@@ -754,7 +1144,11 @@ class _RentScreenState extends State<RentScreen> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.calendar_month_rounded, size: 16, color: AppTheme.primaryColor),
+                const Icon(
+                  Icons.calendar_month_rounded,
+                  size: 16,
+                  color: AppTheme.primaryColor,
+                ),
                 const SizedBox(width: 6),
                 Text(
                   selectedMonthStr,
@@ -766,12 +1160,19 @@ class _RentScreenState extends State<RentScreen> {
                 ),
                 const SizedBox(width: 8),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 7,
+                    vertical: 2.5,
+                  ),
                   decoration: BoxDecoration(
-                    color: isCurrentMonth ? const Color(0xFFEEF2FF) : const Color(0xFFF1F5F9),
+                    color: isCurrentMonth
+                        ? const Color(0xFFEEF2FF)
+                        : const Color(0xFFF1F5F9),
                     borderRadius: BorderRadius.circular(6),
                     border: Border.all(
-                      color: isCurrentMonth ? const Color(0xFFC7D2FE) : const Color(0xFFE2E8F0),
+                      color: isCurrentMonth
+                          ? const Color(0xFFC7D2FE)
+                          : const Color(0xFFE2E8F0),
                       width: 0.6,
                     ),
                   ),
@@ -780,7 +1181,9 @@ class _RentScreenState extends State<RentScreen> {
                     style: GoogleFonts.lato(
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
-                      color: isCurrentMonth ? const Color(0xFF4F46E5) : const Color(0xFF64748B),
+                      color: isCurrentMonth
+                          ? const Color(0xFF4F46E5)
+                          : const Color(0xFF64748B),
                     ),
                   ),
                 ),
@@ -791,7 +1194,9 @@ class _RentScreenState extends State<RentScreen> {
             icon: Icon(
               Icons.chevron_right_rounded,
               size: 22,
-              color: canGoNext ? const Color(0xFF1E293B) : const Color(0xFFCBD5E1),
+              color: canGoNext
+                  ? const Color(0xFF1E293B)
+                  : const Color(0xFFCBD5E1),
             ),
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
@@ -843,7 +1248,11 @@ class _RentScreenState extends State<RentScreen> {
                         color: const Color(0xFFEEF2FF),
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: const Icon(Icons.history_rounded, color: AppTheme.primaryColor, size: 18),
+                      child: const Icon(
+                        Icons.history_rounded,
+                        color: AppTheme.primaryColor,
+                        size: 18,
+                      ),
                     ),
                     const SizedBox(width: 10),
                     Column(
@@ -859,14 +1268,20 @@ class _RentScreenState extends State<RentScreen> {
                         ),
                         Text(
                           selectedMonthStr,
-                          style: const TextStyle(fontSize: 11, color: Color(0xFF64748B)),
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: Color(0xFF64748B),
+                          ),
                         ),
                       ],
                     ),
                   ],
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFFF1F5F9),
                     borderRadius: BorderRadius.circular(8),
@@ -892,7 +1307,9 @@ class _RentScreenState extends State<RentScreen> {
                 child: Column(
                   children: [
                     Icon(
-                      isBillsTab ? Icons.receipt_long_outlined : Icons.account_balance_wallet_outlined,
+                      isBillsTab
+                          ? Icons.receipt_long_outlined
+                          : Icons.account_balance_wallet_outlined,
                       size: 38,
                       color: const Color(0xFFCBD5E1),
                     ),
@@ -921,23 +1338,32 @@ class _RentScreenState extends State<RentScreen> {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: payments.length,
-              separatorBuilder: (_, __) => const Divider(height: 1, color: Color(0xFFF1F5F9)),
+              separatorBuilder: (_, __) =>
+                  const Divider(height: 1, color: Color(0xFFF1F5F9)),
               itemBuilder: (context, index) {
                 final p = payments[index];
                 final tenant = tenantMap[p.tenantId];
-                final tenantDisplayName = p.tenantName ?? tenant?.name ?? 'Tenant';
+                final tenantDisplayName =
+                    p.tenantName ?? tenant?.name ?? 'Tenant';
                 final room = tenant != null
-                    ? appProvider.rooms.where((r) => r.id == tenant.roomId).firstOrNull
+                    ? appProvider.rooms
+                          .where((r) => r.id == tenant.roomId)
+                          .firstOrNull
                     : null;
                 final tenantRoomNum = room != null ? room.number : '';
-                final roomInfo = (p.roomNumber != null && p.roomNumber!.isNotEmpty)
+                final roomInfo =
+                    (p.roomNumber != null && p.roomNumber!.isNotEmpty)
                     ? formatRoomName(p.roomNumber)
-                    : (tenantRoomNum.isNotEmpty ? formatRoomName(tenantRoomNum) : 'PG Tenant');
+                    : (tenantRoomNum.isNotEmpty
+                          ? formatRoomName(tenantRoomNum)
+                          : 'PG Tenant');
                 final bed = (room != null && tenant != null)
                     ? room.beds.where((b) => b.id == tenant.bedId).firstOrNull
                     : null;
                 final bedStr = bed != null && bed.name.isNotEmpty
-                    ? (bed.name.toLowerCase().startsWith('bed') ? bed.name : 'Bed ${bed.name}')
+                    ? (bed.name.toLowerCase().startsWith('bed')
+                          ? bed.name
+                          : 'Bed ${bed.name}')
                     : '';
                 final roomBedInfo = [
                   if (roomInfo.isNotEmpty) roomInfo,
@@ -945,7 +1371,10 @@ class _RentScreenState extends State<RentScreen> {
                 ].join(' • ');
 
                 return ListTile(
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 4,
+                  ),
                   leading: Container(
                     width: 38,
                     height: 38,
@@ -953,7 +1382,11 @@ class _RentScreenState extends State<RentScreen> {
                       color: const Color(0xFFF0FDF4),
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: const Icon(Icons.check_circle_rounded, color: Color(0xFF16A34A), size: 20),
+                    child: const Icon(
+                      Icons.check_circle_rounded,
+                      color: Color(0xFF16A34A),
+                      size: 20,
+                    ),
                   ),
                   title: Text(
                     tenantDisplayName,
@@ -963,76 +1396,150 @@ class _RentScreenState extends State<RentScreen> {
                       color: const Color(0xFF0F172A),
                     ),
                   ),
-                  subtitle: Builder(builder: (context) {
-                    String sub = (p.notes != null && p.notes!.trim().isNotEmpty)
-                        ? (roomBedInfo.isNotEmpty ? '$roomBedInfo • ${p.notes!.trim()}' : p.notes!.trim())
-                        : (roomBedInfo.isNotEmpty ? roomBedInfo : 'PG Tenant');
-                    if (isBillsTab && p.notes != null) {
-                      final segments = p.notes!.split(RegExp(r'[,&]')).map((s) => s.trim()).where((s) => s.isNotEmpty && !s.toLowerCase().contains('rent')).toList();
-                      if (segments.isNotEmpty) {
-                        var billName = segments.first.replaceAll(RegExp(r'^(utility\s*bills?|bills?)\s*:\s*', caseSensitive: false), '').trim();
-                        billName = billName.replaceAll(RegExp(r'^(utility\s*bills?|bills?)\s*', caseSensitive: false), '').trim();
-                        if (billName.isNotEmpty) {
-                          sub = roomBedInfo.isNotEmpty ? '$roomBedInfo • $billName' : billName;
+                  subtitle: Builder(
+                    builder: (context) {
+                      String sub =
+                          (p.notes != null && p.notes!.trim().isNotEmpty)
+                          ? (roomBedInfo.isNotEmpty
+                                ? '$roomBedInfo • ${p.notes!.trim()}'
+                                : p.notes!.trim())
+                          : (roomBedInfo.isNotEmpty
+                                ? roomBedInfo
+                                : 'PG Tenant');
+                      if (isBillsTab && p.notes != null) {
+                        final segments = p.notes!
+                            .split(RegExp(r'[,&]'))
+                            .map((s) => s.trim())
+                            .where(
+                              (s) =>
+                                  s.isNotEmpty &&
+                                  !s.toLowerCase().contains('rent'),
+                            )
+                            .toList();
+                        if (segments.isNotEmpty) {
+                          var billName = segments.first
+                              .replaceAll(
+                                RegExp(
+                                  r'^(utility\s*bills?|bills?)\s*:\s*',
+                                  caseSensitive: false,
+                                ),
+                                '',
+                              )
+                              .trim();
+                          billName = billName
+                              .replaceAll(
+                                RegExp(
+                                  r'^(utility\s*bills?|bills?)\s*',
+                                  caseSensitive: false,
+                                ),
+                                '',
+                              )
+                              .trim();
+                          if (billName.isNotEmpty) {
+                            sub = roomBedInfo.isNotEmpty
+                                ? '$roomBedInfo • $billName'
+                                : billName;
+                          }
+                        }
+                      } else if (!isBillsTab &&
+                          p.notes != null &&
+                          p.notes!.toLowerCase().contains('rent')) {
+                        final segments = p.notes!
+                            .split(RegExp(r'[,&]'))
+                            .map((s) => s.trim())
+                            .toList();
+                        final rentPart = segments
+                            .firstWhere(
+                              (s) => s.toLowerCase().contains('rent'),
+                              orElse: () => '',
+                            )
+                            .trim();
+                        if (rentPart.isNotEmpty) {
+                          sub = roomBedInfo.isNotEmpty
+                              ? '$roomBedInfo • $rentPart'
+                              : rentPart;
                         }
                       }
-                    } else if (!isBillsTab && p.notes != null && p.notes!.toLowerCase().contains('rent')) {
-                      final segments = p.notes!.split(RegExp(r'[,&]')).map((s) => s.trim()).toList();
-                      final rentPart = segments.firstWhere((s) => s.toLowerCase().contains('rent'), orElse: () => '').trim();
-                      if (rentPart.isNotEmpty) {
-                        sub = roomBedInfo.isNotEmpty ? '$roomBedInfo • $rentPart' : rentPart;
-                      }
-                    }
-                    return Text(
-                      sub,
-                      style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFF64748B)),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    );
-                  }),
+                      return Text(
+                        sub,
+                        style: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF64748B),
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      );
+                    },
+                  ),
                   trailing: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      Builder(builder: (context) {
-                        double effectiveBill = p.billAmount;
-                        double effectiveRent = p.rentAmount;
+                      Builder(
+                        builder: (context) {
+                          double effectiveBill = p.billAmount;
+                          double effectiveRent = p.rentAmount;
 
-                        final notesLower = (p.notes ?? '').toLowerCase();
-                        final bool isCombinedNote = notesLower.contains('&');
+                          final notesLower = (p.notes ?? '').toLowerCase();
+                          final bool isCombinedNote = notesLower.contains('&');
 
-                        if (isCombinedNote && effectiveBill <= 0) {
-                          final charges = tenant?.additionalCharges ?? [];
-                          final matchedCharge = charges.firstWhere(
-                            (c) {
-                              final desc = c.description.toLowerCase().trim();
-                              return desc.isNotEmpty && desc != 'bill' && desc != 'utility' && notesLower.contains(desc);
-                            },
-                            orElse: () => AdditionalCharge(id: '', description: '', amount: 0, date: DateTime.now(), billType: '', status: ''),
-                          );
-                          if (matchedCharge.amount > 0 && matchedCharge.amount < (p.amount - p.platformFee)) {
-                            effectiveBill = matchedCharge.amount;
-                            effectiveRent = math.max(0.0, p.amount - p.platformFee - effectiveBill);
+                          if (isCombinedNote && effectiveBill <= 0) {
+                            final charges = tenant?.additionalCharges ?? [];
+                            final matchedCharge = charges.firstWhere(
+                              (c) {
+                                final desc = c.description.toLowerCase().trim();
+                                return desc.isNotEmpty &&
+                                    desc != 'bill' &&
+                                    desc != 'utility' &&
+                                    notesLower.contains(desc);
+                              },
+                              orElse: () => AdditionalCharge(
+                                id: '',
+                                description: '',
+                                amount: 0,
+                                date: DateTime.now(),
+                                billType: '',
+                                status: '',
+                              ),
+                            );
+                            if (matchedCharge.amount > 0 &&
+                                matchedCharge.amount <
+                                    (p.amount - p.platformFee)) {
+                              effectiveBill = matchedCharge.amount;
+                              effectiveRent = math.max(
+                                0.0,
+                                p.amount - p.platformFee - effectiveBill,
+                              );
+                            }
                           }
-                        }
 
-                        if (effectiveRent <= 0) {
-                          effectiveRent = math.max(0.0, p.amount - p.platformFee - effectiveBill);
-                        }
+                          if (effectiveRent <= 0) {
+                            effectiveRent = math.max(
+                              0.0,
+                              p.amount - p.platformFee - effectiveBill,
+                            );
+                          }
 
-                        final displayAmt = isBillsTab ? effectiveBill : effectiveRent;
-                        return Text(
-                          '+₹${displayAmt.toStringAsFixed(0)}',
-                          style: GoogleFonts.lato(
-                            fontSize: 14.5,
-                            fontWeight: FontWeight.w800,
-                            color: const Color(0xFF16A34A),
-                          ),
-                        );
-                      }),
+                          final displayAmt = isBillsTab
+                              ? effectiveBill
+                              : effectiveRent;
+                          return Text(
+                            '+₹${displayAmt.toStringAsFixed(0)}',
+                            style: GoogleFonts.lato(
+                              fontSize: 14.5,
+                              fontWeight: FontWeight.w800,
+                              color: const Color(0xFF16A34A),
+                            ),
+                          );
+                        },
+                      ),
                       const SizedBox(height: 2),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 1.5,
+                        ),
                         decoration: BoxDecoration(
                           color: const Color(0xFFF1F5F9),
                           borderRadius: BorderRadius.circular(4),
@@ -1050,9 +1557,14 @@ class _RentScreenState extends State<RentScreen> {
                   ),
                   onTap: (tenant != null || p.tenantId.isNotEmpty)
                       ? () {
-                          final targetId = p.tenantId.isNotEmpty ? p.tenantId : (tenant?.id ?? '');
+                          final targetId = p.tenantId.isNotEmpty
+                              ? p.tenantId
+                              : (tenant?.id ?? '');
                           if (targetId.isNotEmpty) {
-                            context.push('/tenant_profile/$targetId', extra: tenant);
+                            context.push(
+                              '/tenant_profile/$targetId',
+                              extra: tenant,
+                            );
                           }
                         }
                       : null,
@@ -1080,7 +1592,13 @@ class _RentScreenState extends State<RentScreen> {
             color: isSelected ? Colors.white : Colors.transparent,
             borderRadius: BorderRadius.circular(8),
             boxShadow: isSelected
-                ? const [BoxShadow(color: Color(0x0A000000), blurRadius: 4, offset: Offset(0, 1))]
+                ? const [
+                    BoxShadow(
+                      color: Color(0x0A000000),
+                      blurRadius: 4,
+                      offset: Offset(0, 1),
+                    ),
+                  ]
                 : null,
           ),
           child: Row(
@@ -1089,7 +1607,9 @@ class _RentScreenState extends State<RentScreen> {
               Icon(
                 icon,
                 size: 16,
-                color: isSelected ? AppTheme.primaryColor : const Color(0xFF64748B),
+                color: isSelected
+                    ? AppTheme.primaryColor
+                    : const Color(0xFF64748B),
               ),
               const SizedBox(width: 6),
               Text(
@@ -1097,7 +1617,9 @@ class _RentScreenState extends State<RentScreen> {
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                  color: isSelected ? AppTheme.primaryColor : const Color(0xFF64748B),
+                  color: isSelected
+                      ? AppTheme.primaryColor
+                      : const Color(0xFF64748B),
                 ),
               ),
             ],
@@ -1182,9 +1704,172 @@ class _RentScreenState extends State<RentScreen> {
         ),
         Text(
           '₹${amount.toStringAsFixed(0)}',
-          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
+          style: const TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.bold,
+            color: Color(0xFF0F172A),
+          ),
         ),
       ],
+    );
+  }
+
+  void _showTenantBreakdownSheet(
+    BuildContext context,
+    AppProvider appProvider, {
+    required String title,
+    required List<Tenant> tenants,
+    required bool isPartial,
+  }) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (ctx) {
+        return DraggableScrollableSheet(
+          initialChildSize: 0.55,
+          minChildSize: 0.35,
+          maxChildSize: 0.85,
+          expand: false,
+          builder: (_, scrollController) {
+            return Column(
+              children: [
+                const SizedBox(height: 10),
+                Container(
+                  width: 40,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFE2E8F0),
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        title,
+                        style: const TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF0F172A),
+                        ),
+                      ),
+                      Text(
+                        '${tenants.length} tenant(s)',
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF64748B),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Divider(height: 1, color: Color(0xFFF1F5F9)),
+                Expanded(
+                  child: tenants.isEmpty
+                      ? Center(
+                          child: Text(
+                            isPartial
+                                ? 'No partially paid tenants'
+                                : 'No fully cleared tenants',
+                            style: const TextStyle(
+                              fontSize: 14,
+                              color: Color(0xFF94A3B8),
+                            ),
+                          ),
+                        )
+                      : ListView.separated(
+                          controller: scrollController,
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                          itemCount: tenants.length,
+                          separatorBuilder: (_, __) => const Divider(height: 1, color: Color(0xFFF1F5F9)),
+                          itemBuilder: (_, index) {
+                            final tenant = tenants[index];
+                            final room = appProvider.rooms
+                                .where((r) => r.id == tenant.roomId)
+                                .firstOrNull;
+                            final roomLabel = room != null ? 'Room ${room.number}' : 'Unassigned';
+                            final double paid = _showBills
+                                ? tenant.totalPaidBills
+                                : (isPartial
+                                    ? math.max(0.0, tenant.rentAmount - tenant.pendingRentAmount)
+                                    : tenant.rentAmount);
+                            final double remaining = _showBills
+                                ? tenant.totalPendingBills
+                                : tenant.pendingRentAmount;
+
+                            return ListTile(
+                              contentPadding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                              leading: CircleAvatar(
+                                backgroundColor: isPartial
+                                    ? const Color(0xFFFFFBEB)
+                                    : const Color(0xFFF0FDF4),
+                                child: Text(
+                                  tenant.name.isNotEmpty ? tenant.name[0].toUpperCase() : 'T',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    color: isPartial
+                                        ? const Color(0xFFD97706)
+                                        : const Color(0xFF16A34A),
+                                  ),
+                                ),
+                              ),
+                              title: Text(
+                                tenant.name,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 14,
+                                  color: Color(0xFF0F172A),
+                                ),
+                              ),
+                              subtitle: Text(
+                                roomLabel,
+                                style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                              ),
+                              trailing: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: [
+                                  Text(
+                                    'Paid ₹${paid.toStringAsFixed(0)}',
+                                    style: TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.bold,
+                                      color: isPartial
+                                          ? const Color(0xFFD97706)
+                                          : const Color(0xFF16A34A),
+                                    ),
+                                  ),
+                                  if (isPartial)
+                                    Text(
+                                      'Due ₹${remaining.toStringAsFixed(0)}',
+                                      style: const TextStyle(
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppTheme.danger,
+                                      ),
+                                    ),
+                                ],
+                              ),
+                              onTap: () {
+                                Navigator.of(ctx).pop();
+                                context.push('/tenants/${tenant.id}');
+                              },
+                            );
+                          },
+                        ),
+                ),
+              ],
+            );
+          },
+        );
+      },
     );
   }
 }
