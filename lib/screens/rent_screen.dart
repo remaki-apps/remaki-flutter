@@ -585,81 +585,70 @@ class _RentScreenState extends State<RentScreen> {
                                             children: [
                                               Builder(
                                                 builder: (context) {
-                                                  final hasCollected =
-                                                      collectedAmount > 0;
+                                                  final hasFullPaid =
+                                                      fullPaidAmount > 0;
+                                                  final hasPartialPaid =
+                                                      partialPaidAmount > 0;
                                                   final hasPending =
                                                       pendingAmount > 0;
                                                   final List<
                                                     PieChartSectionData
                                                   >
-                                                  chartSections;
+                                                  chartSections = [];
 
-                                                  if (hasCollected &&
+                                                  if (hasFullPaid ||
+                                                      hasPartialPaid ||
                                                       hasPending) {
                                                     final total =
-                                                        collectedAmount +
+                                                        fullPaidAmount +
+                                                        partialPaidAmount +
                                                         pendingAmount;
-                                                    // Guarantee a minimum visual ratio of 6% (~21.6 degrees) for any non-zero slice
-                                                    // so neither sliver collapses or gets erased by section spacing in fl_chart
-                                                    const minRatio = 0.06;
-                                                    final minVal =
-                                                        total * minRatio;
-
-                                                    double visualCollected =
-                                                        collectedAmount;
-                                                    double visualPending =
-                                                        pendingAmount;
-
-                                                    if (visualPending <
-                                                        minVal) {
-                                                      visualPending = minVal;
-                                                      visualCollected =
-                                                          total - minVal;
-                                                    } else if (visualCollected <
-                                                        minVal) {
-                                                      visualCollected = minVal;
-                                                      visualPending =
-                                                          total - minVal;
+                                                    final minVal = total * 0.06;
+                                                    if (hasFullPaid) {
+                                                      chartSections.add(
+                                                        PieChartSectionData(
+                                                          color: const Color(
+                                                            0xFF16A34A,
+                                                          ),
+                                                          value: math.max(
+                                                            fullPaidAmount,
+                                                            minVal,
+                                                          ),
+                                                          title: '',
+                                                          radius: 22,
+                                                        ),
+                                                      );
                                                     }
-
-                                                    chartSections = [
-                                                      PieChartSectionData(
-                                                        color: const Color(
-                                                          0xFF16A34A,
+                                                    if (hasPartialPaid) {
+                                                      chartSections.add(
+                                                        PieChartSectionData(
+                                                          color: const Color(
+                                                            0xFFD97706,
+                                                          ),
+                                                          value: math.max(
+                                                            partialPaidAmount,
+                                                            minVal,
+                                                          ),
+                                                          title: '',
+                                                          radius: 22,
                                                         ),
-                                                        value: visualCollected,
-                                                        title: '',
-                                                        radius: 22,
-                                                      ),
-                                                      PieChartSectionData(
-                                                        color: AppTheme.danger,
-                                                        value: visualPending,
-                                                        title: '',
-                                                        radius: 22,
-                                                      ),
-                                                    ];
-                                                  } else if (hasCollected) {
-                                                    chartSections = [
-                                                      PieChartSectionData(
-                                                        color: const Color(
-                                                          0xFF16A34A,
+                                                      );
+                                                    }
+                                                    if (hasPending) {
+                                                      chartSections.add(
+                                                        PieChartSectionData(
+                                                          color: AppTheme.danger,
+                                                          value: math.max(
+                                                            pendingAmount,
+                                                            minVal,
+                                                          ),
+                                                          title: '',
+                                                          radius: 22,
                                                         ),
-                                                        value: collectedAmount,
-                                                        title: '',
-                                                        radius: 22,
-                                                      ),
-                                                    ];
-                                                  } else if (hasPending) {
-                                                    chartSections = [
-                                                      PieChartSectionData(
-                                                        color: AppTheme.danger,
-                                                        value: pendingAmount,
-                                                        title: '',
-                                                        radius: 22,
-                                                      ),
-                                                    ];
+                                                      );
+                                                    }
                                                   } else {
-                                                    chartSections = [
+                                                    chartSections.add(
                                                       PieChartSectionData(
                                                         color: const Color(
                                                           0xFFE2E8F0,
@@ -668,14 +657,14 @@ class _RentScreenState extends State<RentScreen> {
                                                         title: '',
                                                         radius: 18,
                                                       ),
-                                                    ];
+                                                    );
                                                   }
 
                                                   return PieChart(
                                                     PieChartData(
                                                       sectionsSpace:
-                                                          (hasCollected &&
-                                                              hasPending)
+                                                          chartSections.length >
+                                                              1
                                                           ? 3
                                                           : 0,
                                                       centerSpaceRadius: 55,
@@ -719,16 +708,22 @@ class _RentScreenState extends State<RentScreen> {
                                         const SizedBox(height: 14),
 
                                         // Chart Legend Strip
-                                        Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
+                                        Wrap(
+                                          alignment: WrapAlignment.center,
+                                          spacing: 16,
+                                          runSpacing: 8,
                                           children: [
                                             _buildChartLegend(
                                               color: const Color(0xFF16A34A),
-                                              label: 'Collected',
-                                              amount: collectedAmount,
+                                              label: 'Fully Cleared',
+                                              amount: fullPaidAmount,
                                             ),
-                                            const SizedBox(width: 24),
+                                            if (partialPaidAmount > 0)
+                                              _buildChartLegend(
+                                                color: const Color(0xFFD97706),
+                                                label: 'Partial',
+                                                amount: partialPaidAmount,
+                                              ),
                                             _buildChartLegend(
                                               color: AppTheme.danger,
                                               label: 'Pending',
