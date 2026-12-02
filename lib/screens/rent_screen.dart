@@ -1094,10 +1094,21 @@ class _RentScreenState extends State<RentScreen> {
                       ),
                     ),
                   ),
-                ),
+                ],
               ),
+            ),
+          ],
+        ),
       ),
-    );
+    ),
+  ],
+  ),
+  ),
+  ),
+  ),
+  ),
+  ),
+);
   }
 
   Widget _buildMonthNavigationBar({
