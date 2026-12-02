@@ -676,7 +676,16 @@ class AppProvider with ChangeNotifier {
 
   // --- Rent Only Metrics ---
   double get expectedRentOnly => currentTenants.fold(0.0, (sum, t) => sum + math.max(t.rentAmount, t.pendingRentAmount));
-  double get collectedRentOnly => math.max(0.0, expectedRentOnly - pendingRentOnly);
+  double get collectedRentOnly => currentTenants.fold(0.0, (sum, t) {
+    final bool isPaid = t.isPaid || t.paymentStatus == 'PAID';
+    if (isPaid) {
+      return sum + math.max(0.0, math.max(t.rentAmount, t.pendingRentAmount) - t.pendingRentAmount);
+    }
+    if (t.pendingRentAmount > 0 && t.pendingRentAmount < t.rentAmount) {
+      return sum + (t.rentAmount - t.pendingRentAmount);
+    }
+    return sum;
+  });
   double get pendingRentOnly => currentTenants.fold(0.0, (sum, t) => sum + t.pendingRentAmount);
 
   // --- Bills Only Metrics ---
