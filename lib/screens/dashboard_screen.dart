@@ -6,7 +6,6 @@ import 'package:intl/intl.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../providers/app_provider.dart';
 import '../services/api_service.dart';
-import '../theme/app_theme.dart';
 import '../models/models.dart';
 import '../widgets/tenant_avatar.dart';
 import '../widgets/app_shimmer.dart';
@@ -151,6 +150,36 @@ class _DashboardScreenState extends State<DashboardScreen> {
     return NumberFormat('#,##,###').format(amount);
   }
 
+  // Light botanical sage-cream glassmorphic palette with PG doodles
+  static const Color _bgDeep = Color(0xFFEEF5EF);
+  static const Color _bgMid = Color(0xFFE0ECE2);
+  static const Color _bgBottom = Color(0xFFE9F2EA);
+  static const Color _sageLight = Color(0xFF2D5A43);
+  static const Color _sageMid = Color(0xFF4A7C59);
+  static const Color _textPrimary = Color(0xFF12261C);
+  static const Color _textSecondary = Color(0xFF557061);
+  static const Color _mintPositive = Color(0xFF15803D);
+  static const Color _amberWarn = Color(0xFFD97706);
+  static const Color _roseDanger = Color(0xFFDC2626);
+
+  BoxDecoration _glassCardDecoration({double radius = 20, double alpha = 0.78}) {
+    return BoxDecoration(
+      color: Colors.white.withValues(alpha: alpha),
+      borderRadius: BorderRadius.circular(radius),
+      border: Border.all(
+        color: _sageLight.withValues(alpha: 0.14),
+        width: 1,
+      ),
+      boxShadow: [
+        BoxShadow(
+          color: const Color(0xFF142D20).withValues(alpha: 0.06),
+          blurRadius: 16,
+          offset: const Offset(0, 5),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final appProvider = Provider.of<AppProvider>(context);
@@ -163,59 +192,117 @@ class _DashboardScreenState extends State<DashboardScreen> {
         (appProvider.pgName.isEmpty && appProvider.rooms.isEmpty && appProvider.lastSyncError == null);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
-      body: SafeArea(
-        child: RefreshIndicator(
-          onRefresh: _handleRefresh,
-          color: AppTheme.primaryColor,
-          child: isDataLoading
-              ? const DashboardSkeleton()
-              : Scrollbar(
-                  child: SingleChildScrollView(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    padding: EdgeInsets.fromLTRB(16.0, 12.0, 16.0, 120.0 + MediaQuery.paddingOf(context).bottom),
-                    child: Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 960),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            // 1. Sleek PG & Owner Identity Banner
-                            _buildPGIdentityCard(context, appProvider),
-                            const SizedBox(height: 16),
-
-                            // 2. Modern Quick Actions Hub (Add Tenant, Notice, Unpaid Rent, Approvals)
-                            _buildQuickActionsSection(context, appProvider),
-                            const SizedBox(height: 16),
-
-                            // 3. Bed Occupancy & Capacity Bento Card
-                            _buildOccupancyCard(context, appProvider),
-                            const SizedBox(height: 16),
-
-                            // 4. Rent Collection Overview Card
-                            _buildRentOverviewCard(
-                              context: context,
-                              monthYear: monthYear,
-                              expectedRent: expectedRent,
-                              collectedRent: collectedRent,
-                              pendingRent: pendingRent,
-                              unpaidCount: appProvider.unpaidTenants.length,
-                            ),
-                            const SizedBox(height: 16),
-
-                            // 5. Payment History (Month-wise Transactions & Summary)
-                            _buildPaymentHistorySection(
-                              context: context,
-                              appProvider: appProvider,
-                              payments: appProvider.currentPayments,
-                            ),
-                            const SizedBox(height: 24),
-                          ],
-                        ),
-                      ),
-                    ),
+      backgroundColor: _bgDeep,
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [_bgDeep, _bgMid, _bgBottom],
+          ),
+        ),
+        child: Stack(
+          children: [
+            // Subtle ambient botanical glow orbs + PG concept doodles
+            Positioned.fill(
+              child: IgnorePointer(
+                child: CustomPaint(
+                  painter: _RemakiDoodlePainter(
+                    color: _sageLight.withValues(alpha: 0.075),
                   ),
                 ),
+              ),
+            ),
+            Positioned(
+              top: -80,
+              right: -60,
+              child: Container(
+                width: 240,
+                height: 240,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: RadialGradient(
+                    colors: [
+                      const Color(0xFF86B895).withValues(alpha: 0.22),
+                      Colors.transparent,
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              bottom: 120,
+              left: -80,
+              child: Container(
+                width: 220,
+                height: 220,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: RadialGradient(
+                    colors: [
+                      const Color(0xFF9AB882).withValues(alpha: 0.20),
+                      Colors.transparent,
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            SafeArea(
+              child: RefreshIndicator(
+                onRefresh: _handleRefresh,
+                color: _sageLight,
+                backgroundColor: Colors.white,
+                child: isDataLoading
+                    ? const DashboardSkeleton()
+                    : Scrollbar(
+                        child: SingleChildScrollView(
+                          physics: const AlwaysScrollableScrollPhysics(),
+                          padding: EdgeInsets.fromLTRB(16.0, 12.0, 16.0, 120.0 + MediaQuery.paddingOf(context).bottom),
+                          child: Center(
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 960),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  // 1. Sleek PG & Owner Identity Banner
+                                  _buildPGIdentityCard(context, appProvider),
+                                  const SizedBox(height: 16),
+
+                                  // 2. Modern Quick Actions Hub (Add Tenant, Notice, Unpaid Rent, Approvals)
+                                  _buildQuickActionsSection(context, appProvider),
+                                  const SizedBox(height: 16),
+
+                                  // 3. Bed Occupancy & Capacity Bento Card
+                                  _buildOccupancyCard(context, appProvider),
+                                  const SizedBox(height: 16),
+
+                                  // 4. Rent Collection Overview Card
+                                  _buildRentOverviewCard(
+                                    context: context,
+                                    monthYear: monthYear,
+                                    expectedRent: expectedRent,
+                                    collectedRent: collectedRent,
+                                    pendingRent: pendingRent,
+                                    unpaidCount: appProvider.unpaidTenants.length,
+                                  ),
+                                  const SizedBox(height: 16),
+
+                                  // 5. Payment History (Month-wise Transactions & Summary)
+                                  _buildPaymentHistorySection(
+                                    context: context,
+                                    appProvider: appProvider,
+                                    payments: appProvider.currentPayments,
+                                  ),
+                                  const SizedBox(height: 24),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -230,173 +317,161 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final pgAddress = appProvider.pgAddress;
     final canSwitchProperty = appProvider.properties.length > 1;
 
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0), width: 1),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x060F172A),
-            blurRadius: 8,
-            offset: Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: canSwitchProperty ? () => _showPropertySelectorModal(context, appProvider) : null,
-          borderRadius: BorderRadius.circular(16),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFF4F46E5), Color(0xFF6366F1)],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                    borderRadius: BorderRadius.circular(12),
-                    boxShadow: const [
-                      BoxShadow(
-                        color: Color(0x204F46E5),
-                        blurRadius: 6,
-                        offset: Offset(0, 2),
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(20),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+        child: Container(
+          width: double.infinity,
+          decoration: _glassCardDecoration(radius: 20, alpha: 0.82),
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              onTap: canSwitchProperty ? () => _showPropertySelectorModal(context, appProvider) : null,
+              borderRadius: BorderRadius.circular(20),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: _sageLight,
+                        borderRadius: BorderRadius.circular(13),
                       ),
-                    ],
-                  ),
-                  child: const Icon(
-                    Icons.apartment_rounded,
-                    color: Colors.white,
-                    size: 22,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Row(
+                      child: const Icon(
+                        Icons.apartment_rounded,
+                        color: Colors.white,
+                        size: 21,
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
                         children: [
-                          Flexible(
-                            child: Text(
-                              '$greeting, $ownerName',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: GoogleFonts.lato(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
-                                color: const Color(0xFF64748B),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 4),
-                          const Text('👋', style: TextStyle(fontSize: 10)),
-                          const SizedBox(width: 6),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFF0FDF4),
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(color: const Color(0xFFDCFCE7), width: 1),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Container(
-                                  width: 5,
-                                  height: 5,
-                                  decoration: const BoxDecoration(
-                                    color: Color(0xFF16A34A),
-                                    shape: BoxShape.circle,
+                          Row(
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  '$greeting, $ownerName',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: GoogleFonts.lato(
+                                    fontSize: 11.5,
+                                    fontWeight: FontWeight.w600,
+                                    color: _textSecondary,
                                   ),
                                 ),
+                              ),
+                              const SizedBox(width: 4),
+                              const Text('👋', style: TextStyle(fontSize: 10)),
+                              const SizedBox(width: 6),
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                                decoration: BoxDecoration(
+                                  color: _mintPositive.withValues(alpha: 0.14),
+                                  borderRadius: BorderRadius.circular(12),
+                                  border: Border.all(
+                                    color: _mintPositive.withValues(alpha: 0.35),
+                                    width: 1,
+                                  ),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Container(
+                                      width: 5,
+                                      height: 5,
+                                      decoration: const BoxDecoration(
+                                        color: _mintPositive,
+                                        shape: BoxShape.circle,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 4),
+                                    const Text(
+                                      'Active',
+                                      style: TextStyle(
+                                        fontSize: 9,
+                                        fontWeight: FontWeight.w700,
+                                        color: _mintPositive,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            pgName,
+                            style: GoogleFonts.playfairDisplay(
+                              fontSize: 19,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: -0.2,
+                              color: _textPrimary,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          if (pgAddress.isNotEmpty) ...[
+                            const SizedBox(height: 2),
+                            Row(
+                              children: [
+                                Icon(
+                                  Icons.location_on_rounded,
+                                  size: 11,
+                                  color: _sageMid.withValues(alpha: 0.9),
+                                ),
                                 const SizedBox(width: 3),
-                                const Text(
-                                  'Active',
-                                  style: TextStyle(
-                                    fontSize: 9,
-                                    fontWeight: FontWeight.w700,
-                                    color: Color(0xFF15803D),
+                                Expanded(
+                                  child: Text(
+                                    pgAddress,
+                                    style: const TextStyle(
+                                      fontSize: 11,
+                                      color: _textSecondary,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
                                   ),
                                 ),
                               ],
                             ),
-                          ),
+                          ],
                         ],
                       ),
-                      const SizedBox(height: 3),
-                      Text(
-                        pgName,
-                        style: GoogleFonts.lato(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: -0.3,
-                          color: const Color(0xFF0F172A),
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      if (pgAddress.isNotEmpty) ...[
-                        const SizedBox(height: 2),
-                        Row(
-                          children: [
-                            const Icon(
-                              Icons.location_on_rounded,
-                              size: 11,
-                              color: Color(0xFF94A3B8),
-                            ),
-                            const SizedBox(width: 2),
-                            Expanded(
-                              child: Text(
-                                pgAddress,
-                                style: const TextStyle(
-                                  fontSize: 11,
-                                  color: Color(0xFF64748B),
-                                  fontWeight: FontWeight.w500,
-                                ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
+                    ),
+                    if (canSwitchProperty) ...[
+                      const SizedBox(width: 8),
+                      Material(
+                        color: Colors.transparent,
+                        child: InkWell(
+                          onTap: () => _showPropertySelectorModal(context, appProvider),
+                          borderRadius: BorderRadius.circular(12),
+                          child: Container(
+                            width: 38,
+                            height: 38,
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.08),
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: Colors.white.withValues(alpha: 0.16),
+                                width: 1,
                               ),
                             ),
-                          ],
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-                if (canSwitchProperty) ...[
-                  const SizedBox(width: 8),
-                  Material(
-                    color: Colors.transparent,
-                    child: InkWell(
-                      onTap: () => _showPropertySelectorModal(context, appProvider),
-                      borderRadius: BorderRadius.circular(10),
-                      child: Container(
-                        width: 36,
-                        height: 36,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFF1F5F9),
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: const Color(0xFFE2E8F0), width: 1),
-                        ),
-                        child: const Icon(
-                          Icons.keyboard_arrow_down_rounded,
-                          size: 22,
-                          color: Color(0xFF475569),
+                            child: const Icon(
+                              Icons.keyboard_arrow_down_rounded,
+                              size: 22,
+                              color: _sageLight,
+                            ),
+                          ),
                         ),
                       ),
-                    ),
-                  ),
-                ],
+                    ],
                 // Notification Bell Button with live unread badge (Commented out notification flow)
                 /*
                 const SizedBox(width: 8),
@@ -460,6 +535,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ),
         ),
       ),
+    ),
+      ),
     );
   }
 
@@ -472,18 +549,18 @@ class _DashboardScreenState extends State<DashboardScreen> {
       useSafeArea: true,
       builder: (context) {
         return BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+          filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
           child: Container(
             padding: EdgeInsets.fromLTRB(20, 12, 20, 24 + MediaQuery.paddingOf(context).bottom),
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.94),
+              color: _bgMid.withValues(alpha: 0.94),
               borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-              border: Border.all(color: Colors.white.withValues(alpha: 0.6), width: 1.5),
-              boxShadow: const [
+              border: Border.all(color: Colors.white.withValues(alpha: 0.16), width: 1.5),
+              boxShadow: [
                 BoxShadow(
-                  color: Color(0x200F172A),
+                  color: Colors.black.withValues(alpha: 0.4),
                   blurRadius: 24,
-                  offset: Offset(0, -6),
+                  offset: const Offset(0, -6),
                 ),
               ],
             ),
@@ -494,7 +571,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   width: 40,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFCBD5E1),
+                    color: Colors.white.withValues(alpha: 0.25),
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -508,23 +585,23 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
                             gradient: const LinearGradient(
-                              colors: [Color(0xFF4F46E5), Color(0xFF6366F1)],
+                              colors: [_sageLight, _sageMid],
                             ),
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: const Icon(
                             Icons.apartment_rounded,
-                            color: Colors.white,
+                            color: _bgDeep,
                             size: 18,
                           ),
                         ),
                         const SizedBox(width: 10),
                         Text(
                           'Switch Property',
-                          style: GoogleFonts.lato(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w800,
-                            color: const Color(0xFF0F172A),
+                          style: GoogleFonts.playfairDisplay(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w700,
+                            color: _textPrimary,
                           ),
                         ),
                       ],
@@ -532,16 +609,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFEEF2FF),
+                        color: Colors.white.withValues(alpha: 0.08),
                         borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: const Color(0xFFC7D2FE), width: 1),
+                        border: Border.all(color: Colors.white.withValues(alpha: 0.16), width: 1),
                       ),
                       child: Text(
                         '${appProvider.properties.length} Properties',
                         style: GoogleFonts.lato(
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
-                          color: const Color(0xFF4F46E5),
+                          color: _sageLight,
                         ),
                       ),
                     ),
@@ -567,21 +644,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                 duration: const Duration(milliseconds: 200),
                                 padding: const EdgeInsets.all(14),
                                 decoration: BoxDecoration(
-                                  color: isSelected ? const Color(0xFF4F46E5) : const Color(0xFFF8FAFC),
+                                  gradient: isSelected
+                                      ? const LinearGradient(colors: [_sageLight, _sageMid])
+                                      : null,
+                                  color: isSelected ? null : Colors.white.withValues(alpha: 0.06),
                                   borderRadius: BorderRadius.circular(14),
                                   border: Border.all(
-                                    color: isSelected ? const Color(0xFF4F46E5) : const Color(0xFFE2E8F0),
-                                    width: 1.5,
+                                    color: isSelected ? _sageLight : Colors.white.withValues(alpha: 0.14),
+                                    width: 1.2,
                                   ),
-                                  boxShadow: isSelected
-                                      ? [
-                                          const BoxShadow(
-                                            color: Color(0x334F46E5),
-                                            blurRadius: 12,
-                                            offset: Offset(0, 4),
-                                          ),
-                                        ]
-                                      : null,
                                 ),
                                 child: Row(
                                   children: [
@@ -590,13 +661,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                       height: 42,
                                       decoration: BoxDecoration(
                                         color: isSelected
-                                            ? Colors.white.withValues(alpha: 0.2)
-                                            : const Color(0xFFEEF2FF),
+                                            ? _bgDeep.withValues(alpha: 0.14)
+                                            : Colors.white.withValues(alpha: 0.08),
                                         borderRadius: BorderRadius.circular(12),
                                       ),
                                       child: Icon(
                                         Icons.business_rounded,
-                                        color: isSelected ? Colors.white : const Color(0xFF4F46E5),
+                                        color: isSelected ? _bgDeep : _sageLight,
                                         size: 20,
                                       ),
                                     ),
@@ -610,7 +681,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                             style: GoogleFonts.lato(
                                               fontSize: 14,
                                               fontWeight: FontWeight.w700,
-                                              color: isSelected ? Colors.white : const Color(0xFF0F172A),
+                                              color: isSelected ? _bgDeep : _textPrimary,
                                             ),
                                           ),
                                           if (prop.city.isNotEmpty || prop.address.isNotEmpty) ...[
@@ -621,8 +692,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                                 fontSize: 11,
                                                 fontWeight: FontWeight.w500,
                                                 color: isSelected
-                                                    ? Colors.white.withValues(alpha: 0.8)
-                                                    : const Color(0xFF64748B),
+                                                    ? _bgDeep.withValues(alpha: 0.78)
+                                                    : _textSecondary,
                                               ),
                                               maxLines: 1,
                                               overflow: TextOverflow.ellipsis,
@@ -635,13 +706,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                       Container(
                                         padding: const EdgeInsets.all(4),
                                         decoration: const BoxDecoration(
-                                          color: Colors.white,
+                                          color: _bgDeep,
                                           shape: BoxShape.circle,
                                         ),
                                         child: const Icon(
                                           Icons.check_rounded,
                                           size: 14,
-                                          color: Color(0xFF4F46E5),
+                                          color: _sageLight,
                                         ),
                                       ),
                                   ],
@@ -677,8 +748,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
               style: GoogleFonts.lato(
                 fontSize: 11,
                 fontWeight: FontWeight.w800,
-                color: const Color(0xFF94A3B8),
-                letterSpacing: 0.9,
+                color: _textSecondary,
+                letterSpacing: 1.1,
               ),
             ),
             const SizedBox(width: 8),
@@ -693,30 +764,37 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     GestureDetector(
                       onTap: () => context.push('/unpaid_tenants'),
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
+                        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFFF1F2),
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: const Color(0xFFFECDD3)),
+                          color: const Color(0xFFFDEAEA),
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(color: const Color(0xFFF3B8B8), width: 1),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.06),
+                              blurRadius: 6,
+                              offset: const Offset(0, 2),
+                            ),
+                          ],
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Container(
-                              width: 5,
-                              height: 5,
+                              width: 7,
+                              height: 7,
                               decoration: const BoxDecoration(
-                                color: Color(0xFFE11D48),
+                                color: Color(0xFFDC2626),
                                 shape: BoxShape.circle,
                               ),
                             ),
-                            const SizedBox(width: 4),
+                            const SizedBox(width: 6),
                             Text(
                               '$unpaidCount Unpaid',
-                              style: const TextStyle(
-                                fontSize: 10,
+                              style: GoogleFonts.lato(
+                                fontSize: 11.5,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFFBE123C),
+                                color: const Color(0xFFDC2626),
                               ),
                             ),
                           ],
@@ -730,11 +808,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         _loadPendingApprovals();
                       },
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFEF2F2),
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: const Color(0xFFFECACA)),
+                          color: _amberWarn.withValues(alpha: 0.14),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: _amberWarn.withValues(alpha: 0.35)),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -743,17 +821,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               width: 5,
                               height: 5,
                               decoration: const BoxDecoration(
-                                color: Color(0xFFDC2626),
+                                color: _amberWarn,
                                 shape: BoxShape.circle,
                               ),
                             ),
-                            const SizedBox(width: 4),
+                            const SizedBox(width: 5),
                             Text(
                               '$_pendingApprovalsCount Approvals',
                               style: const TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFFDC2626),
+                                color: _amberWarn,
                               ),
                             ),
                           ],
@@ -772,65 +850,66 @@ class _DashboardScreenState extends State<DashboardScreen> {
             _buildQuickActionButton(
               label: 'Complaints',
               icon: Icons.assignment_late_outlined,
-              bgColor: const Color(0xFFFEF3C7),
-              iconColor: const Color(0xFFD97706),
+              bgColor: _amberWarn.withValues(alpha: 0.16),
+              iconColor: _amberWarn,
               badgeCount: _pendingComplaintsCount,
               onTap: () async {
                 await context.push('/admin_complaints');
                 _loadPendingComplaints();
               },
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: 12),
             _buildQuickActionButton(
               label: 'Approvals',
               icon: Icons.fact_check_outlined,
-              bgColor: const Color(0xFFF0FDF4),
-              iconColor: const Color(0xFF16A34A),
+              bgColor: _mintPositive.withValues(alpha: 0.16),
+              iconColor: _mintPositive,
               badgeCount: _pendingApprovalsCount,
               onTap: () async {
                 await context.push('/approvals');
                 _loadPendingApprovals();
               },
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: 12),
             _buildQuickActionButton(
               label: 'Unpaid Dues',
               icon: Icons.pending_actions_rounded,
-              bgColor: const Color(0xFFFFF1F2),
-              iconColor: const Color(0xFFE11D48),
+              bgColor: _roseDanger.withValues(alpha: 0.16),
+              iconColor: _roseDanger,
               badgeCount: appProvider.unpaidTenants.length,
               onTap: () => context.push('/unpaid_tenants'),
             ),
           ],
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 12),
         // Row 2: Platform Fee, Add Tenant, Notice
         Row(
           children: [
             _buildQuickActionButton(
               label: 'Platform Fee',
               icon: Icons.receipt_long_rounded,
-              bgColor: const Color(0xFFF0FDFA),
-              iconColor: const Color(0xFF0D9488),
+              bgColor: _sageLight.withValues(alpha: 0.16),
+              iconColor: _sageLight,
               onTap: () async {
                 await context.push('/platform_fee_summary');
                 _loadPlatformFeeSummary();
               },
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: 12),
             _buildQuickActionButton(
               label: 'Add Tenant',
               icon: Icons.person_add_alt_1_rounded,
-              bgColor: const Color(0xFFEEF2FF),
-              iconColor: const Color(0xFF4F46E5),
+              bgColor: _sageMid.withValues(alpha: 0.2),
+              iconColor: _sageLight,
+              isHighlighted: true,
               onTap: () => context.push('/add_tenant'),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: 12),
             _buildQuickActionButton(
               label: 'Notice',
               icon: Icons.campaign_rounded,
-              bgColor: const Color(0xFFFEF3C7),
-              iconColor: const Color(0xFFD97706),
+              bgColor: _amberWarn.withValues(alpha: 0.16),
+              iconColor: _amberWarn,
               onTap: () => context.push('/announcements'),
             ),
           ],
@@ -847,225 +926,262 @@ class _DashboardScreenState extends State<DashboardScreen> {
     int? badgeCount,
     String? subLabel,
     Color? subLabelColor,
+    bool isHighlighted = false,
     required VoidCallback onTap,
   }) {
+    final Color effectiveIconColor = isHighlighted ? Colors.white : iconColor;
+    final Color effectiveTextColor = isHighlighted ? Colors.white : _textPrimary;
+    final bool hasAlert = badgeCount != null && badgeCount > 0;
+
     return Expanded(
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: const Color(0xFFE2E8F0), width: 1),
-            boxShadow: const [
-              BoxShadow(
-                color: Color(0x040F172A),
-                blurRadius: 6,
-                offset: Offset(0, 2),
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Container(
+            width: double.infinity,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: isHighlighted
+                    ? const [Color(0xFF126B44), Color(0xFF074228)]
+                    : const [Color(0xFFFCFBF8), Color(0xFFF3EFE8)],
               ),
-            ],
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  Container(
-                    width: 36,
-                    height: 36,
-                    decoration: BoxDecoration(
-                      color: bgColor,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Icon(icon, color: iconColor, size: 19),
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(
+                color: isHighlighted
+                    ? const Color(0xFF28845A).withValues(alpha: 0.45)
+                    : Colors.white,
+                width: 1.4,
+              ),
+              boxShadow: [
+                if (!isHighlighted)
+                  BoxShadow(
+                    color: Colors.white.withValues(alpha: 0.9),
+                    blurRadius: 8,
+                    spreadRadius: 0,
+                    offset: const Offset(-3, -3),
                   ),
-                  if (badgeCount != null && badgeCount > 0)
-                    Positioned(
-                      top: -4,
-                      right: -6,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1.5),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFDC2626),
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: Colors.white, width: 1.5),
-                          boxShadow: const [
-                            BoxShadow(
-                              color: Color(0x33DC2626),
-                              blurRadius: 4,
-                              offset: Offset(0, 1),
-                            ),
-                          ],
-                        ),
-                        constraints: const BoxConstraints(minWidth: 15),
+                BoxShadow(
+                  color: const Color(0xFF142D20).withValues(alpha: isHighlighted ? 0.36 : 0.17),
+                  blurRadius: 16,
+                  spreadRadius: -2,
+                  offset: const Offset(2, 8),
+                ),
+                BoxShadow(
+                  color: const Color(0xFF142D20).withValues(alpha: isHighlighted ? 0.22 : 0.08),
+                  blurRadius: 4,
+                  spreadRadius: 0,
+                  offset: const Offset(0, 2),
+                ),
+              ],
+            ),
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                onTap: onTap,
+                borderRadius: BorderRadius.circular(18),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 8),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(icon, color: effectiveIconColor, size: 22),
+                      const SizedBox(height: 6),
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
                         child: Text(
-                          '$badgeCount',
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 8.5,
-                            fontWeight: FontWeight.bold,
+                          label,
+                          style: GoogleFonts.lato(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: effectiveTextColor,
+                            letterSpacing: -0.1,
                           ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           textAlign: TextAlign.center,
                         ),
                       ),
-                    ),
-                ],
-              ),
-              const SizedBox(height: 6),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  label,
-                  style: GoogleFonts.plusJakartaSans(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    color: const Color(0xFF334155),
+                      if (subLabel != null) ...[
+                        const SizedBox(height: 3),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                          decoration: BoxDecoration(
+                            color: (subLabelColor ?? _sageLight).withValues(alpha: 0.14),
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: Text(
+                            subLabel,
+                            style: GoogleFonts.lato(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w800,
+                              color: subLabelColor ?? _sageLight,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
                 ),
               ),
-              if (subLabel != null) ...[
-                const SizedBox(height: 3),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+            ),
+          ),
+          if (hasAlert)
+            Positioned(
+              top: -5,
+              right: -4,
+              child: IgnorePointer(
+                child: Container(
+                  width: 22,
+                  height: 22,
+                  alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: (subLabelColor ?? const Color(0xFF0D9488)).withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(6),
+                    color: const Color(0xFFEF4444),
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Colors.white, width: 1.5),
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFFEF4444).withValues(alpha: 0.4),
+                        blurRadius: 6,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
                   ),
                   child: Text(
-                    subLabel,
-                    style: GoogleFonts.plusJakartaSans(
+                    '$badgeCount',
+                    style: const TextStyle(
+                      color: Colors.white,
                       fontSize: 10,
                       fontWeight: FontWeight.w800,
-                      color: subLabelColor ?? const Color(0xFF0D9488),
                     ),
                   ),
                 ),
-              ],
-            ],
-          ),
-        ),
+              ),
+            ),
+        ],
       ),
     );
   }
 
   Widget _buildOccupancyCard(BuildContext context, AppProvider appProvider) {
-    final occupancyPct = (appProvider.occupancyRate * 100).toStringAsFixed(0);
+    final occupancyPct = (appProvider.occupancyRate.clamp(0.0, 1.0) * 100).toStringAsFixed(0);
 
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0), width: 1),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x040F172A),
-            blurRadius: 10,
-            offset: Offset(0, 4),
-          ),
-          BoxShadow(
-            color: Color(0x020F172A),
-            blurRadius: 2,
-            offset: Offset(0, 1),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(22),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(16),
+          decoration: _glassCardDecoration(radius: 22, alpha: 0.84),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: Row(
-                  children: [
-                    Container(
-                      width: 32,
-                      height: 32,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFEEF2FF),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: const Icon(Icons.bed_rounded, size: 17, color: Color(0xFF4F46E5)),
-                    ),
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: Text(
-                        'Bed Occupancy',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.lato(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: -0.2,
-                          color: const Color(0xFF0F172A),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 36,
+                          height: 36,
+                          decoration: BoxDecoration(
+                            color: _sageLight,
+                            borderRadius: BorderRadius.circular(11),
+                          ),
+                          child: const Icon(Icons.bed_rounded, size: 18, color: Colors.white),
                         ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Bed Occupancy',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: GoogleFonts.playfairDisplay(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w700,
+                                  color: _textPrimary,
+                                ),
+                              ),
+                              const SizedBox(height: 1),
+                              Text(
+                                '${appProvider.occupiedBeds} of ${appProvider.totalBeds} beds filled',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: GoogleFonts.lato(
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w600,
+                                  color: _textSecondary,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
+                    decoration: BoxDecoration(
+                      color: _sageLight.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: _sageLight.withValues(alpha: 0.25)),
+                    ),
+                    child: Text(
+                      '$occupancyPct% Occupied',
+                      style: GoogleFonts.lato(
+                        color: _sageLight,
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w800,
                       ),
                     ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFEEF2FF),
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: const Color(0xFFE0E7FF), width: 1),
-                ),
-                child: Text(
-                  '$occupancyPct% Occupied',
-                  style: GoogleFonts.lato(
-                    color: const Color(0xFF4F46E5),
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
                   ),
-                ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              Row(
+                children: [
+                  _buildOccupancyStat(
+                    title: 'Total Beds',
+                    value: '${appProvider.totalBeds}',
+                    color: _textPrimary,
+                    icon: Icons.hotel_rounded,
+                    iconColor: _textSecondary,
+                    bgColor: _sageLight.withValues(alpha: 0.05),
+                    borderColor: _sageLight.withValues(alpha: 0.12),
+                  ),
+                  const SizedBox(width: 8),
+                  _buildOccupancyStat(
+                    title: 'Occupied',
+                    value: '${appProvider.occupiedBeds}',
+                    color: _sageLight,
+                    icon: Icons.person_rounded,
+                    iconColor: _sageLight,
+                    bgColor: _sageMid.withValues(alpha: 0.12),
+                    borderColor: _sageLight.withValues(alpha: 0.24),
+                  ),
+                  const SizedBox(width: 8),
+                  _buildOccupancyStat(
+                    title: 'Available',
+                    value: '${appProvider.availableBeds}',
+                    color: _mintPositive,
+                    icon: Icons.check_circle_outline_rounded,
+                    iconColor: _mintPositive,
+                    bgColor: const Color(0xFFE7F6EC),
+                    borderColor: _mintPositive.withValues(alpha: 0.35),
+                    onTap: () => context.push('/available_beds'),
+                  ),
+                ],
               ),
             ],
           ),
-          const SizedBox(height: 14),
-          Row(
-            children: [
-              _buildOccupancyStat(
-                title: 'Total Beds',
-                value: '${appProvider.totalBeds}',
-                color: const Color(0xFF0F172A),
-                icon: Icons.hotel_rounded,
-                iconColor: const Color(0xFF64748B),
-                bgColor: const Color(0xFFF8FAFC),
-                borderColor: const Color(0xFFE2E8F0),
-              ),
-              const SizedBox(width: 8),
-              _buildOccupancyStat(
-                title: 'Occupied',
-                value: '${appProvider.occupiedBeds}',
-                color: const Color(0xFF2563EB),
-                icon: Icons.person_rounded,
-                iconColor: const Color(0xFF2563EB),
-                bgColor: const Color(0xFFEFF6FF),
-                borderColor: const Color(0xFFDBEAFE),
-              ),
-              const SizedBox(width: 8),
-              _buildOccupancyStat(
-                title: 'Available',
-                value: '${appProvider.availableBeds}',
-                color: const Color(0xFF16A34A),
-                icon: Icons.check_circle_outline_rounded,
-                iconColor: const Color(0xFF16A34A),
-                bgColor: const Color(0xFFF0FDF4),
-                borderColor: const Color(0xFFDCFCE7),
-                onTap: () => context.push('/available_beds'),
-              ),
-            ],
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -1084,11 +1200,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
       child: GestureDetector(
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
           decoration: BoxDecoration(
             color: bgColor,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: borderColor, width: onTap != null ? 1.5 : 1),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: borderColor, width: onTap != null ? 1.4 : 1),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1096,33 +1212,47 @@ class _DashboardScreenState extends State<DashboardScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Icon(icon, size: 15, color: iconColor),
+                  Container(
+                    padding: const EdgeInsets.all(4),
+                    decoration: BoxDecoration(
+                      color: iconColor.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(7),
+                    ),
+                    child: Icon(icon, size: 13, color: iconColor),
+                  ),
                   if (onTap != null)
-                    const Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          'View',
-                          style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Color(0xFF16A34A)),
-                        ),
-                        SizedBox(width: 2),
-                        Icon(
-                          Icons.arrow_forward_rounded,
-                          size: 11,
-                          color: Color(0xFF16A34A),
-                        ),
-                      ],
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: _mintPositive,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: const Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            'View',
+                            style: TextStyle(fontSize: 9.5, fontWeight: FontWeight.w800, color: Colors.white),
+                          ),
+                          SizedBox(width: 2),
+                          Icon(
+                            Icons.arrow_forward_rounded,
+                            size: 10,
+                            color: Colors.white,
+                          ),
+                        ],
+                      ),
                     ),
                 ],
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 8),
               FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(
                   value,
                   style: GoogleFonts.lato(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w800,
+                    fontSize: 21,
+                    fontWeight: FontWeight.w900,
                     letterSpacing: -0.5,
                     color: color,
                   ),
@@ -1133,8 +1263,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 title,
                 style: GoogleFonts.lato(
                   fontSize: 10.5,
-                  color: const Color(0xFF64748B),
-                  fontWeight: FontWeight.w600,
+                  color: _textSecondary,
+                  fontWeight: FontWeight.w700,
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -1154,132 +1284,132 @@ class _DashboardScreenState extends State<DashboardScreen> {
     required double pendingRent,
     required int unpaidCount,
   }) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0), width: 1),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x040F172A),
-            blurRadius: 10,
-            offset: Offset(0, 4),
-          ),
-          BoxShadow(
-            color: Color(0x020F172A),
-            blurRadius: 2,
-            offset: Offset(0, 1),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(20),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(16),
+          decoration: _glassCardDecoration(radius: 20, alpha: 0.84),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: Row(
-                  children: [
-                    Container(
-                      width: 32,
-                      height: 32,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFEEF2FF),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: const Icon(
-                        Icons.account_balance_wallet_rounded,
-                        size: 17,
-                        color: Color(0xFF4F46E5),
-                      ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 36,
+                          height: 36,
+                          decoration: BoxDecoration(
+                            color: _sageLight.withValues(alpha: 0.12),
+                            borderRadius: BorderRadius.circular(11),
+                          ),
+                          child: const Icon(
+                            Icons.account_balance_wallet_rounded,
+                            size: 18,
+                            color: _sageLight,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Flexible(
+                          child: Text(
+                            'Rent Overview',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: GoogleFonts.playfairDisplay(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w700,
+                              color: _textPrimary,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: Text(
-                        'Rent Overview',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.lato(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: -0.2,
-                          color: const Color(0xFF0F172A),
+                  ),
+                  const SizedBox(width: 8),
+                  Material(
+                    color: Colors.transparent,
+                    child: InkWell(
+                      onTap: () => context.go('/rent'),
+                      borderRadius: BorderRadius.circular(20),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                        decoration: BoxDecoration(
+                          color: _sageLight,
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              Icons.calendar_today_rounded,
+                              size: 11,
+                              color: Colors.white,
+                            ),
+                            const SizedBox(width: 5),
+                            Text(
+                              monthYear,
+                              style: GoogleFonts.lato(
+                                color: Colors.white,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            const SizedBox(width: 4),
+                            const Icon(Icons.arrow_forward_rounded, size: 13, color: Colors.white),
+                          ],
                         ),
                       ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              Container(
+                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
+                decoration: BoxDecoration(
+                  color: _sageLight.withValues(alpha: 0.05),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: _sageLight.withValues(alpha: 0.12)),
+                ),
+                child: Row(
+                  children: [
+                    _buildRentStatColumn(
+                      title: 'Expected Total',
+                      value: '₹${_formatCurrency(expectedRent)}',
+                      color: _textPrimary,
+                      icon: Icons.receipt_outlined,
+                      iconBg: _sageLight.withValues(alpha: 0.1),
+                      iconColor: _textSecondary,
+                    ),
+                    Container(width: 1, height: 38, color: _sageLight.withValues(alpha: 0.12)),
+                    _buildRentStatColumn(
+                      title: 'Collected',
+                      value: '₹${_formatCurrency(collectedRent)}',
+                      color: _mintPositive,
+                      icon: Icons.check_circle_rounded,
+                      iconBg: _mintPositive.withValues(alpha: 0.14),
+                      iconColor: _mintPositive,
+                    ),
+                    Container(width: 1, height: 38, color: _sageLight.withValues(alpha: 0.12)),
+                    _buildRentStatColumn(
+                      title: 'Pending',
+                      value: '₹${_formatCurrency(pendingRent)}',
+                      color: _roseDanger,
+                      icon: Icons.schedule_rounded,
+                      iconBg: _roseDanger.withValues(alpha: 0.14),
+                      iconColor: _roseDanger,
                     ),
                   ],
                 ),
               ),
-              const SizedBox(width: 8),
-              GestureDetector(
-                onTap: () => context.go('/rent'),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFF1F5F9),
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: const Color(0xFFE2E8F0), width: 1),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(
-                        Icons.calendar_today_rounded,
-                        size: 11,
-                        color: Color(0xFF475569),
-                      ),
-                      const SizedBox(width: 4),
-                      Text(
-                        monthYear,
-                        style: GoogleFonts.lato(
-                          color: const Color(0xFF475569),
-                          fontSize: 10.5,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      const SizedBox(width: 3),
-                      const Icon(Icons.chevron_right_rounded, size: 14, color: Color(0xFF64748B)),
-                    ],
-                  ),
-                ),
-              ),
             ],
           ),
-          const SizedBox(height: 14),
-          Row(
-            children: [
-              _buildRentStatColumn(
-                title: 'Expected Total',
-                value: '₹${_formatCurrency(expectedRent)}',
-                color: const Color(0xFF0F172A),
-                icon: Icons.receipt_outlined,
-                iconBg: const Color(0xFFF1F5F9),
-                iconColor: const Color(0xFF475569),
-              ),
-              Container(width: 1, height: 38, color: const Color(0xFFF1F5F9)),
-              _buildRentStatColumn(
-                title: 'Collected',
-                value: '₹${_formatCurrency(collectedRent)}',
-                color: const Color(0xFF16A34A),
-                icon: Icons.check_circle_rounded,
-                iconBg: const Color(0xFFF0FDF4),
-                iconColor: const Color(0xFF16A34A),
-              ),
-              Container(width: 1, height: 38, color: const Color(0xFFF1F5F9)),
-              _buildRentStatColumn(
-                title: 'Pending',
-                value: '₹${_formatCurrency(pendingRent)}',
-                color: const Color(0xFFE11D48),
-                icon: Icons.schedule_rounded,
-                iconBg: const Color(0xFFFFF1F2),
-                iconColor: const Color(0xFFE11D48),
-              ),
-            ],
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -1314,7 +1444,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     title,
                     style: GoogleFonts.lato(
                       fontSize: 10.5,
-                      color: const Color(0xFF64748B),
+                      color: _textSecondary,
                       fontWeight: FontWeight.w600,
                     ),
                     maxLines: 1,
@@ -1364,26 +1494,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
         ? currentMonthPayments
         : currentMonthPayments.take(3).toList();
 
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0), width: 1),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x040F172A),
-            blurRadius: 10,
-            offset: Offset(0, 4),
-          ),
-          BoxShadow(
-            color: Color(0x020F172A),
-            blurRadius: 2,
-            offset: Offset(0, 1),
-          ),
-        ],
-      ),
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(20),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(16),
+          decoration: _glassCardDecoration(radius: 20, alpha: 0.84),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1395,47 +1513,47 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 child: Row(
                   children: [
                     Container(
-                      width: 32,
-                      height: 32,
+                      width: 34,
+                      height: 34,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFEEF2FF),
-                        borderRadius: BorderRadius.circular(8),
+                        color: _sageMid.withValues(alpha: 0.18),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: _sageLight.withValues(alpha: 0.25)),
                       ),
                       child: const Icon(
                         Icons.receipt_long_rounded,
                         size: 17,
-                        color: Color(0xFF4F46E5),
+                        color: _sageLight,
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: 10),
                     Flexible(
                       child: Text(
                         'Payment History',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.lato(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: -0.2,
-                          color: const Color(0xFF0F172A),
+                        style: GoogleFonts.playfairDisplay(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w700,
+                          color: _textPrimary,
                         ),
                       ),
                     ),
                     if (currentMonthPayments.isNotEmpty) ...[
-                      const SizedBox(width: 6),
+                      const SizedBox(width: 8),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFF1F5F9),
+                          color: Colors.white.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: const Color(0xFFE2E8F0), width: 1),
+                          border: Border.all(color: Colors.white.withValues(alpha: 0.16), width: 1),
                         ),
                         child: Text(
                           '${currentMonthPayments.length}',
                           style: GoogleFonts.lato(
                             fontSize: 10,
                             fontWeight: FontWeight.w800,
-                            color: const Color(0xFF475569),
+                            color: _sageLight,
                           ),
                         ),
                       ),
@@ -1453,15 +1571,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       'View All',
                       style: GoogleFonts.lato(
                         fontSize: 12.5,
-                        fontWeight: FontWeight.w800,
-                        color: AppTheme.primaryColor,
+                        fontWeight: FontWeight.w700,
+                        color: _sageLight,
                       ),
                     ),
-                    const SizedBox(width: 2),
+                    const SizedBox(width: 3),
                     const Icon(
                       Icons.arrow_forward_rounded,
-                      size: 13,
-                      color: AppTheme.primaryColor,
+                      size: 14,
+                      color: _sageLight,
                     ),
                   ],
                 ),
@@ -1476,9 +1594,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
               width: double.infinity,
               padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
               decoration: BoxDecoration(
-                color: const Color(0xFFF8FAFC),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: const Color(0xFFE2E8F0)),
+                color: _sageLight.withValues(alpha: 0.04),
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: _sageLight.withValues(alpha: 0.12)),
               ),
               child: Column(
                 children: [
@@ -1493,7 +1611,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     style: GoogleFonts.lato(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
-                      color: const Color(0xFF334155),
+                      color: _textPrimary,
                     ),
                   ),
                   const SizedBox(height: 3),
@@ -1501,7 +1619,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     'Payments recorded this month will appear here.',
                     style: GoogleFonts.lato(
                       fontSize: 11,
-                      color: const Color(0xFF94A3B8),
+                      color: _textSecondary,
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -1513,9 +1631,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: displayList.length,
-              separatorBuilder: (_, __) => const Padding(
-                padding: EdgeInsets.symmetric(vertical: 8.0),
-                child: Divider(height: 1, color: Color(0xFFF1F5F9)),
+              separatorBuilder: (_, __) => Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8.0),
+                child: Divider(height: 1, color: Colors.white.withValues(alpha: 0.08)),
               ),
               itemBuilder: (context, index) {
                 final payment = displayList[index];
@@ -1536,9 +1654,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   width: double.infinity,
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEEF2FF),
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: const Color(0xFFC7D2FE), width: 0.8),
+                    color: _sageMid.withValues(alpha: 0.16),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: _sageLight.withValues(alpha: 0.3), width: 1),
                   ),
                   alignment: Alignment.center,
                   child: Row(
@@ -1551,14 +1669,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         style: GoogleFonts.lato(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
-                          color: AppTheme.primaryColor,
+                          color: _sageLight,
                         ),
                       ),
                       const SizedBox(width: 4),
                       Icon(
                         _isPaymentHistoryExpanded ? Icons.keyboard_arrow_up_rounded : Icons.keyboard_arrow_down_rounded,
                         size: 18,
-                        color: AppTheme.primaryColor,
+                        color: _sageLight,
                       ),
                     ],
                   ),
@@ -1567,6 +1685,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ],
           ],
         ],
+      ),
+    ),
       ),
     );
   }
@@ -1629,7 +1749,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   child: Container(
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      border: Border.all(color: const Color(0xFFE2E8F0), width: 1.5),
+                      border: Border.all(color: _sageLight.withValues(alpha: 0.4), width: 1.5),
                     ),
                     child: TenantAvatar(
                       name: payment.tenantName ?? tenant?.name ?? 'Tenant',
@@ -1649,7 +1769,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         style: GoogleFonts.lato(
                           fontSize: 13.5,
                           fontWeight: FontWeight.w700,
-                          color: const Color(0xFF0F172A),
+                          color: _textPrimary,
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -1660,7 +1780,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           const Icon(
                             Icons.meeting_room_outlined,
                             size: 11.5,
-                            color: Color(0xFF64748B),
+                            color: _textSecondary,
                           ),
                           const SizedBox(width: 4),
                           Expanded(
@@ -1669,7 +1789,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               style: const TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w600,
-                                color: Color(0xFF64748B),
+                                color: _textSecondary,
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -1690,7 +1810,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         fontSize: 14.5,
                         fontWeight: FontWeight.w800,
                         letterSpacing: -0.3,
-                        color: const Color(0xFF0F172A),
+                        color: _textPrimary,
                       ),
                     ),
                     const SizedBox(height: 3),
@@ -1701,13 +1821,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                           decoration: BoxDecoration(
                             color: isUPI
-                                ? const Color(0xFFEEF2FF)
-                                : (isCash ? const Color(0xFFFFFBEB) : const Color(0xFFF1F5F9)),
+                                ? _sageLight.withValues(alpha: 0.14)
+                                : (isCash ? _amberWarn.withValues(alpha: 0.14) : Colors.white.withValues(alpha: 0.1)),
                             borderRadius: BorderRadius.circular(5),
                             border: Border.all(
                               color: isUPI
-                                  ? const Color(0xFFE0E7FF)
-                                  : (isCash ? const Color(0xFFFEF3C7) : const Color(0xFFE2E8F0)),
+                                  ? _sageLight.withValues(alpha: 0.35)
+                                  : (isCash ? _amberWarn.withValues(alpha: 0.35) : Colors.white.withValues(alpha: 0.2)),
                               width: 0.8,
                             ),
                           ),
@@ -1718,8 +1838,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               fontWeight: FontWeight.w700,
                               letterSpacing: 0.3,
                               color: isUPI
-                                  ? const Color(0xFF4F46E5)
-                                  : (isCash ? const Color(0xFFD97706) : const Color(0xFF475569)),
+                                  ? _sageLight
+                                  : (isCash ? _amberWarn : _textSecondary),
                             ),
                           ),
                         ),
@@ -1727,9 +1847,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 5.5, vertical: 2),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFDCFCE7),
+                            color: _mintPositive.withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(5),
-                            border: Border.all(color: const Color(0xFFBBF7D0), width: 0.6),
+                            border: Border.all(color: _mintPositive.withValues(alpha: 0.35), width: 0.6),
                           ),
                           child: const Text(
                             'PAID',
@@ -1737,7 +1857,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               fontSize: 9,
                               fontWeight: FontWeight.w700,
                               letterSpacing: 0.3,
-                              color: Color(0xFF16A34A),
+                              color: _mintPositive,
                             ),
                           ),
                         ),
@@ -1752,24 +1872,148 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   child: const Icon(
                     Icons.chevron_right_rounded,
                     size: 20,
-                    color: Color(0xFF64748B),
+                    color: _textSecondary,
                   ),
                 ),
               ],
             ),
             if (isExpanded)
-              PaymentSplitupCard(
-                paymentAmount: payment.amount,
-                rentAmount: payment.rentAmount,
-                platformFee: payment.platformFee,
-                bills: tenant?.additionalCharges,
-                method: payment.method,
-                notes: payment.notes,
-                paymentDate: payment.date,
+              Container(
+                margin: const EdgeInsets.only(top: 8),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.94),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: PaymentSplitupCard(
+                  paymentAmount: payment.amount,
+                  rentAmount: payment.rentAmount,
+                  platformFee: payment.platformFee,
+                  bills: tenant?.additionalCharges,
+                  method: payment.method,
+                  notes: payment.notes,
+                  paymentDate: payment.date,
+                ),
               ),
           ],
         ),
       ),
     );
   }
+}
+
+/// Subtle repeating line-art doodles representing Remaki PG & Rent concepts
+/// (houses, beds, keys, coins, receipts, calendars).
+class _RemakiDoodlePainter extends CustomPainter {
+  final Color color;
+
+  const _RemakiDoodlePainter({required this.color});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.4
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+
+    const double cellW = 110;
+    const double cellH = 110;
+    final int cols = (size.width / cellW).ceil() + 1;
+    final int rows = (size.height / cellH).ceil() + 1;
+
+    for (int r = 0; r < rows; r++) {
+      for (int c = 0; c < cols; c++) {
+        final double cx = c * cellW + (r.isOdd ? cellW * 0.45 : 28);
+        final double cy = r * cellH + 34;
+        final int kind = (r * 3 + c) % 5;
+
+        canvas.save();
+        canvas.translate(cx, cy);
+        canvas.rotate(((r + c) % 3 - 1) * 0.18);
+
+        switch (kind) {
+          case 0:
+            _drawHouseDoodle(canvas, paint);
+            break;
+          case 1:
+            _drawBedDoodle(canvas, paint);
+            break;
+          case 2:
+            _drawKeyDoodle(canvas, paint);
+            break;
+          case 3:
+            _drawCoinDoodle(canvas, paint);
+            break;
+          case 4:
+            _drawReceiptDoodle(canvas, paint);
+            break;
+        }
+        canvas.restore();
+      }
+    }
+  }
+
+  void _drawHouseDoodle(Canvas canvas, Paint paint) {
+    final roof = Path()
+      ..moveTo(-14, 0)
+      ..lineTo(0, -12)
+      ..lineTo(14, 0);
+    canvas.drawPath(roof, paint);
+    canvas.drawRect(const Rect.fromLTWH(-10, 0, 20, 14), paint);
+    canvas.drawRect(const Rect.fromLTWH(-3, 6, 6, 8), paint);
+  }
+
+  void _drawBedDoodle(Canvas canvas, Paint paint) {
+    // Bed frame + headboard + pillow
+    canvas.drawLine(const Offset(-14, 8), const Offset(-14, -8), paint);
+    canvas.drawLine(const Offset(-14, 4), const Offset(14, 4), paint);
+    canvas.drawLine(const Offset(14, 8), const Offset(14, 0), paint);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(const Rect.fromLTWH(-11, -3, 7, 5), const Radius.circular(2)),
+      paint,
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(const Rect.fromLTWH(-2, -1, 14, 5), const Radius.circular(2)),
+      paint,
+    );
+  }
+
+  void _drawKeyDoodle(Canvas canvas, Paint paint) {
+    canvas.drawCircle(const Offset(-7, 0), 6, paint);
+    canvas.drawLine(const Offset(-1, 0), const Offset(14, 0), paint);
+    canvas.drawLine(const Offset(9, 0), const Offset(9, 5), paint);
+    canvas.drawLine(const Offset(13, 0), const Offset(13, 4), paint);
+  }
+
+  void _drawCoinDoodle(Canvas canvas, Paint paint) {
+    canvas.drawCircle(Offset.zero, 11, paint);
+    // Rupee symbol ₹
+    canvas.drawLine(const Offset(-4, -4), const Offset(4, -4), paint);
+    canvas.drawLine(const Offset(-4, -1), const Offset(4, -1), paint);
+    final curve = Path()
+      ..moveTo(-1, -4)
+      ..quadraticBezierTo(4, -1, -3, 2)
+      ..lineTo(3, 6);
+    canvas.drawPath(curve, paint);
+  }
+
+  void _drawReceiptDoodle(Canvas canvas, Paint paint) {
+    final path = Path()
+      ..moveTo(-9, -12)
+      ..lineTo(9, -12)
+      ..lineTo(9, 11)
+      ..lineTo(5, 8)
+      ..lineTo(0, 11)
+      ..lineTo(-5, 8)
+      ..lineTo(-9, 11)
+      ..close();
+    canvas.drawPath(path, paint);
+    canvas.drawLine(const Offset(-5, -6), const Offset(5, -6), paint);
+    canvas.drawLine(const Offset(-5, -1), const Offset(5, -1), paint);
+    canvas.drawLine(const Offset(-5, 4), const Offset(2, 4), paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _RemakiDoodlePainter oldDelegate) => oldDelegate.color != color;
 }

@@ -305,7 +305,7 @@ class _ConfigurationScreenState extends State<ConfigurationScreen> {
                                   ),
                                   Switch(
                                     value: _isPropertyOverrideActive,
-                                    activeThumbColor: const Color(0xFF4F46E5),
+                                    activeColor: const Color(0xFF4F46E5),
                                     onChanged: (val) {
                                       setState(() {
                                         _isPropertyOverrideActive = val;

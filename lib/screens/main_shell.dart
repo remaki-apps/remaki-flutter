@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../providers/app_provider.dart';
-import '../theme/app_theme.dart';
 
 class MainShell extends StatelessWidget {
   final Widget child;
@@ -50,30 +49,27 @@ class MainShell extends StatelessWidget {
                         margin: const EdgeInsets.fromLTRB(16, 0, 16, 10),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(24),
-                          border: Border.all(color: const Color(0xFFE2E8F0).withValues(alpha: 0.8), width: 1.2),
-                          boxShadow: const [
+                          border: Border.all(
+                            color: const Color(0xFF2D5A43).withValues(alpha: 0.14),
+                            width: 1.2,
+                          ),
+                          boxShadow: [
                             BoxShadow(
-                              color: Color(0x180F172A),
+                              color: const Color(0xFF142D20).withValues(alpha: 0.10),
                               blurRadius: 24,
                               spreadRadius: 0,
-                              offset: Offset(0, 8),
-                            ),
-                            BoxShadow(
-                              color: Color(0x0A4F46E5),
-                              blurRadius: 10,
-                              spreadRadius: 0,
-                              offset: Offset(0, 2),
+                              offset: const Offset(0, 8),
                             ),
                           ],
                         ),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(24),
                           child: BackdropFilter(
-                            filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+                            filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
                             child: Container(
                               height: 66,
                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-                              color: Colors.white.withValues(alpha: 0.72),
+                              color: Colors.white.withValues(alpha: 0.84),
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                                 children: [
@@ -110,8 +106,16 @@ class MainShell extends StatelessWidget {
           curve: Curves.easeOutCubic,
           padding: const EdgeInsets.symmetric(vertical: 5),
           decoration: BoxDecoration(
-            color: isSelected ? const Color(0xFFEEF2FF) : Colors.transparent,
+            color: isSelected
+                ? const Color(0xFF2D5A43).withValues(alpha: 0.13)
+                : Colors.transparent,
             borderRadius: BorderRadius.circular(16),
+            border: isSelected
+                ? Border.all(
+                    color: const Color(0xFF2D5A43).withValues(alpha: 0.25),
+                    width: 1,
+                  )
+                : null,
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -119,7 +123,7 @@ class MainShell extends StatelessWidget {
             children: [
               Icon(
                 isSelected ? activeIcon : inactiveIcon,
-                color: isSelected ? AppTheme.primaryColor : const Color(0xFF64748B),
+                color: isSelected ? const Color(0xFF1E4431) : const Color(0xFF647D6E),
                 size: 20,
               ),
               const SizedBox(height: 2),
@@ -129,8 +133,8 @@ class MainShell extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: GoogleFonts.lato(
                   fontSize: 10.5,
-                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
-                  color: isSelected ? AppTheme.primaryColor : const Color(0xFF64748B),
+                  fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
+                  color: isSelected ? const Color(0xFF1E4431) : const Color(0xFF647D6E),
                   letterSpacing: -0.2,
                 ),
               ),
