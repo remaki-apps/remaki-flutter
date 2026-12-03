@@ -140,7 +140,7 @@ class RoomDetailsScreen extends StatelessWidget {
                             shape: BoxShape.circle,
                             border: Border.all(color: const Color(0xFFF1F5F9)),
                           ),
-                          child: const Icon(Icons.arrow_back, color: Color(0xFF0F172A), size: 20),
+                          child: const Icon(Icons.arrow_back, color: Color(0xFF12261C), size: 20),
                         ),
                       ),
                     ],
@@ -198,7 +198,7 @@ class RoomDetailsScreen extends StatelessWidget {
                             BoxShadow(color: Color(0x0A000000), blurRadius: 8, offset: Offset(0, 2)),
                           ],
                         ),
-                        child: const Icon(Icons.arrow_back, color: Color(0xFF0F172A), size: 20),
+                        child: const Icon(Icons.arrow_back, color: Color(0xFF12261C), size: 20),
                       ),
                     ),
                   const SizedBox(width: 12),
@@ -211,7 +211,7 @@ class RoomDetailsScreen extends StatelessWidget {
                           style: const TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.w800,
-                            color: Color(0xFF0F172A),
+                            color: Color(0xFF12261C),
                             letterSpacing: -0.5,
                           ),
                           maxLines: 1,
@@ -261,7 +261,7 @@ class RoomDetailsScreen extends StatelessWidget {
                           children: const [
                             Icon(Icons.edit_outlined, size: 18, color: Color(0xFF334155)),
                             SizedBox(width: 10),
-                            Text('Edit Room', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Color(0xFF0F172A))),
+                            Text('Edit Room', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Color(0xFF12261C))),
                           ],
                         ),
                       ),
@@ -326,9 +326,9 @@ class RoomDetailsScreen extends StatelessWidget {
                             child: _buildSummaryBox(
                               title: 'Total Rent',
                               value: '₹${totalMonthlyRent.toStringAsFixed(0)}',
-                              bgColor: const Color(0xFFF8FAFC),
+                              bgColor: const Color(0xFFEEF5EF),
                               borderColor: const Color(0xFFE2E8F0),
-                              textColor: const Color(0xFF0F172A),
+                              textColor: const Color(0xFF12261C),
                             ),
                           ),
                         ],
@@ -345,7 +345,7 @@ class RoomDetailsScreen extends StatelessWidget {
                           style: const TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF0F172A),
+                            color: Color(0xFF12261C),
                           ),
                         ),
                         GestureDetector(
@@ -353,7 +353,7 @@ class RoomDetailsScreen extends StatelessWidget {
                           child: Container(
                             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFEEF2FF),
+                              color: const Color(0xFFE0ECE2),
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: const Row(
@@ -590,7 +590,7 @@ class RoomDetailsScreen extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF0F172A),
+                    color: Color(0xFF12261C),
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -747,7 +747,7 @@ class RoomDetailsScreen extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF0F172A),
+                      color: Color(0xFF12261C),
                       letterSpacing: -0.3,
                     ),
                   ),
@@ -785,7 +785,7 @@ class RoomDetailsScreen extends StatelessWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF8FAFC),
+                  color: const Color(0xFFEEF5EF),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(color: const Color(0xFFE2E8F0)),
                 ),
@@ -811,7 +811,7 @@ class RoomDetailsScreen extends StatelessWidget {
                             style: const TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF0F172A),
+                              color: Color(0xFF12261C),
                             ),
                           ),
                           const SizedBox(height: 2),
@@ -924,9 +924,9 @@ class RoomDetailsScreen extends StatelessWidget {
                         width: 42,
                         height: 42,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFEEF2FF),
+                          color: const Color(0xFFE0ECE2),
                           shape: BoxShape.circle,
-                          border: Border.all(color: const Color(0xFFC7D2FE)),
+                          border: Border.all(color: const Color(0xFFB3D0B8)),
                         ),
                         child: const Icon(Icons.king_bed_outlined, color: AppTheme.primaryColor, size: 22),
                       ),
@@ -940,7 +940,7 @@ class RoomDetailsScreen extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFF0F172A),
+                                color: Color(0xFF12261C),
                               ),
                             ),
                             SizedBox(height: 2),
@@ -994,7 +994,7 @@ class RoomDetailsScreen extends StatelessWidget {
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                           decoration: BoxDecoration(
-                            color: isSelected ? AppTheme.primaryColor : const Color(0xFFF8FAFC),
+                            color: isSelected ? AppTheme.primaryColor : const Color(0xFFEEF5EF),
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(
                               color: isSelected ? AppTheme.primaryColor : const Color(0xFFE2E8F0),
@@ -1169,7 +1169,7 @@ class RoomDetailsScreen extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF0F172A),
+                                color: Color(0xFF12261C),
                               ),
                             ),
                             SizedBox(height: 2),
@@ -1203,7 +1203,7 @@ class RoomDetailsScreen extends StatelessWidget {
                     hintText: 'Select Floor',
                     icon: Icons.domain_outlined,
                     iconColor: AppTheme.primaryColor,
-                    iconBgColor: const Color(0xFFEEF2FF),
+                    iconBgColor: const Color(0xFFE0ECE2),
                     items: floorOptions.map((f) => DropdownOption(value: f, label: f)).toList(),
                     onChanged: (val) {
                       if (val != null) {
@@ -1226,13 +1226,13 @@ class RoomDetailsScreen extends StatelessWidget {
                   const SizedBox(height: 6),
                   TextField(
                     controller: numberController,
-                    style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Color(0xFF0F172A)),
+                    style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Color(0xFF12261C)),
                     decoration: InputDecoration(
                       hintText: 'e.g. 101 or Room A',
                       hintStyle: const TextStyle(color: Color(0xFF94A3B8), fontSize: 13),
                       prefixIcon: const Icon(Icons.door_sliding_outlined, color: Color(0xFF64748B), size: 18),
                       filled: true,
-                      fillColor: const Color(0xFFF8FAFC),
+                      fillColor: const Color(0xFFEEF5EF),
                       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -1270,7 +1270,7 @@ class RoomDetailsScreen extends StatelessWidget {
                             duration: const Duration(milliseconds: 200),
                             padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 10),
                             decoration: BoxDecoration(
-                              color: !isAc ? const Color(0xFFEEF2FF) : const Color(0xFFF8FAFC),
+                              color: !isAc ? const Color(0xFFE0ECE2) : const Color(0xFFEEF5EF),
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(
                                 color: !isAc ? AppTheme.primaryColor : const Color(0xFFE2E8F0),
@@ -1311,7 +1311,7 @@ class RoomDetailsScreen extends StatelessWidget {
                             duration: const Duration(milliseconds: 200),
                             padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 10),
                             decoration: BoxDecoration(
-                              color: isAc ? const Color(0xFFEFF6FF) : const Color(0xFFF8FAFC),
+                              color: isAc ? const Color(0xFFEFF6FF) : const Color(0xFFEEF5EF),
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(
                                 color: isAc ? const Color(0xFF2563EB) : const Color(0xFFE2E8F0),
@@ -1506,7 +1506,7 @@ class RoomDetailsScreen extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF0F172A),
+                            color: Color(0xFF12261C),
                           ),
                         ),
                         const SizedBox(height: 2),
@@ -1547,13 +1547,13 @@ class RoomDetailsScreen extends StatelessWidget {
               TextField(
                 controller: controller,
                 autofocus: true,
-                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Color(0xFF0F172A)),
+                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Color(0xFF12261C)),
                 decoration: InputDecoration(
                   hintText: 'e.g. Bed 1, Bed A',
                   hintStyle: const TextStyle(color: Color(0xFF94A3B8), fontSize: 13),
                   prefixIcon: const Icon(Icons.single_bed_outlined, color: Color(0xFF64748B), size: 18),
                   filled: true,
-                  fillColor: const Color(0xFFF8FAFC),
+                  fillColor: const Color(0xFFEEF5EF),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),

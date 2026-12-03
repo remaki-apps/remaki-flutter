@@ -199,7 +199,7 @@ class _PendingApprovalsScreenState extends State<PendingApprovalsScreen> {
                   margin: const EdgeInsets.only(bottom: 8),
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                   decoration: BoxDecoration(
-                    color: isSel ? const Color(0xFFECFDF5) : const Color(0xFFF8FAFC),
+                    color: isSel ? const Color(0xFFECFDF5) : const Color(0xFFEEF5EF),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
                       color: isSel ? const Color(0xFF10B981) : const Color(0xFFE2E8F0),
@@ -220,7 +220,7 @@ class _PendingApprovalsScreenState extends State<PendingApprovalsScreen> {
                           style: GoogleFonts.lato(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
-                            color: const Color(0xFF0F172A),
+                            color: const Color(0xFF12261C),
                           ),
                         ),
                       ),
@@ -260,7 +260,7 @@ class _PendingApprovalsScreenState extends State<PendingApprovalsScreen> {
                         Expanded(
                           child: Text(
                             'Approve $tenantName',
-                            style: GoogleFonts.lato(fontSize: 17, fontWeight: FontWeight.w800, color: const Color(0xFF0F172A)),
+                            style: GoogleFonts.lato(fontSize: 17, fontWeight: FontWeight.w800, color: const Color(0xFF12261C)),
                           ),
                         ),
                         GestureDetector(
@@ -291,7 +291,7 @@ class _PendingApprovalsScreenState extends State<PendingApprovalsScreen> {
                         labelText: 'Amount to Mark Paid (₹)',
                         prefixText: '₹ ',
                         filled: selectedMode != 'PARTIAL',
-                        fillColor: const Color(0xFFF8FAFC),
+                        fillColor: const Color(0xFFEEF5EF),
                         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                       ),
@@ -419,7 +419,7 @@ class _PendingApprovalsScreenState extends State<PendingApprovalsScreen> {
                             style: GoogleFonts.lato(
                               fontSize: 18,
                               fontWeight: FontWeight.w700,
-                              color: const Color(0xFF0F172A),
+                              color: const Color(0xFF12261C),
                             ),
                           ),
                         ],
@@ -470,7 +470,7 @@ class _PendingApprovalsScreenState extends State<PendingApprovalsScreen> {
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                           decoration: BoxDecoration(
-                            color: isSelected ? AppTheme.danger : const Color(0xFFF8FAFC),
+                            color: isSelected ? AppTheme.danger : const Color(0xFFEEF5EF),
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(
                               color: isSelected ? AppTheme.danger : const Color(0xFFE2E8F0),
@@ -847,7 +847,7 @@ class _PendingApprovalsScreenState extends State<PendingApprovalsScreen> {
                         style: GoogleFonts.lato(
                           fontSize: 15,
                           fontWeight: FontWeight.bold,
-                          color: const Color(0xFF0F172A),
+                          color: const Color(0xFF12261C),
                         ),
                       ),
                       if (roomNumber != null && roomNumber.isNotEmpty)
@@ -906,7 +906,7 @@ class _PendingApprovalsScreenState extends State<PendingApprovalsScreen> {
                     style: GoogleFonts.lato(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
-                      color: const Color(0xFF0F172A),
+                      color: const Color(0xFF12261C),
                     ),
                   ),
                 ],
@@ -994,7 +994,7 @@ class _PendingApprovalsScreenState extends State<PendingApprovalsScreen> {
                     label: const Text('View Payment Proof', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: AppTheme.primaryColor,
-                      side: const BorderSide(color: Color(0xFFC7D2FE)),
+                      side: const BorderSide(color: Color(0xFFB3D0B8)),
                       padding: const EdgeInsets.symmetric(vertical: 8),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                     ),
@@ -1065,7 +1065,7 @@ class _PendingApprovalsScreenState extends State<PendingApprovalsScreen> {
                           width: 80,
                           height: 80,
                           decoration: const BoxDecoration(
-                            color: Color(0xFFEEF2FF),
+                            color: Color(0xFFE0ECE2),
                             shape: BoxShape.circle,
                           ),
                           child: const Icon(Icons.history_rounded, size: 40, color: AppTheme.primaryColor),
@@ -1076,7 +1076,7 @@ class _PendingApprovalsScreenState extends State<PendingApprovalsScreen> {
                           style: GoogleFonts.lato(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
-                            color: const Color(0xFF0F172A),
+                            color: const Color(0xFF12261C),
                           ),
                         ),
                         const SizedBox(height: 6),
@@ -1145,7 +1145,7 @@ class _PendingApprovalsScreenState extends State<PendingApprovalsScreen> {
               style: GoogleFonts.lato(
                 fontWeight: FontWeight.w700,
                 fontSize: 20,
-                color: const Color(0xFF0F172A),
+                color: const Color(0xFF12261C),
               ),
             ),
             Text(
@@ -1311,7 +1311,7 @@ class _PendingApprovalsScreenState extends State<PendingApprovalsScreen> {
                             style: GoogleFonts.lato(
                               fontSize: 20,
                               fontWeight: FontWeight.w700,
-                              color: const Color(0xFF0F172A),
+                              color: const Color(0xFF12261C),
                               letterSpacing: -0.3,
                             ),
                           ),
@@ -1392,7 +1392,7 @@ class _PendingApprovalsScreenState extends State<PendingApprovalsScreen> {
                                             style: GoogleFonts.lato(
                                               fontSize: 16,
                                               fontWeight: FontWeight.w700,
-                                              color: const Color(0xFF0F172A),
+                                              color: const Color(0xFF12261C),
                                             ),
                                           ),
                                           const SizedBox(height: 2),
@@ -1401,7 +1401,7 @@ class _PendingApprovalsScreenState extends State<PendingApprovalsScreen> {
                                               Container(
                                                 padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                                                 decoration: BoxDecoration(
-                                                  color: const Color(0xFFEEF2FF),
+                                                  color: const Color(0xFFE0ECE2),
                                                   borderRadius: BorderRadius.circular(6),
                                                 ),
                                                 child: Text(
@@ -1453,7 +1453,7 @@ class _PendingApprovalsScreenState extends State<PendingApprovalsScreen> {
                                   Container(
                                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFFF8FAFC),
+                                      color: const Color(0xFFEEF5EF),
                                       borderRadius: BorderRadius.circular(8),
                                       border: Border.all(color: const Color(0xFFE2E8F0)),
                                     ),
@@ -1479,7 +1479,7 @@ class _PendingApprovalsScreenState extends State<PendingApprovalsScreen> {
                                             style: GoogleFonts.lato(
                                               fontSize: 11.5,
                                               fontWeight: FontWeight.w700,
-                                              color: const Color(0xFF0F172A),
+                                              color: const Color(0xFF12261C),
                                             ),
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
@@ -1496,7 +1496,7 @@ class _PendingApprovalsScreenState extends State<PendingApprovalsScreen> {
                                     width: double.infinity,
                                     padding: const EdgeInsets.all(10),
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFFF8FAFC),
+                                      color: const Color(0xFFEEF5EF),
                                       borderRadius: BorderRadius.circular(12),
                                       border: Border.all(color: const Color(0xFFE2E8F0)),
                                     ),

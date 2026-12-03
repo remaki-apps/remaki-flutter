@@ -101,7 +101,7 @@ class _RecordPaymentScreenState extends State<RecordPaymentScreen> {
             backgroundColor: Colors.transparent,
             elevation: 0,
             leading: IconButton(
-              icon: const Icon(Icons.arrow_back, color: Color(0xFF0F172A)),
+              icon: const Icon(Icons.arrow_back, color: Color(0xFF12261C)),
               onPressed: () => context.canPop() ? context.pop() : context.go('/rent'),
             ),
             title: const Text('Record Payment'),
@@ -117,7 +117,7 @@ class _RecordPaymentScreenState extends State<RecordPaymentScreen> {
           backgroundColor: Colors.transparent,
           elevation: 0,
           leading: IconButton(
-            icon: const Icon(Icons.arrow_back, color: Color(0xFF0F172A)),
+            icon: const Icon(Icons.arrow_back, color: Color(0xFF12261C)),
             onPressed: () => context.canPop() ? context.pop() : context.go('/rent'),
           ),
           title: const Text('Record Payment'),
@@ -184,7 +184,7 @@ class _RecordPaymentScreenState extends State<RecordPaymentScreen> {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Color(0xFF0F172A)),
+          icon: const Icon(Icons.arrow_back, color: Color(0xFF12261C)),
           onPressed: () => context.pop(),
         ),
         title: Text(
@@ -192,7 +192,7 @@ class _RecordPaymentScreenState extends State<RecordPaymentScreen> {
           style: GoogleFonts.lato(
             fontWeight: FontWeight.w700,
             fontSize: 18,
-            color: const Color(0xFF0F172A),
+            color: const Color(0xFF12261C),
           ),
         ),
         centerTitle: true,
@@ -248,7 +248,7 @@ class _RecordPaymentScreenState extends State<RecordPaymentScreen> {
                                       style: const TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.w700,
-                                        color: Color(0xFF0F172A),
+                                        color: Color(0xFF12261C),
                                       ),
                                     ),
                                     const SizedBox(height: 3),
@@ -321,7 +321,7 @@ class _RecordPaymentScreenState extends State<RecordPaymentScreen> {
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFF8FAFC),
+                                  color: const Color(0xFFEEF5EF),
                                   borderRadius: BorderRadius.circular(14),
                                   border: Border.all(color: const Color(0xFFE2E8F0)),
                                 ),
@@ -345,7 +345,7 @@ class _RecordPaymentScreenState extends State<RecordPaymentScreen> {
                                         style: GoogleFonts.lato(
                                           fontSize: 26,
                                           fontWeight: FontWeight.w800,
-                                          color: _paymentType == 'PARTIAL' ? const Color(0xFF0F172A) : const Color(0xFF475569),
+                                          color: _paymentType == 'PARTIAL' ? const Color(0xFF12261C) : const Color(0xFF475569),
                                           letterSpacing: -0.5,
                                         ),
                                         decoration: InputDecoration(
@@ -495,7 +495,7 @@ class _RecordPaymentScreenState extends State<RecordPaymentScreen> {
                                       const Spacer(),
                                       Text(
                                         DateFormat('dd MMM yyyy').format(_paymentDate),
-                                        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
+                                        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF12261C)),
                                       ),
                                       const SizedBox(width: 4),
                                       const Icon(Icons.chevron_right_rounded, size: 18, color: Color(0xFF94A3B8)),
@@ -512,7 +512,7 @@ class _RecordPaymentScreenState extends State<RecordPaymentScreen> {
                                   Expanded(
                                     child: TextField(
                                       controller: _notesController,
-                                      style: const TextStyle(fontSize: 13, color: Color(0xFF0F172A)),
+                                      style: const TextStyle(fontSize: 13, color: Color(0xFF12261C)),
                                       decoration: const InputDecoration(
                                         hintText: 'Notes or reference (Optional)',
                                         hintStyle: TextStyle(color: Color(0xFF94A3B8), fontSize: 13),
@@ -587,7 +587,7 @@ class _RecordPaymentScreenState extends State<RecordPaymentScreen> {
                                     style: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w600,
-                                      color: Color(0xFF0F172A),
+                                      color: Color(0xFF12261C),
                                     ),
                                   ),
                                   Text(
@@ -700,7 +700,7 @@ class _RecordPaymentScreenState extends State<RecordPaymentScreen> {
           style: TextStyle(
             fontSize: 12,
             fontWeight: isHighlight ? FontWeight.bold : FontWeight.w600,
-            color: isHighlight ? AppTheme.primaryColor : const Color(0xFF0F172A),
+            color: isHighlight ? AppTheme.primaryColor : const Color(0xFF12261C),
           ),
         ),
       ],
@@ -744,7 +744,7 @@ class _RecordPaymentScreenState extends State<RecordPaymentScreen> {
         duration: const Duration(milliseconds: 150),
         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
         decoration: BoxDecoration(
-          color: isSelected ? AppTheme.primaryColor.withValues(alpha: 0.08) : const Color(0xFFF8FAFC),
+          color: isSelected ? AppTheme.primaryColor.withValues(alpha: 0.08) : const Color(0xFFEEF5EF),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: isSelected ? AppTheme.primaryColor : const Color(0xFFE2E8F0),

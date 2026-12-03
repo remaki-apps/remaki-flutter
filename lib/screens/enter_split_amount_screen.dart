@@ -81,7 +81,7 @@ class _EnterSplitAmountScreenState extends State<EnterSplitAmountScreen> {
                   shape: BoxShape.circle,
                   border: Border.all(color: const Color(0xFFE2E8F0)),
                 ),
-                child: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A), size: 20),
+                child: const Icon(Icons.arrow_back_rounded, color: Color(0xFF12261C), size: 20),
               ),
             ),
           ),
@@ -180,7 +180,7 @@ class _EnterSplitAmountScreenState extends State<EnterSplitAmountScreen> {
                                 style: const TextStyle(
                                   fontSize: 48,
                                   fontWeight: FontWeight.w800,
-                                  color: Color(0xFF0F172A),
+                                  color: Color(0xFF12261C),
                                   height: 1.15,
                                   letterSpacing: -1.0,
                                 ),

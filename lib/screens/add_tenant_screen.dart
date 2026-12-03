@@ -195,7 +195,7 @@ class _AddTenantScreenState extends State<AddTenantScreen> {
                           BoxShadow(color: Color(0x0A000000), blurRadius: 8, offset: Offset(0, 2)),
                         ],
                       ),
-                      child: const Icon(Icons.arrow_back, color: Color(0xFF0F172A), size: 20),
+                      child: const Icon(Icons.arrow_back, color: Color(0xFF12261C), size: 20),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -208,7 +208,7 @@ class _AddTenantScreenState extends State<AddTenantScreen> {
                           style: TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.w800,
-                            color: Color(0xFF0F172A),
+                            color: Color(0xFF12261C),
                             letterSpacing: -0.5,
                           ),
                           maxLines: 1,
@@ -393,9 +393,9 @@ class _AddTenantScreenState extends State<AddTenantScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 8),
         decoration: BoxDecoration(
-          color: isCurrent ? const Color(0xFFEEF2FF) : Colors.transparent,
+          color: isCurrent ? const Color(0xFFE0ECE2) : Colors.transparent,
           borderRadius: BorderRadius.circular(12),
-          border: isCurrent ? Border.all(color: const Color(0xFFC7D2FE)) : null,
+          border: isCurrent ? Border.all(color: const Color(0xFFB3D0B8)) : null,
         ),
         child: Column(
           children: [
@@ -472,9 +472,9 @@ class _AddTenantScreenState extends State<AddTenantScreen> {
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: const Color(0xFFEEF2FF),
+        color: const Color(0xFFE0ECE2),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFC7D2FE)),
+        border: Border.all(color: const Color(0xFFB3D0B8)),
       ),
       child: Row(
         children: [
@@ -537,7 +537,7 @@ class _AddTenantScreenState extends State<AddTenantScreen> {
                   return Container(
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF8FAFC),
+                      color: const Color(0xFFEEF5EF),
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(color: const Color(0xFFE2E8F0)),
                     ),
@@ -556,7 +556,7 @@ class _AddTenantScreenState extends State<AddTenantScreen> {
                               const SizedBox(height: 2),
                               Text(
                                 fixedGender,
-                                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xFF0F172A)),
+                                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xFF12261C)),
                               ),
                             ],
                           ),
@@ -564,17 +564,17 @@ class _AddTenantScreenState extends State<AddTenantScreen> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEEF2FF),
+                            color: const Color(0xFFE0ECE2),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: const Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Icon(Icons.lock_outline_rounded, size: 13, color: Color(0xFF4F46E5)),
+                              Icon(Icons.lock_outline_rounded, size: 13, color: Color(0xFF2D5A43)),
                               SizedBox(width: 4),
                               Text(
                                 'PG Policy',
-                                style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFF4F46E5)),
+                                style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFF2D5A43)),
                               ),
                             ],
                           ),
@@ -705,7 +705,7 @@ class _AddTenantScreenState extends State<AddTenantScreen> {
                 width: double.infinity,
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF8FAFC),
+                  color: const Color(0xFFEEF5EF),
                   borderRadius: BorderRadius.circular(14),
                   border: Border.all(color: const Color(0xFFE2E8F0)),
                 ),
@@ -757,7 +757,7 @@ class _AddTenantScreenState extends State<AddTenantScreen> {
                             duration: const Duration(milliseconds: 200),
                             padding: const EdgeInsets.symmetric(vertical: 10),
                             decoration: BoxDecoration(
-                              color: _foodIncluded ? const Color(0xFFEEF2FF) : const Color(0xFFF8FAFC),
+                              color: _foodIncluded ? const Color(0xFFE0ECE2) : const Color(0xFFEEF5EF),
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(
                                 color: _foodIncluded ? AppTheme.primaryColor : const Color(0xFFE2E8F0),
@@ -790,7 +790,7 @@ class _AddTenantScreenState extends State<AddTenantScreen> {
                             duration: const Duration(milliseconds: 200),
                             padding: const EdgeInsets.symmetric(vertical: 10),
                             decoration: BoxDecoration(
-                              color: !_foodIncluded ? const Color(0xFFEEF2FF) : const Color(0xFFF8FAFC),
+                              color: !_foodIncluded ? const Color(0xFFE0ECE2) : const Color(0xFFEEF5EF),
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(
                                 color: !_foodIncluded ? AppTheme.primaryColor : const Color(0xFFE2E8F0),

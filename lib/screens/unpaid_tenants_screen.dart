@@ -96,13 +96,13 @@ class _UnpaidTenantsScreenState extends State<UnpaidTenantsScreen> {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Color(0xFF0F172A)),
+          icon: const Icon(Icons.arrow_back, color: Color(0xFF12261C)),
           onPressed: () => context.canPop() ? context.pop() : context.go('/'),
         ),
         title: Text(
           screenTitle,
           style: const TextStyle(
-            color: Color(0xFF0F172A),
+            color: Color(0xFF12261C),
             fontWeight: FontWeight.bold,
             fontSize: 18,
           ),
@@ -162,7 +162,7 @@ class _UnpaidTenantsScreenState extends State<UnpaidTenantsScreen> {
                                 style: GoogleFonts.lato(
                                   fontSize: 18,
                                   fontWeight: FontWeight.w700,
-                                  color: const Color(0xFF0F172A),
+                                  color: const Color(0xFF12261C),
                                   letterSpacing: -0.3,
                                 ),
                               ),
@@ -251,7 +251,7 @@ class _UnpaidTenantsScreenState extends State<UnpaidTenantsScreen> {
                                       style: const TextStyle(
                                         fontWeight: FontWeight.bold,
                                         fontSize: 15,
-                                        color: Color(0xFF0F172A),
+                                        color: Color(0xFF12261C),
                                       ),
                                       overflow: TextOverflow.ellipsis,
                                     ),
@@ -347,7 +347,7 @@ class _UnpaidTenantsScreenState extends State<UnpaidTenantsScreen> {
                                           decoration: BoxDecoration(
                                             color: tenant.isUpcoming
                                                 ? const Color(0xFFEFF6FF)
-                                                : const Color(0xFFF8FAFC),
+                                                : const Color(0xFFEEF5EF),
                                             borderRadius: BorderRadius.circular(4),
                                             border: Border.all(
                                               color: tenant.isUpcoming
@@ -492,7 +492,7 @@ class _UnpaidTenantsScreenState extends State<UnpaidTenantsScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
         decoration: BoxDecoration(
-          color: selected ? activeColor.withValues(alpha: 0.12) : const Color(0xFFF8FAFC),
+          color: selected ? activeColor.withValues(alpha: 0.12) : const Color(0xFFEEF5EF),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: selected ? activeColor : const Color(0xFFE2E8F0)),
         ),

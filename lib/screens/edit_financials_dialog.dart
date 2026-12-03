@@ -168,7 +168,7 @@ class _EditFinancialsDialogState extends State<EditFinancialsDialog> {
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF0F172A),
+                          color: Color(0xFF12261C),
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -193,7 +193,7 @@ class _EditFinancialsDialogState extends State<EditFinancialsDialog> {
                       child: Container(
                         padding: const EdgeInsets.symmetric(vertical: 10),
                         decoration: BoxDecoration(
-                          color: _foodIncluded ? const Color(0xFFEEF2FF) : const Color(0xFFF8FAFC),
+                          color: _foodIncluded ? const Color(0xFFE0ECE2) : const Color(0xFFEEF5EF),
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(
                             color: _foodIncluded ? AppTheme.primaryColor : const Color(0xFFE2E8F0),
@@ -225,7 +225,7 @@ class _EditFinancialsDialogState extends State<EditFinancialsDialog> {
                       child: Container(
                         padding: const EdgeInsets.symmetric(vertical: 10),
                         decoration: BoxDecoration(
-                          color: !_foodIncluded ? const Color(0xFFEEF2FF) : const Color(0xFFF8FAFC),
+                          color: !_foodIncluded ? const Color(0xFFE0ECE2) : const Color(0xFFEEF5EF),
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(
                             color: !_foodIncluded ? AppTheme.primaryColor : const Color(0xFFE2E8F0),
@@ -316,7 +316,7 @@ class _EditFinancialsDialogState extends State<EditFinancialsDialog> {
               if (_billControllers.isNotEmpty) ...[
                 const Divider(),
                 const SizedBox(height: 8),
-                const Text('Pending Bills', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+                const Text('Pending Bills', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF12261C))),
                 const SizedBox(height: 12),
                 ...widget.tenant.additionalCharges.where((c) => c.billType != 'RENT').map((bill) {
                   final label = (bill.description == null || bill.description.trim().isEmpty) ? 'Utility Charge' : bill.description;
@@ -367,7 +367,7 @@ class _EditFinancialsDialogState extends State<EditFinancialsDialog> {
       prefixIcon: prefixIcon,
       suffixIcon: suffixIcon,
       filled: true,
-      fillColor: const Color(0xFFF8FAFC),
+      fillColor: const Color(0xFFEEF5EF),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
         borderSide: const BorderSide(color: Color(0xFFE2E8F0)),

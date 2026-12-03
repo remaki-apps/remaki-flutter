@@ -51,7 +51,7 @@ class _AddRoomBillScreenState extends State<AddRoomBillScreen> {
     {'label': 'Cleaning', 'icon': Icons.cleaning_services_rounded, 'color': Color(0xFF10B981)},
     {'label': 'Wi-Fi', 'icon': Icons.wifi_rounded, 'color': Color(0xFF8B5CF6)},
     {'label': 'Mess / Food', 'icon': Icons.restaurant_rounded, 'color': Color(0xFFEC4899)},
-    {'label': 'Maintenance', 'icon': Icons.build_rounded, 'color': Color(0xFF6366F1)},
+    {'label': 'Maintenance', 'icon': Icons.build_rounded, 'color': Color(0xFF4A7C59)},
   ];
 
   List<String> get _targetRoomIds =>
@@ -398,7 +398,7 @@ class _AddRoomBillScreenState extends State<AddRoomBillScreen> {
                   shape: BoxShape.circle,
                   border: Border.all(color: const Color(0xFFE2E8F0)),
                 ),
-                child: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A), size: 20),
+                child: const Icon(Icons.arrow_back_rounded, color: Color(0xFF12261C), size: 20),
               ),
             ),
           ),
@@ -408,7 +408,7 @@ class _AddRoomBillScreenState extends State<AddRoomBillScreen> {
               Text(
                 widget.isPropertyWide ? 'Split Tenant Bill' : 'Split Room Bill',
                 style: const TextStyle(
-                  color: Color(0xFF0F172A),
+                  color: Color(0xFF12261C),
                   fontSize: 18,
                   fontWeight: FontWeight.w800,
                   letterSpacing: -0.3,
@@ -468,7 +468,7 @@ class _AddRoomBillScreenState extends State<AddRoomBillScreen> {
                         gradient: LinearGradient(
                           colors: [
                             AppTheme.primaryColor.withValues(alpha: 0.06),
-                            const Color(0xFFEEF2FF),
+                            const Color(0xFFE0ECE2),
                           ],
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
@@ -593,7 +593,7 @@ class _AddRoomBillScreenState extends State<AddRoomBillScreen> {
                                     style: const TextStyle(
                                       fontSize: 32,
                                       fontWeight: FontWeight.w800,
-                                      color: Color(0xFF0F172A),
+                                      color: Color(0xFF12261C),
                                       height: 1.2,
                                     ),
                                     decoration: const InputDecoration(
@@ -696,7 +696,7 @@ class _AddRoomBillScreenState extends State<AddRoomBillScreen> {
                       controller: _descController,
                       style: const TextStyle(
                         fontSize: 14.5,
-                        color: Color(0xFF0F172A),
+                        color: Color(0xFF12261C),
                         fontWeight: FontWeight.w500,
                       ),
                       decoration: InputDecoration(
@@ -768,7 +768,7 @@ class _AddRoomBillScreenState extends State<AddRoomBillScreen> {
                                       style: TextStyle(
                                         fontSize: 12.5,
                                         fontWeight: _splitMode == SplitMode.even ? FontWeight.bold : FontWeight.w600,
-                                        color: _splitMode == SplitMode.even ? const Color(0xFF0F172A) : const Color(0xFF64748B),
+                                        color: _splitMode == SplitMode.even ? const Color(0xFF12261C) : const Color(0xFF64748B),
                                       ),
                                     ),
                                   ],
@@ -802,7 +802,7 @@ class _AddRoomBillScreenState extends State<AddRoomBillScreen> {
                                       style: TextStyle(
                                         fontSize: 12.5,
                                         fontWeight: _splitMode == SplitMode.byAmount ? FontWeight.bold : FontWeight.w600,
-                                        color: _splitMode == SplitMode.byAmount ? const Color(0xFF0F172A) : const Color(0xFF64748B),
+                                        color: _splitMode == SplitMode.byAmount ? const Color(0xFF12261C) : const Color(0xFF64748B),
                                       ),
                                     ),
                                   ],
@@ -958,7 +958,7 @@ class _AddRoomBillScreenState extends State<AddRoomBillScreen> {
                       TextField(
                         controller: _tenantSearchController,
                         onChanged: (val) => setState(() => _tenantSearchQuery = val),
-                        style: const TextStyle(fontSize: 13, color: Color(0xFF0F172A)),
+                        style: const TextStyle(fontSize: 13, color: Color(0xFF12261C)),
                         decoration: InputDecoration(
                           hintText: 'Search tenant name or room...',
                           hintStyle: const TextStyle(fontSize: 12.5, color: Color(0xFF94A3B8)),
@@ -1012,7 +1012,7 @@ class _AddRoomBillScreenState extends State<AddRoomBillScreen> {
                               style: const TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF0F172A),
+                                color: Color(0xFF12261C),
                               ),
                             ),
                             const SizedBox(height: 2),
@@ -1044,7 +1044,7 @@ class _AddRoomBillScreenState extends State<AddRoomBillScreen> {
                               style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF0F172A),
+                                color: Color(0xFF12261C),
                               ),
                             ),
                             SizedBox(height: 2),
@@ -1148,7 +1148,7 @@ class _AddRoomBillScreenState extends State<AddRoomBillScreen> {
                                               style: TextStyle(
                                                 fontSize: 13.5,
                                                 fontWeight: FontWeight.w600,
-                                                color: isSelected ? const Color(0xFF0F172A) : const Color(0xFF334155),
+                                                color: isSelected ? const Color(0xFF12261C) : const Color(0xFF334155),
                                               ),
                                               maxLines: 1,
                                               overflow: TextOverflow.ellipsis,
@@ -1219,7 +1219,7 @@ class _AddRoomBillScreenState extends State<AddRoomBillScreen> {
                                                 style: const TextStyle(
                                                   fontSize: 13.5,
                                                   fontWeight: FontWeight.w700,
-                                                  color: Color(0xFF0F172A),
+                                                  color: Color(0xFF12261C),
                                                 ),
                                                 decoration: const InputDecoration(
                                                   isDense: true,
@@ -1303,7 +1303,7 @@ class _AddRoomBillScreenState extends State<AddRoomBillScreen> {
                                 style: const TextStyle(
                                   fontSize: 17,
                                   fontWeight: FontWeight.w800,
-                                  color: Color(0xFF0F172A),
+                                  color: Color(0xFF12261C),
                                 ),
                               ),
                             ),

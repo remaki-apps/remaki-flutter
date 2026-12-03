@@ -106,7 +106,7 @@ class _PgOwnersScreenState extends State<PgOwnersScreen> {
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFEEF2FF),
+                        color: const Color(0xFFE0ECE2),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: const Icon(Icons.person_add_alt_1_rounded, color: AppTheme.primaryColor, size: 22),
@@ -121,7 +121,7 @@ class _PgOwnersScreenState extends State<PgOwnersScreen> {
                             style: GoogleFonts.lato(
                               fontSize: 18,
                               fontWeight: FontWeight.w800,
-                              color: const Color(0xFF0F172A),
+                              color: const Color(0xFF12261C),
                             ),
                           ),
                           Text(
@@ -226,7 +226,7 @@ class _PgOwnersScreenState extends State<PgOwnersScreen> {
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF8FAFC),
+                    color: const Color(0xFFEEF5EF),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(color: const Color(0xFFE2E8F0)),
                   ),
@@ -388,12 +388,12 @@ class _PgOwnersScreenState extends State<PgOwnersScreen> {
     return InputDecoration(
       hintText: hint,
       prefixText: prefixText,
-      prefixStyle: GoogleFonts.lato(fontWeight: FontWeight.bold, color: const Color(0xFF0F172A), fontSize: 14),
+      prefixStyle: GoogleFonts.lato(fontWeight: FontWeight.bold, color: const Color(0xFF12261C), fontSize: 14),
       prefixIcon: Icon(icon, color: const Color(0xFF94A3B8), size: 20),
       suffixIcon: suffixIcon,
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       filled: true,
-      fillColor: const Color(0xFFF8FAFC),
+      fillColor: const Color(0xFFEEF5EF),
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFE2E8F0))),
       enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFE2E8F0))),
       focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppTheme.primaryColor, width: 1.5)),
@@ -410,12 +410,12 @@ class _PgOwnersScreenState extends State<PgOwnersScreen> {
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Color(0xFF0F172A), size: 18),
+          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Color(0xFF12261C), size: 18),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'PG Owners & Logins',
-          style: GoogleFonts.lato(fontWeight: FontWeight.w800, fontSize: 18, color: const Color(0xFF0F172A)),
+          style: GoogleFonts.lato(fontWeight: FontWeight.w800, fontSize: 18, color: const Color(0xFF12261C)),
         ),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
@@ -440,7 +440,7 @@ class _PgOwnersScreenState extends State<PgOwnersScreen> {
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
-                        colors: [Color(0xFF312E81), Color(0xFF4338CA), Color(0xFF6366F1)],
+                        colors: [Color(0xFF312E81), Color(0xFF4338CA), Color(0xFF4A7C59)],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
@@ -491,7 +491,7 @@ class _PgOwnersScreenState extends State<PgOwnersScreen> {
                         const SizedBox(height: 4),
                         Text(
                           provider.pgAddress.isNotEmpty ? provider.pgAddress : 'Hostel & PG Management',
-                          style: GoogleFonts.lato(fontSize: 12.5, color: const Color(0xFFE0E7FF)),
+                          style: GoogleFonts.lato(fontSize: 12.5, color: const Color(0xFFC8DEC9)),
                         ),
                         const SizedBox(height: 12),
                         Container(
@@ -527,7 +527,7 @@ class _PgOwnersScreenState extends State<PgOwnersScreen> {
                         style: GoogleFonts.lato(
                           fontSize: 16,
                           fontWeight: FontWeight.w800,
-                          color: const Color(0xFF0F172A),
+                          color: const Color(0xFF12261C),
                         ),
                       ),
                       if (_owners.length < 10)
@@ -610,7 +610,7 @@ class _PgOwnersScreenState extends State<PgOwnersScreen> {
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: owner.isPrimary ? const Color(0xFFC7D2FE) : const Color(0xFFF1F5F9),
+          color: owner.isPrimary ? const Color(0xFFB3D0B8) : const Color(0xFFF1F5F9),
           width: owner.isPrimary ? 1.5 : 1.0,
         ),
         boxShadow: const [
@@ -623,7 +623,7 @@ class _PgOwnersScreenState extends State<PgOwnersScreen> {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: owner.isPrimary ? const Color(0xFFEEF2FF) : const Color(0xFFF8FAFC),
+              color: owner.isPrimary ? const Color(0xFFE0ECE2) : const Color(0xFFEEF5EF),
               shape: BoxShape.circle,
               border: Border.all(
                 color: owner.isPrimary ? const Color(0xFF818CF8) : const Color(0xFFE2E8F0),
@@ -649,7 +649,7 @@ class _PgOwnersScreenState extends State<PgOwnersScreen> {
                         style: GoogleFonts.lato(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
-                          color: const Color(0xFF0F172A),
+                          color: const Color(0xFF12261C),
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -659,7 +659,7 @@ class _PgOwnersScreenState extends State<PgOwnersScreen> {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                       decoration: BoxDecoration(
-                        color: owner.isPrimary ? const Color(0xFFEEF2FF) : const Color(0xFFF1F5F9),
+                        color: owner.isPrimary ? const Color(0xFFE0ECE2) : const Color(0xFFF1F5F9),
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: Text(

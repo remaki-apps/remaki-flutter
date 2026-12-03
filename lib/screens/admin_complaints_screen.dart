@@ -29,7 +29,7 @@ class _AdminComplaintsScreenState extends State<AdminComplaintsScreen> {
     {'key': 'PLUMBING', 'label': 'Plumbing', 'icon': Icons.plumbing_rounded, 'color': Color(0xFF0284C7)},
     {'key': 'ELECTRICAL', 'label': 'Electrical', 'icon': Icons.electric_bolt_rounded, 'color': Color(0xFFD97706)},
     {'key': 'CLEANING', 'label': 'Cleaning', 'icon': Icons.cleaning_services_rounded, 'color': Color(0xFF059669)},
-    {'key': 'WIFI', 'label': 'WiFi & Net', 'icon': Icons.wifi_rounded, 'color': Color(0xFF4F46E5)},
+    {'key': 'WIFI', 'label': 'WiFi & Net', 'icon': Icons.wifi_rounded, 'color': Color(0xFF2D5A43)},
     {'key': 'MAINTENANCE', 'label': 'Room & Furniture', 'icon': Icons.build_rounded, 'color': Color(0xFF7C3AED)},
     {'key': 'NOISE', 'label': 'Noise / Disturbance', 'icon': Icons.volume_off_rounded, 'color': Color(0xFFE11D48)},
     {'key': 'OTHER', 'label': 'Other', 'icon': Icons.help_outline_rounded, 'color': Color(0xFF64748B)},
@@ -137,7 +137,7 @@ class _AdminComplaintsScreenState extends State<AdminComplaintsScreen> {
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFEEF2FF),
+                        color: const Color(0xFFE0ECE2),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: const Icon(Icons.reply_rounded, color: AppTheme.primaryColor, size: 22),
@@ -152,7 +152,7 @@ class _AdminComplaintsScreenState extends State<AdminComplaintsScreen> {
                             style: GoogleFonts.lato(
                               fontSize: 18,
                               fontWeight: FontWeight.w800,
-                              color: const Color(0xFF0F172A),
+                              color: const Color(0xFF12261C),
                             ),
                           ),
                           Text(
@@ -229,7 +229,7 @@ class _AdminComplaintsScreenState extends State<AdminComplaintsScreen> {
                     hintStyle: GoogleFonts.lato(color: const Color(0xFF94A3B8), fontSize: 13),
                     contentPadding: const EdgeInsets.all(14),
                     filled: true,
-                    fillColor: const Color(0xFFF8FAFC),
+                    fillColor: const Color(0xFFEEF5EF),
                     border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFE2E8F0))),
                     enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFE2E8F0))),
                     focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppTheme.primaryColor, width: 1.5)),
@@ -320,7 +320,7 @@ class _AdminComplaintsScreenState extends State<AdminComplaintsScreen> {
           padding: const EdgeInsets.symmetric(vertical: 9),
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: isSel ? activeColor.withValues(alpha: 0.12) : const Color(0xFFF8FAFC),
+            color: isSel ? activeColor.withValues(alpha: 0.12) : const Color(0xFFEEF5EF),
             borderRadius: BorderRadius.circular(10),
             border: Border.all(
               color: isSel ? activeColor : const Color(0xFFE2E8F0),
@@ -412,12 +412,12 @@ class _AdminComplaintsScreenState extends State<AdminComplaintsScreen> {
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Color(0xFF0F172A), size: 18),
+          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Color(0xFF12261C), size: 18),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'Tenant Complaints',
-          style: GoogleFonts.lato(fontWeight: FontWeight.w800, fontSize: 18, color: const Color(0xFF0F172A)),
+          style: GoogleFonts.lato(fontWeight: FontWeight.w800, fontSize: 18, color: const Color(0xFF12261C)),
         ),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
@@ -493,13 +493,13 @@ class _AdminComplaintsScreenState extends State<AdminComplaintsScreen> {
                         children: [
                           Container(
                             padding: const EdgeInsets.all(16),
-                            decoration: const BoxDecoration(color: Color(0xFFF8FAFC), shape: BoxShape.circle),
+                            decoration: const BoxDecoration(color: Color(0xFFEEF5EF), shape: BoxShape.circle),
                             child: const Icon(Icons.check_circle_outline_rounded, color: Color(0xFF10B981), size: 40),
                           ),
                           const SizedBox(height: 14),
                           Text(
                             _selectedFilter == 'ALL' ? 'No Complaints Found' : 'No $_selectedFilter Complaints',
-                            style: GoogleFonts.lato(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF0F172A)),
+                            style: GoogleFonts.lato(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF12261C)),
                           ),
                           const SizedBox(height: 6),
                           Text(
@@ -609,7 +609,7 @@ class _AdminComplaintsScreenState extends State<AdminComplaintsScreen> {
                 width: 40,
                 height: 40,
                 decoration: const BoxDecoration(
-                  color: Color(0xFFEEF2FF),
+                  color: Color(0xFFE0ECE2),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(Icons.person_rounded, color: AppTheme.primaryColor, size: 20),
@@ -621,7 +621,7 @@ class _AdminComplaintsScreenState extends State<AdminComplaintsScreen> {
                   children: [
                     Text(
                       complaint.tenantName,
-                      style: GoogleFonts.lato(fontSize: 15, fontWeight: FontWeight.w800, color: const Color(0xFF0F172A)),
+                      style: GoogleFonts.lato(fontSize: 15, fontWeight: FontWeight.w800, color: const Color(0xFF12261C)),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -730,7 +730,7 @@ class _AdminComplaintsScreenState extends State<AdminComplaintsScreen> {
           // Title & Description
           Text(
             complaint.title,
-            style: GoogleFonts.lato(fontSize: 16, fontWeight: FontWeight.w800, color: const Color(0xFF0F172A)),
+            style: GoogleFonts.lato(fontSize: 16, fontWeight: FontWeight.w800, color: const Color(0xFF12261C)),
           ),
           if (complaint.description.isNotEmpty) ...[
             const SizedBox(height: 4),
@@ -779,9 +779,9 @@ class _AdminComplaintsScreenState extends State<AdminComplaintsScreen> {
               width: double.infinity,
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: const Color(0xFFEEF2FF),
+                color: const Color(0xFFE0ECE2),
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: const Color(0xFFC7D2FE)),
+                border: Border.all(color: const Color(0xFFB3D0B8)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -798,7 +798,7 @@ class _AdminComplaintsScreenState extends State<AdminComplaintsScreen> {
                         const Spacer(),
                         Text(
                           DateFormat('dd MMM, hh:mm a').format(complaint.repliedAt!),
-                          style: GoogleFonts.lato(fontSize: 10.5, color: const Color(0xFF6366F1)),
+                          style: GoogleFonts.lato(fontSize: 10.5, color: const Color(0xFF4A7C59)),
                         ),
                       ],
                     ],
@@ -831,7 +831,7 @@ class _AdminComplaintsScreenState extends State<AdminComplaintsScreen> {
                 style: GoogleFonts.lato(fontSize: 13, fontWeight: FontWeight.w700, color: AppTheme.primaryColor),
               ),
               style: OutlinedButton.styleFrom(
-                side: const BorderSide(color: Color(0xFFC7D2FE)),
+                side: const BorderSide(color: Color(0xFFB3D0B8)),
                 backgroundColor: const Color(0xFFFAFAFF),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),

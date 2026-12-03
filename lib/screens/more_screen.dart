@@ -40,7 +40,7 @@ class MoreScreen extends StatelessWidget {
               style: GoogleFonts.lato(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
-                color: const Color(0xFF0F172A),
+                color: const Color(0xFF12261C),
               ),
             ),
           ],
@@ -142,7 +142,7 @@ class MoreScreen extends StatelessWidget {
                         style: GoogleFonts.lato(
                           fontSize: 17,
                           fontWeight: FontWeight.w800,
-                          color: const Color(0xFF0F172A),
+                          color: const Color(0xFF12261C),
                         ),
                       ),
                       Text(
@@ -170,7 +170,7 @@ class MoreScreen extends StatelessWidget {
                       margin: const EdgeInsets.only(bottom: 12),
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF8FAFC),
+                        color: const Color(0xFFEEF5EF),
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(color: const Color(0xFFCBD5E1)),
                       ),
@@ -178,13 +178,13 @@ class MoreScreen extends StatelessWidget {
                         child: DropdownButton<String>(
                           isExpanded: true,
                           value: currentSelectedProp.id,
-                          icon: const Icon(Icons.keyboard_arrow_down_rounded, color: Color(0xFF4F46E5)),
+                          icon: const Icon(Icons.keyboard_arrow_down_rounded, color: Color(0xFF2D5A43)),
                           items: properties.map((prop) {
                             return DropdownMenuItem<String>(
                               value: prop.id,
                               child: Text(
                                 prop.name,
-                                style: GoogleFonts.lato(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF0F172A)),
+                                style: GoogleFonts.lato(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF12261C)),
                               ),
                             );
                           }).toList(),
@@ -235,7 +235,7 @@ class MoreScreen extends StatelessWidget {
                       hintText: 'e.g. pgowner@okhdfcbank or 9876543210@paytm',
                       hintStyle: GoogleFonts.lato(fontSize: 12.5, color: const Color(0xFF94A3B8)),
                       filled: true,
-                      fillColor: const Color(0xFFF8FAFC),
+                      fillColor: const Color(0xFFEEF5EF),
                       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                       border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFCBD5E1))),
                       enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFE2E8F0))),
@@ -255,7 +255,7 @@ class MoreScreen extends StatelessWidget {
                       hintText: 'e.g. Sri Sai Luxury PG',
                       hintStyle: GoogleFonts.lato(fontSize: 12.5, color: const Color(0xFF94A3B8)),
                       filled: true,
-                      fillColor: const Color(0xFFF8FAFC),
+                      fillColor: const Color(0xFFEEF5EF),
                       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                       border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFCBD5E1))),
                       enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFE2E8F0))),
@@ -339,7 +339,7 @@ class MoreScreen extends StatelessWidget {
           style: GoogleFonts.lato(
             fontWeight: FontWeight.w700,
             fontSize: 20,
-            color: const Color(0xFF0F172A),
+            color: const Color(0xFF12261C),
           ),
         ),
         bottom: PreferredSize(
@@ -455,7 +455,7 @@ class MoreScreen extends StatelessWidget {
                                                   Icon(
                                                     Icons.business_rounded,
                                                     size: 18,
-                                                    color: isSelected ? const Color(0xFF4F46E5) : const Color(0xFF64748B),
+                                                    color: isSelected ? const Color(0xFF2D5A43) : const Color(0xFF64748B),
                                                   ),
                                                   const SizedBox(width: 10),
                                                   Expanded(
@@ -467,7 +467,7 @@ class MoreScreen extends StatelessWidget {
                                                           prop.name,
                                                           style: TextStyle(
                                                             fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
-                                                            color: isSelected ? const Color(0xFF4F46E5) : const Color(0xFF0F172A),
+                                                            color: isSelected ? const Color(0xFF2D5A43) : const Color(0xFF12261C),
                                                             fontSize: 14,
                                                           ),
                                                         ),
@@ -482,7 +482,7 @@ class MoreScreen extends StatelessWidget {
                                                     ),
                                                   ),
                                                   if (isSelected)
-                                                    const Icon(Icons.check_circle_rounded, size: 18, color: Color(0xFF4F46E5)),
+                                                    const Icon(Icons.check_circle_rounded, size: 18, color: Color(0xFF2D5A43)),
                                                 ],
                                               ),
                                             );
@@ -511,7 +511,7 @@ class MoreScreen extends StatelessWidget {
                                     overflow: TextOverflow.ellipsis,
                                     style: GoogleFonts.lato(
                                       fontSize: 11.5,
-                                      color: const Color(0xFFE0E7FF),
+                                      color: const Color(0xFFC8DEC9),
                                     ),
                                   ),
                                 ],
@@ -604,8 +604,8 @@ class MoreScreen extends StatelessWidget {
 
                   _buildActionCard(
                     icon: Icons.tune_rounded,
-                    iconColor: const Color(0xFF4F46E5),
-                    iconBg: const Color(0xFFEEF2FF),
+                    iconColor: const Color(0xFF2D5A43),
+                    iconBg: const Color(0xFFE0ECE2),
                     title: 'Configuration',
                     subtitle: 'Rent reminders, due dates & notification rules',
                     badge: 'New',
@@ -616,7 +616,7 @@ class MoreScreen extends StatelessWidget {
                   _buildActionCard(
                     icon: Icons.description_outlined,
                     iconColor: const Color(0xFF4338CA),
-                    iconBg: const Color(0xFFEEF2FF),
+                    iconBg: const Color(0xFFE0ECE2),
                     title: 'Terms of Service',
                     subtitle: 'Usage rules & operating guidelines',
                     onTap: () => context.push('/terms'),
@@ -726,7 +726,7 @@ class MoreScreen extends StatelessWidget {
           label,
           style: GoogleFonts.lato(
             fontSize: 10.5,
-            color: const Color(0xFFE0E7FF),
+            color: const Color(0xFFC8DEC9),
           ),
         ),
       ],
@@ -765,7 +765,7 @@ class MoreScreen extends StatelessWidget {
           BoxShadow(
             color: isDestructive
                 ? const Color(0xFFEF4444).withValues(alpha: 0.04)
-                : const Color(0xFF0F172A).withValues(alpha: 0.035),
+                : const Color(0xFF12261C).withValues(alpha: 0.035),
             blurRadius: 10,
             offset: const Offset(0, 3),
           ),
@@ -791,7 +791,7 @@ class MoreScreen extends StatelessWidget {
           style: GoogleFonts.lato(
             fontSize: 14.5,
             fontWeight: FontWeight.w600,
-            color: isDestructive ? const Color(0xFFEF4444) : const Color(0xFF0F172A),
+            color: isDestructive ? const Color(0xFFEF4444) : const Color(0xFF12261C),
           ),
         ),
         subtitle: Text(

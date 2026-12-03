@@ -46,10 +46,10 @@ class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
           duration: const Duration(milliseconds: 180),
           padding: const EdgeInsets.symmetric(vertical: 9),
           decoration: BoxDecoration(
-            color: isSelected ? const Color(0xFFEEF2FF) : const Color(0xFFF8FAFC),
+            color: isSelected ? const Color(0xFFE0ECE2) : const Color(0xFFEEF5EF),
             borderRadius: BorderRadius.circular(10),
             border: Border.all(
-              color: isSelected ? const Color(0xFF4F46E5) : const Color(0xFFE2E8F0),
+              color: isSelected ? const Color(0xFF2D5A43) : const Color(0xFFE2E8F0),
               width: isSelected ? 1.5 : 1.0,
             ),
           ),
@@ -59,7 +59,7 @@ class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
               Icon(
                 isSelected ? Icons.check_circle_rounded : Icons.timer_outlined,
                 size: 14,
-                color: isSelected ? const Color(0xFF4F46E5) : const Color(0xFF64748B),
+                color: isSelected ? const Color(0xFF2D5A43) : const Color(0xFF64748B),
               ),
               const SizedBox(width: 5),
               Text(
@@ -67,7 +67,7 @@ class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
                 style: TextStyle(
                   fontSize: 12.5,
                   fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
-                  color: isSelected ? const Color(0xFF4F46E5) : const Color(0xFF475569),
+                  color: isSelected ? const Color(0xFF2D5A43) : const Color(0xFF475569),
                 ),
               ),
             ],
@@ -259,7 +259,7 @@ class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
             Expanded(
               child: Text(
                 'Delete Notice?',
-                style: GoogleFonts.lato(fontWeight: FontWeight.w700, fontSize: 18, color: const Color(0xFF0F172A)),
+                style: GoogleFonts.lato(fontWeight: FontWeight.w700, fontSize: 18, color: const Color(0xFF12261C)),
               ),
             ),
           ],
@@ -370,12 +370,12 @@ class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
                             Container(
                               padding: const EdgeInsets.all(8),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFEEF2FF),
+                                color: const Color(0xFFE0ECE2),
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: const Icon(
                                 Icons.campaign_rounded,
-                                color: Color(0xFF4F46E5),
+                                color: Color(0xFF2D5A43),
                                 size: 22,
                               ),
                             ),
@@ -388,7 +388,7 @@ class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
                                   style: GoogleFonts.lato(
                                     fontSize: 18,
                                     fontWeight: FontWeight.w700,
-                                    color: const Color(0xFF0F172A),
+                                    color: const Color(0xFF12261C),
                                   ),
                                 ),
                                 Text(
@@ -425,7 +425,7 @@ class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
                       style: GoogleFonts.lato(
                         fontSize: 14.5,
                         fontWeight: FontWeight.w600,
-                        color: const Color(0xFF0F172A),
+                        color: const Color(0xFF12261C),
                       ),
                       decoration: InputDecoration(
                         hintText: 'e.g., Water Tank Cleaning & Maintenance',
@@ -434,7 +434,7 @@ class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
                           color: const Color(0xFF94A3B8),
                         ),
                         filled: true,
-                        fillColor: const Color(0xFFF8FAFC),
+                        fillColor: const Color(0xFFEEF5EF),
                         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(14),
@@ -446,7 +446,7 @@ class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(14),
-                          borderSide: const BorderSide(color: Color(0xFF4F46E5), width: 1.6),
+                          borderSide: const BorderSide(color: Color(0xFF2D5A43), width: 1.6),
                         ),
                       ),
                     ),
@@ -466,7 +466,7 @@ class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
                       maxLines: 4,
                       style: GoogleFonts.lato(
                         fontSize: 14,
-                        color: const Color(0xFF0F172A),
+                        color: const Color(0xFF12261C),
                       ),
                       decoration: InputDecoration(
                         hintText: 'Write all details, timing, or instructions for tenants...',
@@ -475,7 +475,7 @@ class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
                           color: const Color(0xFF94A3B8),
                         ),
                         filled: true,
-                        fillColor: const Color(0xFFF8FAFC),
+                        fillColor: const Color(0xFFEEF5EF),
                         alignLabelWithHint: true,
                         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                         border: OutlineInputBorder(
@@ -488,7 +488,7 @@ class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(14),
-                          borderSide: const BorderSide(color: Color(0xFF4F46E5), width: 1.6),
+                          borderSide: const BorderSide(color: Color(0xFF2D5A43), width: 1.6),
                         ),
                       ),
                     ),
@@ -546,8 +546,8 @@ class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
                                 FilterChip(
                                   label: const Text('All PGs'),
                                   selected: _sendToAllPgs,
-                                  selectedColor: const Color(0xFFEEF2FF),
-                                  checkmarkColor: const Color(0xFF4F46E5),
+                                  selectedColor: const Color(0xFFE0ECE2),
+                                  checkmarkColor: const Color(0xFF2D5A43),
                                   onSelected: (val) {
                                     setModalState(() {
                                       _sendToAllPgs = val;
@@ -562,8 +562,8 @@ class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
                                   return FilterChip(
                                     label: Text(p.name),
                                     selected: isSel,
-                                    selectedColor: const Color(0xFFEEF2FF),
-                                    checkmarkColor: const Color(0xFF4F46E5),
+                                    selectedColor: const Color(0xFFE0ECE2),
+                                    checkmarkColor: const Color(0xFF2D5A43),
                                     onSelected: (val) {
                                       setModalState(() {
                                         _sendToAllPgs = false;
@@ -590,7 +590,7 @@ class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
                       gradientColors: const [
                         Color(0xFF5B32E4),
                         Color(0xFF7C3AED),
-                        Color(0xFF4F46E5),
+                        Color(0xFF2D5A43),
                       ],
                     ),
                     if (_selectedImageBytes != null) ...[
@@ -740,7 +740,7 @@ class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
         backgroundColor: Colors.white,
         elevation: 0,
         centerTitle: false,
-        leading: const BackButton(color: Color(0xFF0F172A)),
+        leading: const BackButton(color: Color(0xFF12261C)),
         title: Row(
           children: [
             Text(
@@ -748,7 +748,7 @@ class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
               style: GoogleFonts.lato(
                 fontWeight: FontWeight.w800,
                 fontSize: 21,
-                color: const Color(0xFF0F172A),
+                color: const Color(0xFF12261C),
                 letterSpacing: -0.3,
               ),
             ),
@@ -806,7 +806,7 @@ class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(22),
                 gradient: const LinearGradient(
-                  colors: [Color(0xFF4338CA), Color(0xFF6366F1)],
+                  colors: [Color(0xFF4338CA), Color(0xFF4A7C59)],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
@@ -873,7 +873,7 @@ class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
                   style: GoogleFonts.lato(
                     fontSize: 16.5,
                     fontWeight: FontWeight.w700,
-                    color: const Color(0xFF0F172A),
+                    color: const Color(0xFF12261C),
                   ),
                 ),
                 Text(
@@ -904,7 +904,7 @@ class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
                   border: Border.all(color: const Color(0xFFF1F5F9)),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF0F172A).withValues(alpha: 0.03),
+                      color: const Color(0xFF12261C).withValues(alpha: 0.03),
                       blurRadius: 12,
                       offset: const Offset(0, 4),
                     ),
@@ -924,7 +924,7 @@ class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
                       style: GoogleFonts.lato(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
-                        color: const Color(0xFF0F172A),
+                        color: const Color(0xFF12261C),
                         letterSpacing: -0.3,
                       ),
                     ),
@@ -990,7 +990,7 @@ class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
                     border: Border.all(color: const Color(0xFFF1F5F9), width: 1.4),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFF0F172A).withValues(alpha: 0.035),
+                        color: const Color(0xFF12261C).withValues(alpha: 0.035),
                         blurRadius: 14,
                         offset: const Offset(0, 4),
                       ),
@@ -1006,13 +1006,13 @@ class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
                           Container(
                             padding: const EdgeInsets.all(9),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFEEF2FF),
+                              color: const Color(0xFFE0ECE2),
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: const Icon(
                               Icons.campaign_rounded,
                               size: 20,
-                              color: Color(0xFF4F46E5),
+                              color: Color(0xFF2D5A43),
                             ),
                           ),
                           const SizedBox(width: 12),
@@ -1025,7 +1025,7 @@ class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
                                   style: GoogleFonts.lato(
                                     fontSize: 16.5,
                                     fontWeight: FontWeight.w700,
-                                    color: const Color(0xFF0F172A),
+                                    color: const Color(0xFF12261C),
                                     letterSpacing: -0.2,
                                   ),
                                 ),
@@ -1085,20 +1085,20 @@ class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3.5),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFEEF2FF),
+                                  color: const Color(0xFFE0ECE2),
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    const Icon(Icons.verified_rounded, size: 11.5, color: Color(0xFF4F46E5)),
+                                    const Icon(Icons.verified_rounded, size: 11.5, color: Color(0xFF2D5A43)),
                                     const SizedBox(width: 3),
                                     Text(
                                       'Official',
                                       style: GoogleFonts.lato(
                                         fontSize: 10.5,
                                         fontWeight: FontWeight.w700,
-                                        color: const Color(0xFF4F46E5),
+                                        color: const Color(0xFF2D5A43),
                                       ),
                                     ),
                                   ],
@@ -1158,7 +1158,7 @@ class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
                       Container(
                         padding: const EdgeInsets.only(top: 12),
                         decoration: const BoxDecoration(
-                          border: Border(top: BorderSide(color: Color(0xFFF8FAFC), width: 1.2)),
+                          border: Border(top: BorderSide(color: Color(0xFFEEF5EF), width: 1.2)),
                         ),
                         child: Row(
                           children: [

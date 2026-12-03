@@ -97,7 +97,7 @@ class AvailableBedsScreen extends StatelessWidget {
                             style: GoogleFonts.lato(
                               fontSize: 18,
                               fontWeight: FontWeight.w700,
-                              color: const Color(0xFF0F172A),
+                              color: const Color(0xFF12261C),
                               letterSpacing: -0.3,
                             ),
                           ),

@@ -37,12 +37,12 @@ class SuccessScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: const Color(0xFFEEF5EF),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF12261C)),
           onPressed: onBackPressed ?? () => context.go('/tenants'),
         ),
       ),
@@ -115,7 +115,7 @@ class SuccessScreen extends StatelessWidget {
                         style: const TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.w900,
-                          color: Color(0xFF0F172A),
+                          color: Color(0xFF12261C),
                           letterSpacing: -0.4,
                         ),
                         textAlign: TextAlign.center,
@@ -155,11 +155,11 @@ class SuccessScreen extends StatelessWidget {
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(14),
                           gradient: const LinearGradient(
-                            colors: [Color(0xFF4F46E5), Color(0xFF4338CA)],
+                            colors: [Color(0xFF2D5A43), Color(0xFF4338CA)],
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFF4F46E5).withValues(alpha: 0.3),
+                              color: const Color(0xFF2D5A43).withValues(alpha: 0.3),
                               blurRadius: 12,
                               offset: const Offset(0, 4),
                             ),
@@ -371,7 +371,7 @@ class _TenantAddedSuccessScreenState extends State<TenantAddedSuccessScreen> {
           border: Border.all(color: const Color(0xFFE2E8F0)),
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFF0F172A).withValues(alpha: 0.04),
+              color: const Color(0xFF12261C).withValues(alpha: 0.04),
               blurRadius: 16,
               offset: const Offset(0, 4),
             ),
@@ -394,7 +394,7 @@ class _TenantAddedSuccessScreenState extends State<TenantAddedSuccessScreen> {
                         style: const TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF0F172A),
+                          color: Color(0xFF12261C),
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -461,7 +461,7 @@ class _TenantAddedSuccessScreenState extends State<TenantAddedSuccessScreen> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
               decoration: BoxDecoration(
-                color: const Color(0xFFF8FAFC),
+                color: const Color(0xFFEEF5EF),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: const Color(0xFFE2E8F0)),
               ),
@@ -487,7 +487,7 @@ class _TenantAddedSuccessScreenState extends State<TenantAddedSuccessScreen> {
                           style: const TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF0F172A),
+                            color: Color(0xFF12261C),
                             letterSpacing: 0.5,
                           ),
                         ),
@@ -584,7 +584,7 @@ class _TenantAddedSuccessScreenState extends State<TenantAddedSuccessScreen> {
           style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.bold,
-            color: valueColor ?? const Color(0xFF0F172A),
+            color: valueColor ?? const Color(0xFF12261C),
           ),
         ),
       ],
@@ -732,7 +732,7 @@ class _PaymentSuccessScreenState extends State<PaymentSuccessScreen> {
                       children: [
                         Text(
                           widget.name,
-                          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
+                          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF12261C)),
                         ),
                         const SizedBox(height: 2),
                         Text(

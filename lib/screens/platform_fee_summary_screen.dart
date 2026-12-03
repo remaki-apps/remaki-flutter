@@ -237,7 +237,7 @@ class _PlatformFeeSummaryScreenState extends State<PlatformFeeSummaryScreen> {
                 style: GoogleFonts.plusJakartaSans(
                   fontSize: 17,
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xFF0F172A),
+                  color: const Color(0xFF12261C),
                 ),
               ),
             ),
@@ -255,7 +255,7 @@ class _PlatformFeeSummaryScreenState extends State<PlatformFeeSummaryScreen> {
                 width: double.infinity,
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF8FAFC),
+                  color: const Color(0xFFEEF5EF),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: const Color(0xFFE2E8F0)),
                 ),
@@ -273,7 +273,7 @@ class _PlatformFeeSummaryScreenState extends State<PlatformFeeSummaryScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text('Payee UPI:', style: GoogleFonts.lato(fontSize: 12, color: const Color(0xFF64748B))),
-                        Text(_resolvedOrganizationUpiId, style: GoogleFonts.lato(fontSize: 12, fontWeight: FontWeight.w700, color: const Color(0xFF0F172A))),
+                        Text(_resolvedOrganizationUpiId, style: GoogleFonts.lato(fontSize: 12, fontWeight: FontWeight.w700, color: const Color(0xFF12261C))),
                       ],
                     ),
                     const SizedBox(height: 4),
@@ -317,7 +317,7 @@ class _PlatformFeeSummaryScreenState extends State<PlatformFeeSummaryScreen> {
                   hintText: 'e.g. 12-digit UTR (423891823901)',
                   hintStyle: GoogleFonts.lato(fontSize: 12.5, color: const Color(0xFF94A3B8)),
                   filled: true,
-                  fillColor: const Color(0xFFF8FAFC),
+                  fillColor: const Color(0xFFEEF5EF),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
@@ -409,7 +409,7 @@ class _PlatformFeeSummaryScreenState extends State<PlatformFeeSummaryScreen> {
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 22,
                       fontWeight: FontWeight.w800,
-                      color: const Color(0xFF0F172A),
+                      color: const Color(0xFF12261C),
                     ),
                   ),
                 ],
@@ -479,14 +479,14 @@ class _PlatformFeeSummaryScreenState extends State<PlatformFeeSummaryScreen> {
         : billingMonth;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: const Color(0xFFEEF5EF),
       appBar: AppBar(
         title: Text(
           'Platform Fee Details',
           style: GoogleFonts.plusJakartaSans(
             fontSize: 18,
             fontWeight: FontWeight.w700,
-            color: const Color(0xFF0F172A),
+            color: const Color(0xFF12261C),
           ),
         ),
         centerTitle: true,
@@ -494,7 +494,7 @@ class _PlatformFeeSummaryScreenState extends State<PlatformFeeSummaryScreen> {
         elevation: 0,
         surfaceTintColor: Colors.transparent,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20, color: Color(0xFF0F172A)),
+          icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20, color: Color(0xFF12261C)),
           onPressed: () => Navigator.of(context).pop(),
         ),
         bottom: PreferredSize(
@@ -520,7 +520,7 @@ class _PlatformFeeSummaryScreenState extends State<PlatformFeeSummaryScreen> {
                           style: GoogleFonts.plusJakartaSans(
                             fontSize: 17,
                             fontWeight: FontWeight.bold,
-                            color: const Color(0xFF0F172A),
+                            color: const Color(0xFF12261C),
                           ),
                         ),
                         const SizedBox(height: 6),
@@ -584,7 +584,7 @@ class _PlatformFeeSummaryScreenState extends State<PlatformFeeSummaryScreen> {
                                       style: GoogleFonts.plusJakartaSans(
                                         fontSize: 14,
                                         fontWeight: FontWeight.w700,
-                                        color: const Color(0xFF0F172A),
+                                        color: const Color(0xFF12261C),
                                       ),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
@@ -689,7 +689,7 @@ class _PlatformFeeSummaryScreenState extends State<PlatformFeeSummaryScreen> {
                               style: GoogleFonts.plusJakartaSans(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700,
-                                color: const Color(0xFF0F172A),
+                                color: const Color(0xFF12261C),
                               ),
                             ),
                             Container(
@@ -955,7 +955,7 @@ class _PlatformFeeSummaryScreenState extends State<PlatformFeeSummaryScreen> {
                   style: GoogleFonts.lato(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
-                    color: const Color(0xFF0F172A),
+                    color: const Color(0xFF12261C),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -1291,7 +1291,7 @@ class _PlatformFeeSummaryScreenState extends State<PlatformFeeSummaryScreen> {
                         style: GoogleFonts.plusJakartaSans(
                           fontSize: 13.5,
                           fontWeight: FontWeight.w700,
-                          color: const Color(0xFF0F172A),
+                          color: const Color(0xFF12261C),
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,

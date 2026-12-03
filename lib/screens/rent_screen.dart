@@ -346,7 +346,7 @@ class _RentScreenState extends State<RentScreen> {
               style: GoogleFonts.lato(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
-                color: const Color(0xFF0F172A),
+                color: const Color(0xFF12261C),
               ),
             ),
             const SizedBox(height: 2),
@@ -451,7 +451,7 @@ class _RentScreenState extends State<RentScreen> {
                                         title: 'Expected',
                                         amount: expectedAmount,
                                         color: AppTheme.primaryColor,
-                                        bgColor: const Color(0xFFEEF2FF),
+                                        bgColor: const Color(0xFFE0ECE2),
                                         icon: Icons
                                             .account_balance_wallet_outlined,
                                       ),
@@ -696,7 +696,7 @@ class _RentScreenState extends State<RentScreen> {
                                                       fontWeight:
                                                           FontWeight.w800,
                                                       color: const Color(
-                                                        0xFF0F172A,
+                                                        0xFF12261C,
                                                       ),
                                                     ),
                                                   ),
@@ -791,7 +791,7 @@ class _RentScreenState extends State<RentScreen> {
                                                         fontWeight:
                                                             FontWeight.bold,
                                                         color: Color(
-                                                          0xFF0F172A,
+                                                          0xFF12261C,
                                                         ),
                                                       ),
                                                     ),
@@ -872,7 +872,7 @@ class _RentScreenState extends State<RentScreen> {
                                                           fontWeight:
                                                               FontWeight.bold,
                                                           color: Color(
-                                                            0xFF0F172A,
+                                                            0xFF12261C,
                                                           ),
                                                         ),
                                                       ),
@@ -972,7 +972,7 @@ class _RentScreenState extends State<RentScreen> {
                                   style: TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.bold,
-                                    color: Color(0xFF0F172A),
+                                    color: Color(0xFF12261C),
                                   ),
                                 ),
                                 const SizedBox(height: 2),
@@ -1035,7 +1035,7 @@ class _RentScreenState extends State<RentScreen> {
                                   style: TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.bold,
-                                    color: Color(0xFF0F172A),
+                                    color: Color(0xFF12261C),
                                   ),
                                 ),
                                 const SizedBox(height: 2),
@@ -1161,7 +1161,7 @@ class _RentScreenState extends State<RentScreen> {
                   style: GoogleFonts.lato(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
-                    color: const Color(0xFF0F172A),
+                    color: const Color(0xFF12261C),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -1172,12 +1172,12 @@ class _RentScreenState extends State<RentScreen> {
                   ),
                   decoration: BoxDecoration(
                     color: isCurrentMonth
-                        ? const Color(0xFFEEF2FF)
+                        ? const Color(0xFFE0ECE2)
                         : const Color(0xFFF1F5F9),
                     borderRadius: BorderRadius.circular(6),
                     border: Border.all(
                       color: isCurrentMonth
-                          ? const Color(0xFFC7D2FE)
+                          ? const Color(0xFFB3D0B8)
                           : const Color(0xFFE2E8F0),
                       width: 0.6,
                     ),
@@ -1188,7 +1188,7 @@ class _RentScreenState extends State<RentScreen> {
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
                       color: isCurrentMonth
-                          ? const Color(0xFF4F46E5)
+                          ? const Color(0xFF2D5A43)
                           : const Color(0xFF64748B),
                     ),
                   ),
@@ -1251,7 +1251,7 @@ class _RentScreenState extends State<RentScreen> {
                     Container(
                       padding: const EdgeInsets.all(7),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFEEF2FF),
+                        color: const Color(0xFFE0ECE2),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: const Icon(
@@ -1269,7 +1269,7 @@ class _RentScreenState extends State<RentScreen> {
                           style: GoogleFonts.lato(
                             fontSize: 15,
                             fontWeight: FontWeight.w800,
-                            color: const Color(0xFF0F172A),
+                            color: const Color(0xFF12261C),
                           ),
                         ),
                         Text(
@@ -1399,7 +1399,7 @@ class _RentScreenState extends State<RentScreen> {
                     style: GoogleFonts.lato(
                       fontSize: 13.5,
                       fontWeight: FontWeight.w700,
-                      color: const Color(0xFF0F172A),
+                      color: const Color(0xFF12261C),
                     ),
                   ),
                   subtitle: Builder(
@@ -1713,7 +1713,7 @@ class _RentScreenState extends State<RentScreen> {
           style: const TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.bold,
-            color: Color(0xFF0F172A),
+            color: Color(0xFF12261C),
           ),
         ),
       ],
@@ -1762,7 +1762,7 @@ class _RentScreenState extends State<RentScreen> {
                         style: const TextStyle(
                           fontSize: 17,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF0F172A),
+                          color: Color(0xFF12261C),
                         ),
                       ),
                       Text(
@@ -1831,7 +1831,7 @@ class _RentScreenState extends State<RentScreen> {
                                 style: const TextStyle(
                                   fontWeight: FontWeight.w600,
                                   fontSize: 14,
-                                  color: Color(0xFF0F172A),
+                                  color: Color(0xFF12261C),
                                 ),
                               ),
                               subtitle: Text(

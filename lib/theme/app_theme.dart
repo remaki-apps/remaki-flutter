@@ -2,24 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
-  static const Color primaryColor = Color(0xFF5B32E4); // Vibrant Purple accent
-  static const Color primaryDark = Color(0xFF131429); // Deep dark purple title text
-  static const Color accentColor = Color(0xFFF0EAFF); // Soft lavender tint
-  static const Color backgroundColor = Color(0xFFFAF9FE); // Light greyish lavender background
+  static const Color primaryColor = Color(0xFF2D5A43); // Botanical sage-forest green
+  static const Color primaryDark = Color(0xFF12261C); // Deep botanical green title text
+  static const Color accentColor = Color(0xFFE0ECE2); // Soft sage tint
+  static const Color backgroundColor = Color(0xFFEEF5EF); // Light botanical sage-cream background
   static const Color cardColor = Colors.white;
-  static const Color textPrimary = Color(0xFF131429);
-  static const Color textSecondary = Color(0xFF808191);
+  static const Color textPrimary = Color(0xFF12261C);
+  static const Color textSecondary = Color(0xFF557061);
   
-  static const Color success = Color(0xFF00B074); // Mint green
-  static const Color successBg = Color(0xFFE8F8F0);
+  static const Color success = Color(0xFF15803D); // Botanical green
+  static const Color successBg = Color(0xFFE7F6EC);
   
-  static const Color danger = Color(0xFFE53935); // Crimson red
-  static const Color dangerBg = Color(0xFFFFEAEA);
+  static const Color danger = Color(0xFFDC2626); // Crimson red
+  static const Color dangerBg = Color(0xFFFDEAEA);
 
-  static const Color brandOrange = Color(0xFFFF7A00); // Orange
-  static const Color orangeBg = Color(0xFFFFF2E8);
+  static const Color brandOrange = Color(0xFFD97706); // Warm amber
+  static const Color orangeBg = Color(0xFFFFFBEB);
 
-  static const Color purpleBg = Color(0xFFF4EFFE);
+  static const Color purpleBg = Color(0xFFE5EFE7);
 
   static ThemeData get lightTheme {
     return ThemeData(
@@ -71,7 +71,7 @@ class AppTheme {
           }
           return const Color(0xFF0F172A);
         }),
-        todayBackgroundColor: WidgetStateProperty.all(const Color(0xFFEEF2FF)),
+        todayBackgroundColor: WidgetStateProperty.all(const Color(0xFFE0ECE2)),
         todayForegroundColor: WidgetStateProperty.all(primaryColor),
         todayBorder: const BorderSide(color: primaryColor, width: 1.5),
         yearStyle: GoogleFonts.lato(

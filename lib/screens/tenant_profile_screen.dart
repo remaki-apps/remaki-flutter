@@ -86,7 +86,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF4F46E5),
+              backgroundColor: const Color(0xFF2D5A43),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             ),
             onPressed: () => Navigator.pop(ctx, true),
@@ -165,7 +165,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                           shape: BoxShape.circle,
                           border: Border.all(color: const Color(0xFFF1F5F9)),
                         ),
-                        child: const Icon(Icons.arrow_back, color: Color(0xFF0F172A), size: 20),
+                        child: const Icon(Icons.arrow_back, color: Color(0xFF12261C), size: 20),
                       ),
                     ),
                   ],
@@ -223,7 +223,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                           BoxShadow(color: Color(0x0A000000), blurRadius: 8, offset: Offset(0, 2)),
                         ],
                       ),
-                      child: const Icon(Icons.arrow_back, color: Color(0xFF0F172A), size: 20),
+                      child: const Icon(Icons.arrow_back, color: Color(0xFF12261C), size: 20),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -236,7 +236,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                           style: TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.w800,
-                            color: Color(0xFF0F172A),
+                            color: Color(0xFF12261C),
                             letterSpacing: -0.5,
                           ),
                           maxLines: 1,
@@ -358,14 +358,14 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                                       style: const TextStyle(
                                         fontSize: 17,
                                         fontWeight: FontWeight.bold,
-                                        color: Color(0xFF0F172A),
+                                        color: Color(0xFF12261C),
                                       ),
                                     ),
                                     const SizedBox(height: 3),
                                     Container(
                                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                                       decoration: BoxDecoration(
-                                        color: const Color(0xFFEEF2FF),
+                                        color: const Color(0xFFE0ECE2),
                                         borderRadius: BorderRadius.circular(8),
                                       ),
                                       child: Row(
@@ -496,9 +496,9 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                                   child: Container(
                                     padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFFEEF2FF),
+                                      color: const Color(0xFFE0ECE2),
                                       borderRadius: BorderRadius.circular(12),
-                                      border: Border.all(color: const Color(0xFFC7D2FE)),
+                                      border: Border.all(color: const Color(0xFFB3D0B8)),
                                     ),
                                     child: const Row(
                                       mainAxisAlignment: MainAxisAlignment.center,
@@ -536,7 +536,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                             ),
                             child: Row(
                               children: [
-                                const Icon(Icons.vpn_key_rounded, size: 16, color: Color(0xFF4F46E5)),
+                                const Icon(Icons.vpn_key_rounded, size: 16, color: Color(0xFF2D5A43)),
                                 const SizedBox(width: 8),
                                 Expanded(
                                   child: Column(
@@ -551,7 +551,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                                         style: GoogleFonts.lato(
                                           fontSize: 13,
                                           fontWeight: FontWeight.bold,
-                                          color: tenant.password.isNotEmpty ? const Color(0xFF0F172A) : const Color(0xFF10B981),
+                                          color: tenant.password.isNotEmpty ? const Color(0xFF12261C) : const Color(0xFF10B981),
                                         ),
                                       ),
                                     ],
@@ -559,7 +559,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                                 ),
                                 if (tenant.password.isNotEmpty)
                                   IconButton(
-                                    icon: const Icon(Icons.copy_rounded, size: 16, color: Color(0xFF4F46E5)),
+                                    icon: const Icon(Icons.copy_rounded, size: 16, color: Color(0xFF2D5A43)),
                                     onPressed: () {
                                       Clipboard.setData(ClipboardData(text: tenant.password));
                                       FancyToast.showSuccess(context, 'Password Copied');
@@ -575,9 +575,9 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                                   child: Container(
                                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFFEEF2FF),
+                                      color: const Color(0xFFE0ECE2),
                                       borderRadius: BorderRadius.circular(8),
-                                      border: Border.all(color: const Color(0xFFC7D2FE)),
+                                      border: Border.all(color: const Color(0xFFB3D0B8)),
                                     ),
                                     child: Row(
                                       mainAxisSize: MainAxisSize.min,
@@ -755,7 +755,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                             child: Container(
                               padding: const EdgeInsets.all(14),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFF8FAFC),
+                                color: const Color(0xFFEEF5EF),
                                 borderRadius: BorderRadius.circular(16),
                                 border: Border.all(color: const Color(0xFFE2E8F0)),
                               ),
@@ -796,7 +796,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                                     style: const TextStyle(
                                       fontSize: 18,
                                       fontWeight: FontWeight.bold,
-                                      color: Color(0xFF0F172A),
+                                      color: Color(0xFF12261C),
                                     ),
                                   ),
                                   const SizedBox(height: 3),
@@ -961,7 +961,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                                       style: TextStyle(
                                         fontSize: 13,
                                         fontWeight: FontWeight.bold,
-                                        color: Color(0xFF0F172A),
+                                        color: Color(0xFF12261C),
                                       ),
                                     ),
                                   ],
@@ -971,7 +971,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                                   style: const TextStyle(
                                     fontSize: 13,
                                     fontWeight: FontWeight.bold,
-                                    color: Color(0xFF0F172A),
+                                    color: Color(0xFF12261C),
                                   ),
                                 ),
                               ],
@@ -1143,7 +1143,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                         children: [
                           const Text(
                             'Personal Information',
-                            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
+                            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF12261C)),
                           ),
                           const SizedBox(height: 12),
                           _buildModernDetailItem(Icons.phone_outlined, 'Phone', tenant.phone),
@@ -1183,7 +1183,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                         children: [
                           const Text(
                             'Payment History',
-                            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
+                            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF12261C)),
                           ),
                           Text(
                             '${tenantPayments.length} Total Payments',
@@ -1239,7 +1239,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                                       style: GoogleFonts.lato(
                                         fontSize: 13.5,
                                         fontWeight: FontWeight.w700,
-                                        color: const Color(0xFF0F172A),
+                                        color: const Color(0xFF12261C),
                                       ),
                                     ),
                                     if (isCurrentMonth) ...[
@@ -1247,16 +1247,16 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                                       Container(
                                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                                         decoration: BoxDecoration(
-                                          color: const Color(0xFFEEF2FF),
+                                          color: const Color(0xFFE0ECE2),
                                           borderRadius: BorderRadius.circular(6),
-                                          border: Border.all(color: const Color(0xFFC7D2FE), width: 0.6),
+                                          border: Border.all(color: const Color(0xFFB3D0B8), width: 0.6),
                                         ),
                                         child: Text(
                                           'Current',
                                           style: GoogleFonts.lato(
                                             fontSize: 9.5,
                                             fontWeight: FontWeight.w700,
-                                            color: const Color(0xFF4F46E5),
+                                            color: const Color(0xFF2D5A43),
                                           ),
                                         ),
                                       ),
@@ -1342,7 +1342,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                                           '₹${monthTotalPaid.toStringAsFixed(0)}',
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
-                                          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
+                                          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: Color(0xFF12261C)),
                                         ),
                                       ],
                                     ),
@@ -1413,7 +1413,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                                   decoration: BoxDecoration(
                                     color: Colors.white,
                                     borderRadius: BorderRadius.circular(14),
-                                    border: Border.all(color: isExpanded ? const Color(0xFFC7D2FE) : const Color(0xFFF1F5F9)),
+                                    border: Border.all(color: isExpanded ? const Color(0xFFB3D0B8) : const Color(0xFFF1F5F9)),
                                     boxShadow: [
                                       BoxShadow(
                                         color: const Color(0x04000000),
@@ -1467,7 +1467,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                                                                 Expanded(
                                                                   child: Text(
                                                                     'Paid on $dateStr',
-                                                                    style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
+                                                                    style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.bold, color: Color(0xFF12261C)),
                                                                     maxLines: 1,
                                                                     overflow: TextOverflow.ellipsis,
                                                                   ),
@@ -1495,7 +1495,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                                                   children: [
                                                     Text(
                                                       '₹${payment.amount.toStringAsFixed(0)}',
-                                                      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
+                                                      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF12261C)),
                                                     ),
                                                     const SizedBox(width: 8),
                                                     Container(
@@ -1550,9 +1550,9 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                                     width: double.infinity,
                                     padding: const EdgeInsets.symmetric(vertical: 9),
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFFEEF2FF),
+                                      color: const Color(0xFFE0ECE2),
                                       borderRadius: BorderRadius.circular(10),
-                                      border: Border.all(color: const Color(0xFFC7D2FE), width: 0.8),
+                                      border: Border.all(color: const Color(0xFFB3D0B8), width: 0.8),
                                     ),
                                     alignment: Alignment.center,
                                     child: Row(
@@ -1646,7 +1646,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.bold,
-                color: isHighlight ? AppTheme.primaryColor : const Color(0xFF0F172A),
+                color: isHighlight ? AppTheme.primaryColor : const Color(0xFF12261C),
               ),
             ),
           ),
@@ -1729,7 +1729,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF0F172A),
+                            color: Color(0xFF12261C),
                           ),
                         ),
                         const SizedBox(height: 2),
@@ -1751,7 +1751,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF8FAFC),
+                    color: const Color(0xFFEEF5EF),
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(color: const Color(0xFFE2E8F0)),
                   ),
@@ -1774,7 +1774,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                           style: TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.w800,
-                            color: selectedType == 'PARTIAL' ? const Color(0xFF0F172A) : const Color(0xFF475569),
+                            color: selectedType == 'PARTIAL' ? const Color(0xFF12261C) : const Color(0xFF475569),
                           ),
                           decoration: InputDecoration(
                             border: InputBorder.none,
@@ -1987,7 +1987,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF0F172A),
+                  color: Color(0xFF12261C),
                 ),
               ),
               const SizedBox(height: 6),
@@ -2003,7 +2003,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF8FAFC),
+                  color: const Color(0xFFEEF5EF),
                   borderRadius: BorderRadius.circular(14),
                   border: Border.all(color: const Color(0xFFE2E8F0)),
                 ),
@@ -2184,7 +2184,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                                 style: TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
-                                  color: Color(0xFF0F172A),
+                                  color: Color(0xFF12261C),
                                 ),
                               ),
                               SizedBox(height: 2),
@@ -2203,7 +2203,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF8FAFC),
+                        color: const Color(0xFFEEF5EF),
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(color: const Color(0xFFE2E8F0)),
                       ),
@@ -2296,7 +2296,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                             width: double.infinity,
                             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFF8FAFC),
+                              color: const Color(0xFFEEF5EF),
                               borderRadius: BorderRadius.circular(14),
                               border: Border.all(color: const Color(0xFFE2E8F0)),
                             ),
@@ -2440,7 +2440,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF0F172A),
+                color: Color(0xFF12261C),
               ),
             ),
             const SizedBox(height: 4),
@@ -2458,7 +2458,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
               child: Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF8FAFC),
+                  color: const Color(0xFFEEF5EF),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(color: const Color(0xFFE2E8F0)),
                 ),
@@ -2480,7 +2480,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                         children: [
                           Text(
                             'Personal Information',
-                            style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
+                            style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Color(0xFF12261C)),
                           ),
                           SizedBox(height: 2),
                           Text(
@@ -2505,7 +2505,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
               child: Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF8FAFC),
+                  color: const Color(0xFFEEF5EF),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(color: const Color(0xFFE2E8F0)),
                 ),
@@ -2527,7 +2527,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen> {
                         children: [
                           Text(
                             'Financial & Stay Details',
-                            style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
+                            style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Color(0xFF12261C)),
                           ),
                           SizedBox(height: 2),
                           Text(

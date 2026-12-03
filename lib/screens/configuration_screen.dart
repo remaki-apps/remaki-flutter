@@ -134,7 +134,7 @@ class _ConfigurationScreenState extends State<ConfigurationScreen> {
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Color(0xFF0F172A), size: 18),
+          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Color(0xFF12261C), size: 18),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(
@@ -142,7 +142,7 @@ class _ConfigurationScreenState extends State<ConfigurationScreen> {
           style: GoogleFonts.lato(
             fontWeight: FontWeight.w700,
             fontSize: 19,
-            color: const Color(0xFF0F172A),
+            color: const Color(0xFF12261C),
           ),
         ),
         bottom: PreferredSize(
@@ -166,10 +166,10 @@ class _ConfigurationScreenState extends State<ConfigurationScreen> {
                           Container(
                             padding: const EdgeInsets.all(8),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFEEF2FF),
+                              color: const Color(0xFFE0ECE2),
                               borderRadius: BorderRadius.circular(10),
                             ),
-                            child: const Icon(Icons.notifications_active_rounded, color: Color(0xFF4F46E5), size: 20),
+                            child: const Icon(Icons.notifications_active_rounded, color: Color(0xFF2D5A43), size: 20),
                           ),
                           const SizedBox(width: 12),
                           Column(
@@ -180,7 +180,7 @@ class _ConfigurationScreenState extends State<ConfigurationScreen> {
                                 style: GoogleFonts.lato(
                                   fontSize: 16.5,
                                   fontWeight: FontWeight.w700,
-                                  color: const Color(0xFF0F172A),
+                                  color: const Color(0xFF12261C),
                                 ),
                               ),
                               Text(
@@ -225,7 +225,7 @@ class _ConfigurationScreenState extends State<ConfigurationScreen> {
                                   value: null,
                                   child: Row(
                                     children: [
-                                      const Icon(Icons.public_rounded, size: 18, color: Color(0xFF4F46E5)),
+                                      const Icon(Icons.public_rounded, size: 18, color: Color(0xFF2D5A43)),
                                       const SizedBox(width: 10),
                                       Text(
                                         'All Properties (Global Default)',
@@ -292,7 +292,7 @@ class _ConfigurationScreenState extends State<ConfigurationScreen> {
                                         style: GoogleFonts.lato(
                                           fontSize: 14,
                                           fontWeight: FontWeight.w700,
-                                          color: const Color(0xFF0F172A),
+                                          color: const Color(0xFF12261C),
                                         ),
                                       ),
                                       Text(
@@ -305,7 +305,7 @@ class _ConfigurationScreenState extends State<ConfigurationScreen> {
                                   ),
                                   Switch(
                                     value: _isPropertyOverrideActive,
-                                    activeColor: const Color(0xFF4F46E5),
+                                    activeColor: const Color(0xFF2D5A43),
                                     onChanged: (val) {
                                       setState(() {
                                         _isPropertyOverrideActive = val;
@@ -326,13 +326,13 @@ class _ConfigurationScreenState extends State<ConfigurationScreen> {
                                   style: GoogleFonts.lato(
                                     fontSize: 14.5,
                                     fontWeight: FontWeight.w700,
-                                    color: const Color(0xFF0F172A),
+                                    color: const Color(0xFF12261C),
                                   ),
                                 ),
                                 Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFEEF2FF),
+                                    color: const Color(0xFFE0ECE2),
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                   child: Text(
@@ -340,7 +340,7 @@ class _ConfigurationScreenState extends State<ConfigurationScreen> {
                                     style: GoogleFonts.lato(
                                       fontSize: 12.5,
                                       fontWeight: FontWeight.w800,
-                                      color: const Color(0xFF4F46E5),
+                                      color: const Color(0xFF2D5A43),
                                     ),
                                   ),
                                 ),
@@ -358,10 +358,10 @@ class _ConfigurationScreenState extends State<ConfigurationScreen> {
                             // Slider (0 to 7 days)
                             SliderTheme(
                               data: SliderTheme.of(context).copyWith(
-                                activeTrackColor: const Color(0xFF4F46E5),
+                                activeTrackColor: const Color(0xFF2D5A43),
                                 inactiveTrackColor: const Color(0xFFE2E8F0),
-                                thumbColor: const Color(0xFF4F46E5),
-                                overlayColor: const Color(0xFF4F46E5).withValues(alpha: 0.15),
+                                thumbColor: const Color(0xFF2D5A43),
+                                overlayColor: const Color(0xFF2D5A43).withValues(alpha: 0.15),
                                 trackHeight: 6,
                               ),
                               child: Slider(
@@ -391,10 +391,10 @@ class _ConfigurationScreenState extends State<ConfigurationScreen> {
                                   child: Container(
                                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                                     decoration: BoxDecoration(
-                                      color: isSelected ? const Color(0xFF4F46E5) : const Color(0xFFF8FAFC),
+                                      color: isSelected ? const Color(0xFF2D5A43) : const Color(0xFFEEF5EF),
                                       borderRadius: BorderRadius.circular(8),
                                       border: Border.all(
-                                        color: isSelected ? const Color(0xFF4F46E5) : const Color(0xFFE2E8F0),
+                                        color: isSelected ? const Color(0xFF2D5A43) : const Color(0xFFE2E8F0),
                                       ),
                                     ),
                                     child: Text(
@@ -459,7 +459,7 @@ class _ConfigurationScreenState extends State<ConfigurationScreen> {
                                     children: [
                                       Text(
                                         'Remaki • 08:30 AM',
-                                        style: GoogleFonts.lato(fontSize: 10.5, color: const Color(0xFFC7D2FE), fontWeight: FontWeight.w600),
+                                        style: GoogleFonts.lato(fontSize: 10.5, color: const Color(0xFFB3D0B8), fontWeight: FontWeight.w600),
                                       ),
                                       Text(
                                         'IST',
@@ -498,7 +498,7 @@ class _ConfigurationScreenState extends State<ConfigurationScreen> {
                         height: 48,
                         child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF4F46E5),
+                            backgroundColor: const Color(0xFF2D5A43),
                             foregroundColor: Colors.white,
                             elevation: 0,
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -550,7 +550,7 @@ class _ConfigurationScreenState extends State<ConfigurationScreen> {
                                           style: GoogleFonts.lato(
                                             fontSize: 16.5,
                                             fontWeight: FontWeight.w700,
-                                            color: const Color(0xFF0F172A),
+                                            color: const Color(0xFF12261C),
                                           ),
                                         ),
                                         Text(

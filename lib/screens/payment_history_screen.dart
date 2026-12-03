@@ -119,7 +119,7 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
     }).toList();
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: const Color(0xFFEEF5EF),
       appBar: AppBar(
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.transparent,
@@ -155,7 +155,7 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
                       child: Icon(
                         Icons.arrow_back_ios_new_rounded,
                         size: 15,
-                        color: Color(0xFF0F172A),
+                        color: Color(0xFF12261C),
                       ),
                     ),
                   ),
@@ -171,7 +171,7 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
             fontSize: 17.5,
             fontWeight: FontWeight.w800,
             letterSpacing: -0.3,
-            color: const Color(0xFF0F172A),
+            color: const Color(0xFF12261C),
           ),
         ),
         centerTitle: false,
@@ -222,7 +222,7 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
                   style: GoogleFonts.lato(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w600,
-                    color: const Color(0xFF0F172A),
+                    color: const Color(0xFF12261C),
                   ),
                   decoration: InputDecoration(
                     hintText: 'Search by tenant, room, mode, or notes...',
@@ -463,7 +463,7 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
                                             style: GoogleFonts.lato(
                                               fontSize: 14,
                                               fontWeight: FontWeight.w700,
-                                              color: const Color(0xFF0F172A),
+                                              color: const Color(0xFF12261C),
                                             ),
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
@@ -507,7 +507,7 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
                                           fontSize: 14,
                                           fontWeight: FontWeight.w800,
                                           letterSpacing: -0.3,
-                                          color: const Color(0xFF0F172A),
+                                          color: const Color(0xFF12261C),
                                         ),
                                       ),
                                       const SizedBox(height: 4),
@@ -518,12 +518,12 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
                                             padding: const EdgeInsets.symmetric(horizontal: 6.5, vertical: 2.5),
                                             decoration: BoxDecoration(
                                               color: isUPI
-                                                  ? const Color(0xFFEEF2FF)
+                                                  ? const Color(0xFFE0ECE2)
                                                   : (isCash ? const Color(0xFFFFFBEB) : const Color(0xFFF1F5F9)),
                                               borderRadius: BorderRadius.circular(6),
                                               border: Border.all(
                                                 color: isUPI
-                                                    ? const Color(0xFFE0E7FF)
+                                                    ? const Color(0xFFC8DEC9)
                                                     : (isCash ? const Color(0xFFFEF3C7) : const Color(0xFFE2E8F0)),
                                                 width: 0.8,
                                               ),
@@ -535,7 +535,7 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
                                                 fontWeight: FontWeight.w700,
                                                 letterSpacing: 0.3,
                                                 color: isUPI
-                                                    ? const Color(0xFF4F46E5)
+                                                    ? const Color(0xFF2D5A43)
                                                     : (isCash ? const Color(0xFFD97706) : const Color(0xFF475569)),
                                               ),
                                             ),
@@ -641,10 +641,10 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
     return Container(
       height: 32,
       decoration: BoxDecoration(
-        color: isCurrent ? const Color(0xFFEEF2FF) : Colors.white,
+        color: isCurrent ? const Color(0xFFE0ECE2) : Colors.white,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: isCurrent ? const Color(0xFFC7D2FE) : const Color(0xFFCBD5E1),
+          color: isCurrent ? const Color(0xFFB3D0B8) : const Color(0xFFCBD5E1),
           width: 1.2,
         ),
         boxShadow: const [
@@ -669,7 +669,7 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
                   Icons.chevron_left_rounded,
                   size: 18,
                   color: canGoPrev
-                      ? (isCurrent ? const Color(0xFF4F46E5) : const Color(0xFF1E293B))
+                      ? (isCurrent ? const Color(0xFF2D5A43) : const Color(0xFF1E293B))
                       : const Color(0xFFCBD5E1),
                 ),
               ),
@@ -691,14 +691,14 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
                         fontSize: 12.5,
                         fontWeight: FontWeight.w800,
                         letterSpacing: -0.2,
-                        color: isCurrent ? const Color(0xFF4F46E5) : const Color(0xFF0F172A),
+                        color: isCurrent ? const Color(0xFF2D5A43) : const Color(0xFF12261C),
                       ),
                     ),
                     const SizedBox(width: 2),
                     Icon(
                       Icons.keyboard_arrow_down_rounded,
                       size: 15,
-                      color: isCurrent ? const Color(0xFF6366F1) : const Color(0xFF64748B),
+                      color: isCurrent ? const Color(0xFF4A7C59) : const Color(0xFF64748B),
                     ),
                   ],
                 ),
@@ -716,7 +716,7 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
                   Icons.chevron_right_rounded,
                   size: 18,
                   color: canGoNext
-                      ? (isCurrent ? const Color(0xFF4F46E5) : const Color(0xFF1E293B))
+                      ? (isCurrent ? const Color(0xFF2D5A43) : const Color(0xFF1E293B))
                       : const Color(0xFFCBD5E1),
                 ),
               ),
@@ -773,7 +773,7 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
                     style: GoogleFonts.lato(
                       fontSize: 16,
                       fontWeight: FontWeight.w800,
-                      color: const Color(0xFF0F172A),
+                      color: const Color(0xFF12261C),
                     ),
                   ),
                   Text(
@@ -815,16 +815,16 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
                         width: 34,
                         height: 34,
                         decoration: BoxDecoration(
-                          color: isSelected ? const Color(0xFFEEF2FF) : const Color(0xFFF8FAFC),
+                          color: isSelected ? const Color(0xFFE0ECE2) : const Color(0xFFEEF5EF),
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(
-                            color: isSelected ? const Color(0xFFC7D2FE) : const Color(0xFFE2E8F0),
+                            color: isSelected ? const Color(0xFFB3D0B8) : const Color(0xFFE2E8F0),
                           ),
                         ),
                         child: Icon(
                           Icons.calendar_month_rounded,
                           size: 17,
-                          color: isSelected ? const Color(0xFF4F46E5) : const Color(0xFF64748B),
+                          color: isSelected ? const Color(0xFF2D5A43) : const Color(0xFF64748B),
                         ),
                       ),
                       title: Row(
@@ -837,7 +837,7 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
                               style: GoogleFonts.lato(
                                 fontSize: 13.5,
                                 fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
-                                color: isSelected ? const Color(0xFF4F46E5) : const Color(0xFF0F172A),
+                                color: isSelected ? const Color(0xFF2D5A43) : const Color(0xFF12261C),
                               ),
                             ),
                           ),
@@ -846,16 +846,16 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1.5),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFEEF2FF),
+                                color: const Color(0xFFE0ECE2),
                                 borderRadius: BorderRadius.circular(5),
-                                border: Border.all(color: const Color(0xFFC7D2FE), width: 0.6),
+                                border: Border.all(color: const Color(0xFFB3D0B8), width: 0.6),
                               ),
                               child: Text(
                                 'Current',
                                 style: GoogleFonts.lato(
                                   fontSize: 8.5,
                                   fontWeight: FontWeight.w700,
-                                  color: const Color(0xFF4F46E5),
+                                  color: const Color(0xFF2D5A43),
                                 ),
                               ),
                             ),
@@ -868,10 +868,10 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 6.5, vertical: 2),
                             decoration: BoxDecoration(
-                              color: isSelected ? const Color(0xFFEEF2FF) : const Color(0xFFF8FAFC),
+                              color: isSelected ? const Color(0xFFE0ECE2) : const Color(0xFFEEF5EF),
                               borderRadius: BorderRadius.circular(6),
                               border: Border.all(
-                                color: isSelected ? const Color(0xFFC7D2FE) : const Color(0xFFE2E8F0),
+                                color: isSelected ? const Color(0xFFB3D0B8) : const Color(0xFFE2E8F0),
                                 width: 0.7,
                               ),
                             ),
@@ -880,13 +880,13 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
                               style: GoogleFonts.lato(
                                 fontSize: 10.5,
                                 fontWeight: FontWeight.w700,
-                                color: isSelected ? const Color(0xFF4F46E5) : const Color(0xFF64748B),
+                                color: isSelected ? const Color(0xFF2D5A43) : const Color(0xFF64748B),
                               ),
                             ),
                           ),
                           if (isSelected) ...[
                             const SizedBox(width: 6),
-                            const Icon(Icons.check_circle_rounded, color: Color(0xFF4F46E5), size: 17),
+                            const Icon(Icons.check_circle_rounded, color: Color(0xFF2D5A43), size: 17),
                           ],
                         ],
                       ),
@@ -915,10 +915,10 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
         duration: const Duration(milliseconds: 150),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4.5),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFF0F172A) : Colors.white,
+          color: isSelected ? const Color(0xFF12261C) : Colors.white,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? const Color(0xFF0F172A) : const Color(0xFFE2E8F0),
+            color: isSelected ? const Color(0xFF12261C) : const Color(0xFFE2E8F0),
             width: 1,
           ),
           boxShadow: isSelected

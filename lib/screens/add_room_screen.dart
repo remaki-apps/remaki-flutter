@@ -124,7 +124,7 @@ class _AddRoomScreenState extends State<AddRoomScreen> {
                             BoxShadow(color: Color(0x0A000000), blurRadius: 8, offset: Offset(0, 2)),
                           ],
                         ),
-                        child: const Icon(Icons.arrow_back, color: Color(0xFF0F172A), size: 20),
+                        child: const Icon(Icons.arrow_back, color: Color(0xFF12261C), size: 20),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -137,7 +137,7 @@ class _AddRoomScreenState extends State<AddRoomScreen> {
                             style: TextStyle(
                               fontSize: 22,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFF0F172A),
+                              color: Color(0xFF12261C),
                               letterSpacing: -0.5,
                             ),
                             maxLines: 1,
@@ -224,7 +224,7 @@ class _AddRoomScreenState extends State<AddRoomScreen> {
                                 style: const TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w700,
-                                  color: Color(0xFF0F172A),
+                                  color: Color(0xFF12261C),
                                 ),
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -243,7 +243,7 @@ class _AddRoomScreenState extends State<AddRoomScreen> {
                   hintText: 'Select Floor',
                   icon: Icons.domain_outlined,
                   iconColor: AppTheme.primaryColor,
-                  iconBgColor: const Color(0xFFEEF2FF),
+                  iconBgColor: const Color(0xFFE0ECE2),
                   errorText: _floorError,
                   items: _floorOptions.map((f) => DropdownOption(value: f, label: f)).toList(),
                   onChanged: (val) {
@@ -289,7 +289,7 @@ class _AddRoomScreenState extends State<AddRoomScreen> {
                             width: 32,
                             height: 32,
                             decoration: BoxDecoration(
-                              color: const Color(0xFFEEF2FF),
+                              color: const Color(0xFFE0ECE2),
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: const Icon(Icons.mode_fan_off_outlined, color: AppTheme.primaryColor, size: 18),
@@ -308,7 +308,7 @@ class _AddRoomScreenState extends State<AddRoomScreen> {
                                 duration: const Duration(milliseconds: 200),
                                 padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
                                 decoration: BoxDecoration(
-                                  color: _roomType == 'NON_AC' ? const Color(0xFFEEF2FF) : const Color(0xFFF8FAFC),
+                                  color: _roomType == 'NON_AC' ? const Color(0xFFE0ECE2) : const Color(0xFFEEF5EF),
                                   borderRadius: BorderRadius.circular(12),
                                   border: Border.all(
                                     color: _roomType == 'NON_AC' ? AppTheme.primaryColor : const Color(0xFFE2E8F0),
@@ -349,7 +349,7 @@ class _AddRoomScreenState extends State<AddRoomScreen> {
                                 duration: const Duration(milliseconds: 200),
                                 padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
                                 decoration: BoxDecoration(
-                                  color: _roomType == 'AC' ? const Color(0xFFEFF6FF) : const Color(0xFFF8FAFC),
+                                  color: _roomType == 'AC' ? const Color(0xFFEFF6FF) : const Color(0xFFEEF5EF),
                                   borderRadius: BorderRadius.circular(12),
                                   border: Border.all(
                                     color: _roomType == 'AC' ? const Color(0xFF2563EB) : const Color(0xFFE2E8F0),
@@ -416,7 +416,7 @@ class _AddRoomScreenState extends State<AddRoomScreen> {
                                     style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.bold,
-                                      color: Color(0xFF0F172A),
+                                      color: Color(0xFF12261C),
                                     ),
                                   ),
                                   SizedBox(height: 2),
@@ -444,9 +444,9 @@ class _AddRoomScreenState extends State<AddRoomScreen> {
                               child: Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFEEF2FF),
+                                  color: const Color(0xFFE0ECE2),
                                   borderRadius: BorderRadius.circular(20),
-                                  border: Border.all(color: const Color(0xFFC7D2FE)),
+                                  border: Border.all(color: const Color(0xFFB3D0B8)),
                                 ),
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
@@ -479,7 +479,7 @@ class _AddRoomScreenState extends State<AddRoomScreen> {
                                     width: 36,
                                     height: 36,
                                     decoration: const BoxDecoration(
-                                      color: Color(0xFFEEF2FF),
+                                      color: Color(0xFFE0ECE2),
                                       shape: BoxShape.circle,
                                     ),
                                     alignment: Alignment.center,
@@ -632,7 +632,7 @@ class _AddRoomScreenState extends State<AddRoomScreen> {
             width: 42,
             height: 42,
             decoration: BoxDecoration(
-              color: const Color(0xFFEEF2FF),
+              color: const Color(0xFFE0ECE2),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Icon(icon, color: AppTheme.primaryColor, size: 20),
@@ -684,7 +684,7 @@ class _AddRoomScreenState extends State<AddRoomScreen> {
       suffixIcon: suffixIcon,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       filled: true,
-      fillColor: const Color(0xFFF8FAFC),
+      fillColor: const Color(0xFFEEF5EF),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
         borderSide: const BorderSide(color: Color(0xFFE2E8F0)),

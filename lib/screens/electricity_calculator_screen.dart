@@ -311,7 +311,7 @@ class _ElectricityCalculatorScreenState
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new_rounded,
-              color: Color(0xFF0F172A), size: 18),
+              color: Color(0xFF12261C), size: 18),
           onPressed: () => context.pop(),
         ),
         title: Column(
@@ -322,7 +322,7 @@ class _ElectricityCalculatorScreenState
               style: GoogleFonts.lato(
                 fontWeight: FontWeight.w800,
                 fontSize: 17.5,
-                color: const Color(0xFF0F172A),
+                color: const Color(0xFF12261C),
               ),
             ),
             Text(
@@ -407,7 +407,7 @@ class _ElectricityCalculatorScreenState
                 style: GoogleFonts.lato(
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF0F172A),
+                  color: const Color(0xFF12261C),
                 ),
               ),
               const SizedBox(height: 6),
@@ -476,7 +476,7 @@ class _ElectricityCalculatorScreenState
                             style: GoogleFonts.lato(
                               fontSize: 16,
                               fontWeight: FontWeight.w800,
-                              color: const Color(0xFF0F172A),
+                              color: const Color(0xFF12261C),
                             ),
                           ),
                           Text(
@@ -635,7 +635,7 @@ class _ElectricityCalculatorScreenState
                 decoration: BoxDecoration(
                   color: cycle.scopeType == 'COMBINED_GROUP'
                       ? const Color(0xFFFEF3C7)
-                      : const Color(0xFFEEF2FF),
+                      : const Color(0xFFE0ECE2),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
@@ -672,7 +672,7 @@ class _ElectricityCalculatorScreenState
                 style: GoogleFonts.lato(
                   fontSize: 16,
                   fontWeight: FontWeight.w900,
-                  color: const Color(0xFF0F172A),
+                  color: const Color(0xFF12261C),
                 ),
               ),
             ],
@@ -707,7 +707,7 @@ class _ElectricityCalculatorScreenState
                   decoration: BoxDecoration(
                     color: isPaid
                         ? const Color(0xFFECFDF5)
-                        : const Color(0xFFF8FAFC),
+                        : const Color(0xFFEEF5EF),
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(
                       color: isPaid

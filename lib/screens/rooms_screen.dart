@@ -144,7 +144,7 @@ class _RoomsScreenState extends State<RoomsScreen> {
                               style: TextStyle(
                                 fontSize: 24,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFF0F172A),
+                                color: Color(0xFF12261C),
                                 letterSpacing: -0.5,
                               ),
                             ),
@@ -206,7 +206,7 @@ class _RoomsScreenState extends State<RoomsScreen> {
                                 width: 40,
                                 height: 40,
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFEEF2FF),
+                                  color: const Color(0xFFE0ECE2),
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: const Icon(Icons.search, color: AppTheme.primaryColor, size: 20),
@@ -228,8 +228,8 @@ class _RoomsScreenState extends State<RoomsScreen> {
                       title: 'Total',
                       value: '$totalCount',
                       activeColor: AppTheme.primaryColor,
-                      cardBg: const Color(0xFFF8FAFC),
-                      valueColor: const Color(0xFF0F172A),
+                      cardBg: const Color(0xFFEEF5EF),
+                      valueColor: const Color(0xFF12261C),
                       filterValue: 'All',
                     ),
                   ),
@@ -294,7 +294,7 @@ class _RoomsScreenState extends State<RoomsScreen> {
                               style: GoogleFonts.lato(
                                 fontSize: 18,
                                 fontWeight: FontWeight.w700,
-                                color: const Color(0xFF0F172A),
+                                color: const Color(0xFF12261C),
                                 letterSpacing: -0.3,
                               ),
                             ),
@@ -364,7 +364,7 @@ class _RoomsScreenState extends State<RoomsScreen> {
                                               width: 36,
                                               height: 36,
                                               decoration: BoxDecoration(
-                                                color: const Color(0xFFEEF2FF),
+                                                color: const Color(0xFFE0ECE2),
                                                 borderRadius: BorderRadius.circular(10),
                                               ),
                                               child: const Icon(Icons.domain_outlined, color: AppTheme.primaryColor, size: 20),
@@ -376,7 +376,7 @@ class _RoomsScreenState extends State<RoomsScreen> {
                                                 style: const TextStyle(
                                                   fontSize: 16,
                                                   fontWeight: FontWeight.bold,
-                                                  color: Color(0xFF0F172A),
+                                                  color: Color(0xFF12261C),
                                                 ),
                                                 maxLines: 1,
                                                 overflow: TextOverflow.ellipsis,
@@ -386,7 +386,7 @@ class _RoomsScreenState extends State<RoomsScreen> {
                                             Container(
                                               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                                               decoration: BoxDecoration(
-                                                color: const Color(0xFFEEF2FF),
+                                                color: const Color(0xFFE0ECE2),
                                                 borderRadius: BorderRadius.circular(12),
                                               ),
                                               child: Text(
@@ -425,7 +425,7 @@ class _RoomsScreenState extends State<RoomsScreen> {
                                           margin: const EdgeInsets.only(bottom: 8),
                                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
                                           decoration: BoxDecoration(
-                                            color: const Color(0xFFF8FAFC),
+                                            color: const Color(0xFFEEF5EF),
                                             borderRadius: BorderRadius.circular(14),
                                             border: Border.all(color: const Color(0xFFF1F5F9)),
                                           ),
@@ -454,7 +454,7 @@ class _RoomsScreenState extends State<RoomsScreen> {
                                                             style: const TextStyle(
                                                               fontSize: 15,
                                                               fontWeight: FontWeight.bold,
-                                                              color: Color(0xFF0F172A),
+                                                              color: Color(0xFF12261C),
                                                             ),
                                                             maxLines: 1,
                                                             overflow: TextOverflow.ellipsis,

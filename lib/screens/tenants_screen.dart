@@ -81,7 +81,7 @@ class _TenantsScreenState extends State<TenantsScreen> {
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF0F172A),
+                          color: Color(0xFF12261C),
                         ),
                       ),
                       TextButton.icon(
@@ -103,7 +103,7 @@ class _TenantsScreenState extends State<TenantsScreen> {
                           ),
                         ),
                         style: TextButton.styleFrom(
-                          backgroundColor: const Color(0xFFEEF2FF),
+                          backgroundColor: const Color(0xFFE0ECE2),
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                         ),
@@ -197,7 +197,7 @@ class _TenantsScreenState extends State<TenantsScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFFEEF2FF) : Colors.white,
+          color: isSelected ? const Color(0xFFE0ECE2) : Colors.white,
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: isSelected ? AppTheme.primaryColor : const Color(0xFFE2E8F0),
@@ -362,7 +362,7 @@ class _TenantsScreenState extends State<TenantsScreen> {
                               style: TextStyle(
                                 fontSize: 24,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFF0F172A),
+                                color: Color(0xFF12261C),
                                 letterSpacing: -0.5,
                               ),
                             ),
@@ -428,7 +428,7 @@ class _TenantsScreenState extends State<TenantsScreen> {
                             color: AppTheme.primaryColor,
                             borderRadius: BorderRadius.circular(12),
                             boxShadow: const [
-                              BoxShadow(color: Color(0x204F46E5), blurRadius: 8, offset: Offset(0, 3)),
+                              BoxShadow(color: Color(0x202D5A43), blurRadius: 8, offset: Offset(0, 3)),
                             ],
                           ),
                           child: const Row(
@@ -538,7 +538,7 @@ class _TenantsScreenState extends State<TenantsScreen> {
                       label: 'Total',
                       count: '$totalCount',
                       filterValue: 'All',
-                      bgColor: const Color(0xFFEEF2FF),
+                      bgColor: const Color(0xFFE0ECE2),
                       borderColor: AppTheme.primaryColor,
                       textColor: AppTheme.primaryColor,
                     ),
@@ -583,7 +583,7 @@ class _TenantsScreenState extends State<TenantsScreen> {
                       filterValue: 'ALL',
                       icon: Icons.all_inclusive_rounded,
                       activeColor: AppTheme.primaryColor,
-                      activeBgColor: const Color(0xFFEEF2FF),
+                      activeBgColor: const Color(0xFFE0ECE2),
                     ),
                     const SizedBox(width: 8),
                     _buildFoodFilterChip(
@@ -634,7 +634,7 @@ class _TenantsScreenState extends State<TenantsScreen> {
                                   style: GoogleFonts.lato(
                                     fontSize: 18,
                                     fontWeight: FontWeight.w700,
-                                    color: const Color(0xFF0F172A),
+                                    color: const Color(0xFF12261C),
                                     letterSpacing: -0.3,
                                   ),
                                 ),
@@ -706,7 +706,7 @@ class _TenantsScreenState extends State<TenantsScreen> {
                                         style: const TextStyle(
                                           fontWeight: FontWeight.bold,
                                           fontSize: 15,
-                                          color: Color(0xFF0F172A),
+                                          color: Color(0xFF12261C),
                                         ),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
@@ -720,7 +720,7 @@ class _TenantsScreenState extends State<TenantsScreen> {
                                           Container(
                                             padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                                             decoration: BoxDecoration(
-                                              color: const Color(0xFFEEF2FF),
+                                              color: const Color(0xFFE0ECE2),
                                               borderRadius: BorderRadius.circular(6),
                                             ),
                                             child: Text(
@@ -796,7 +796,7 @@ class _TenantsScreenState extends State<TenantsScreen> {
                                       style: const TextStyle(
                                         fontSize: 15,
                                         fontWeight: FontWeight.bold,
-                                        color: Color(0xFF0F172A),
+                                        color: Color(0xFF12261C),
                                       ),
                                     ),
                                     const SizedBox(height: 3),
